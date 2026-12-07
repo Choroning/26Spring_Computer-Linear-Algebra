@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-11-24
+> **최종 수정일:** 2026-12-08
 
 ## 목차
 
@@ -85,14 +85,6 @@
 | 14주차 | 6/2 | Linear Transformation | N7-1_SVD<br>N7-2_Image-Processing<br>N7-3_PCA |
 | 15주차 | 6/9 | Linear Algebra in Optimization | N8-1_Linear-Transform<br>N8-2_Matrix-of-Linear-Transformation<br>N8-3_The-Search-for-Good-Basis |
 | 16주차 | 6/16 | 기말고사 | 기말고사 |
-
-- 계획된 주제는 강의계획서의 주별 계획(Course Plan)을 따릅니다. 15주차에 계획된 Linear Algebra in Optimization(9장)은 진행한 강의자료에 없습니다.
-- 수업일은 대면 수업을 진행한 화요일의 날짜입니다. 10주차의 5/5는 어린이날(공휴일)이자 개교기념일이라 대면 수업이 없었고, 이 주차의 강의자료는 온라인 강의 영상으로 다뤘습니다.
-- 2주차, 4주차, 7주차에는 새 강의자료 없이 앞 주차의 강의자료(`N1_Vector-and-Matrix`, `N2_Solving-Linear-Eq`, `N3_Subspaces-B`)를 이어서 다뤘습니다.
-- `Introduction-321` 강의자료의 강의 계획은 주차별 교재 범위와 핵심 개념을 1주차 1장(벡터), 2주차 2장($`Ax = b`$), 3주차 3장($`Ax = b`$), 4주차 3.1\~3.2절(열공간), 5주차 3.3\~3.5절(영공간), 6주차 4.1\~4.3절(직교성), 7주차 4.4\~4.5절(직교성), 9주차 5장(행렬식), 10주차 6.1\~6.3절(고유분해), 11주차 6.4\~6.5절(고유분해), 12주차 7장(SVD), 13주차와 14주차 8장(선형 사상), 15주차 9장(SGD)으로 두었습니다.
-- 강의자료 이름의 번호 N1~N8은 교재의 장 번호와 같고, `N4-1_Orthogonality`의 `N4-1`처럼 붙은 둘째 번호는 그 장의 절 번호입니다.
-- 각 장의 강의자료는 같은 번호의 `Ch##` 단원 강의 노트에 정리했으며, 단원 목록은 [`Lecture-Notes` 색인](Lecture-Notes/README.ko.md)에 있습니다.
-- `Introduction-321`은 과목 소개와 수업 운영 안내이고, `Problems-1`\~`Problems-8`은 교재 1\~8장의 연습 문제를 모은 자료이므로 강의 노트를 만들지 않았습니다.
 
 ---
 
