@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-11-24
+> **Last Updated:** 2026-12-08
 
 ## Table of Contents
 
@@ -85,14 +85,6 @@
 | W14 | 6/2 | Linear Transformation | N7-1_SVD<br>N7-2_Image-Processing<br>N7-3_PCA |
 | W15 | 6/9 | Linear Algebra in Optimization | N8-1_Linear-Transform<br>N8-2_Matrix-of-Linear-Transformation<br>N8-3_The-Search-for-Good-Basis |
 | W16 | 6/16 | Final Exam | Final |
-
-- The planned topics follow the weekly course plan of the syllabus. Linear Algebra in Optimization (Chapter 9), planned for week 15, is not among the decks covered.
-- The class dates are the Tuesdays on which the in-person classes were held. In week 10, 5/5 was Children's Day (a public holiday) and the university's foundation day, so there was no in-person class; the decks of that week were covered by the online lecture videos.
-- Weeks 2, 4, and 7 introduced no new deck and continued the deck of the previous week (`N1_Vector-and-Matrix`, `N2_Solving-Linear-Eq`, and `N3_Subspaces-B`).
-- The course plan in the `Introduction-321` deck sets the textbook range and key concept of each week as Chapter 1 (vectors) in week 1, Chapter 2 ($`Ax = b`$) in week 2, Chapter 3 ($`Ax = b`$) in week 3, Sections 3.1-3.2 (column space) in week 4, Sections 3.3-3.5 (nullspace) in week 5, Sections 4.1-4.3 (orthogonality) in week 6, Sections 4.4-4.5 (orthogonality) in week 7, Chapter 5 (determinants) in week 9, Sections 6.1-6.3 (eigendecomposition) in week 10, Sections 6.4-6.5 (eigendecomposition) in week 11, Chapter 7 (SVD) in week 12, Chapter 8 (linear maps) in weeks 13 and 14, and Chapter 9 (SGD) in week 15.
-- The numbers N1-N8 in the deck names match the textbook chapters, and the second number, as in `N4-1` of `N4-1_Orthogonality`, is the section number within that chapter.
-- The decks of each chapter are organized in the lecture note of the `Ch##` unit with the same number, and the units are listed in the [`Lecture-Notes` index](Lecture-Notes/README.md).
-- `Introduction-321` is a course introduction and administrative overview, and `Problems-1`-`Problems-8` collect the exercises of textbook Chapters 1-8, so no lecture notes were written for them.
 
 ---
 
