@@ -27,11 +27,12 @@
 
 ## 2. Schedule and Class Format
 
-- **Language of Instruction:** English
+- **Course Description:** Students learn vector spaces, linear transformations, matrices, solving systems of linear equations, and eigenvalues and eigenvectors. Linear algebra is an essential tool for studying linear systems and is widely used in fields such as computer graphics, machine learning, physics, economics, computer science, and engineering.
+- **Course Type:** Major elective
+- **Department:** Department of Computer Science and Software Engineering
 - **Intended For:** Third-year students
-- **Class Format:** Each week consists of 2 hours of online classes and 1 hour of in-person class.
-- **Term Structure:** The semester runs for 16 weeks, with the midterm exam in week 8 and the final exam in week 16.
-- **Course Description:** Students learn vector spaces, linear transformations, solving systems of linear equations, and eigenvalues and eigenvectors.
+- **Prerequisites:** Discrete Mathematics (recommended)
+- **Class Format:** Lectures are given in English, and each week consists of 2 hours of online classes and 1 hour of in-person class.
 
 ---
 
@@ -46,9 +47,12 @@
 | Midterm Exam | 30% |
 | Final Exam | 40% |
 
-- The midterm exam covers the topics taught up to the exam date, and the final exam focuses mainly on the material learned after the midterm.
-- The assignments are weekly homework assignments. The syllabus announced twelve homework assignments, and the first lecture deck announced ten.
-- Grades are disclosed.
+- **Grading:** Assessment scores are disclosed.
+- **Assignments:** Weekly homework assignments; the syllabus announced twelve and the first lecture deck announced ten.
+- **Midterm Exam:** Held in person in week 8.
+- **Midterm Exam Scope:** the material taught up to the exam date, from the `Introduction-321` deck through the `N3_Subspaces-B` deck, that is, Chapters 1-3.
+- **Final Exam:** Held in person in week 16.
+- **Final Exam Scope:** focuses on the material taught after the midterm, from the `N4-1_Orthogonality` deck through the `N8-3_The-Search-for-Good-Basis` deck, that is, Chapters 4-8.
 
 ---
 
@@ -56,10 +60,10 @@
 
 ## 4. Course Policies
 
-- Students who have a conflict with an exam must notify the instructor immediately.
-- Students are encouraged to discuss class topics among themselves, but each assignment must be completed independently. Any sharing of code or plagiarism is considered academic dishonesty and results in strict disciplinary action.
-- Regular attendance is expected. Except for unavoidable absences deemed necessary by the instructor, no grade is assigned to students absent for one third or more of the class days.
-- This course encourages the use of AI agents.
+- **Attendance:** Regular attendance is expected. Except for unavoidable absences approved by the instructor, students absent for one third or more of the class days receive no grade.
+- **Use of Generative AI:** The course encourages the use of AI agents.
+- **Plagiarism and Cheating:** Students are encouraged to discuss class topics among themselves, but each assignment must be completed independently. Any sharing of code or plagiarism is considered academic dishonesty and results in strict disciplinary action.
+- **Exam Conflicts:** Students who have a conflict with an exam must notify the instructor immediately.
 
 ---
 
