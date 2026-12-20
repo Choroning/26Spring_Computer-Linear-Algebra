@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-20
 >
 > Introduction to Linear Algebra, Strang, Ch 6
 
@@ -1854,35 +1854,15 @@ ii) $`\lambda_1 \lambda_2 = ad - bc > 0`$ (행렬식이 양수)
 
 **예제 5:** $`y'' + 4y' + 3y = 0`$을 풀어라.
 
-$`y`$를 $`e^{\lambda t}`$로 대체: $`(\lambda^2 + 4\lambda + 3)e^{\lambda t} = 0`$
+$`y = e^{\lambda t}`$를 대입하면 $`\lambda^2 + 4\lambda + 3 = (\lambda + 1)(\lambda + 3) = 0`$이므로 $`\lambda = -1, -3`$이고, $`y(t) = c_1 e^{-t} + c_2 e^{-3t}`$이다. 두 해가 모두 감쇠하므로 **안정** 해이다.
 
-$`\implies \lambda^2 + 4\lambda + 3 = 0 \implies (\lambda + 3)(\lambda + 1) = 0`$
-
-$`\therefore \lambda = -1, -3`$
-
-$`\implies y(t) = c_1 e^{-t} + c_2 e^{-3t}`$이며, 이는 감쇠하는 해이므로 **안정** 해이다.
-
-$`\mathbf{u} = \begin{pmatrix} y' \\ y \end{pmatrix}`$를 도입하면: $`y'' = -4y' - 3y`$, $`y' = y'`$
-
-```math
-\frac{d}{dt}\begin{pmatrix} y' \\ y \end{pmatrix} = \begin{pmatrix} -4 & -3 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} y' \\ y \end{pmatrix}, \quad \frac{d\mathbf{u}}{dt} = A\mathbf{u}
-```
-
-$`|A - \lambda I| = \begin{vmatrix} -4 - \lambda & -3 \\ 1 & -\lambda \end{vmatrix} = \lambda^2 + 4\lambda + 3 = 0`$이므로, $`\lambda = -1, -3`$.
-
-대응하는 고유벡터:
-
-$`\begin{pmatrix} -4+1 & -3 \\ 1 & +1 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \to \mathbf{x}_1 = \begin{pmatrix} -1 \\ 1 \end{pmatrix}`$
-
-$`\begin{pmatrix} -4+3 & -3 \\ 1 & +3 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \to \mathbf{x}_2 = \begin{pmatrix} -3 \\ 1 \end{pmatrix}`$
-
-완전한 해는:
+$`\mathbf{u} = \begin{pmatrix} y' \\ y \end{pmatrix}`$로 쓰면 4.6절의 행렬은 $`\tilde{b} = 4`$, $`\tilde{k} = 3`$인 $`A = \begin{pmatrix} -4 & -3 \\ 1 & 0 \end{pmatrix}`$이고, 특성 방정식은 위와 같다. 4.6절의 고유벡터 $`(\lambda, 1)`$에서 $`\mathbf{x}_1 = (-1, 1)`$, $`\mathbf{x}_2 = (-3, 1)`$이므로 완전한 해는 다음과 같다.
 
 ```math
 \begin{pmatrix} y' \\ y \end{pmatrix} = \mathbf{u}(t) = c_1 e^{-t}\begin{pmatrix} -1 \\ 1 \end{pmatrix} + c_2 e^{-3t}\begin{pmatrix} -3 \\ 1 \end{pmatrix}
 ```
 
-이로부터 $`y(t) = c_1 e^{-t} + c_2 e^{-3t}`$.
+둘째 성분이 $`y(t) = c_1 e^{-t} + c_2 e^{-3t}`$이다.
 
 **예제 6:** $`y'' - 2y' + y = 0`$
 

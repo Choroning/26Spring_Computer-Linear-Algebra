@@ -2,7 +2,9 @@
 
 [Repository Guide](../README.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **Last Updated:** 2026-11-11
+> **Last Updated:** 2026-12-20
+
+## Textbook Units
 
 | Unit | Topics | Documents |
 |:-----|:-----|:-----|
@@ -14,3 +16,12 @@
 | [Chapter 6 Eigenvalues and Eigenvectors](Ch06_Eigenvalues-and-Eigenvectors/) | Eigenvalues and eigenvectors, determinant and trace, diagonalizing a matrix, similar matrices, symmetric matrices and the spectral theorem, the spectral decomposition, positive definite matrices and their tests, linear differential equations and the matrix exponential | [Lecture notes](Ch06_Eigenvalues-and-Eigenvectors/Concepts_Lecture.md) |
 | [Chapter 7 Singular Value Decomposition](Ch07_Singular-Value-Decomposition/) | The singular value decomposition (SVD) and the four fundamental subspaces, geometry and proof of the SVD, image compression with the SVD, principal component analysis (PCA), low-rank approximation and matrix norms | [Lecture notes](Ch07_Singular-Value-Decomposition/Concepts_Lecture.md) |
 | [Chapter 8 Linear Transformations](Ch08_Linear-Transformations/) | Definition and examples of linear transformations, linearity of differentiation and integration, one-to-one and onto transformations, the matrix of a linear transformation, change of basis, the search for a good basis (eigenvectors, singular vectors, Jordan form), bases for function spaces | [Lecture notes](Ch08_Linear-Transformations/Concepts_Lecture.md) |
+
+## Supplementary Units
+
+These units supplement topics not covered in the course. Chapter 9 covers the optimization of Chapter 9 of the textbook, which was the planned topic of week 15, and Chapter 10 covers numerical computation in linear algebra with NumPy.
+
+| Unit | Topics | Documents |
+|:-----|:-----|:-----|
+| [Chapter 9 Linear Algebra in Optimization](Ch09_Linear-Algebra-in-Optimization/) | The gradient and the first-order approximation, gradients in matrix notation, the Jacobian matrix, the Hessian matrix and classifying critical points, gradients of functions of a matrix variable, gradient descent and the condition number, the zig-zag path and momentum, Newton's method, the multivariable chain rule and backpropagation, stochastic gradient descent and the Kaczmarz method, vector norms and minimum norm points, Lagrange multipliers, equality-constrained quadratic programs and the KKT matrix, the minimum norm solution and regularized least squares | [Lecture notes](Ch09_Linear-Algebra-in-Optimization/Concepts_Lecture.md) |
+| [Chapter 10 Computing Linear Algebra with NumPy](Ch10_Computing-with-NumPy/) | NumPy arrays and matrix products, floating point and machine epsilon, solve and the LU factorization, partial pivoting, the condition number and error amplification, the Hilbert matrix, numerical rank, three ways to solve least squares and the condition number of the normal equations, lstsq and pinv, eig and eigh, sensitivity of the Jordan form, the SVD and low-rank approximation, the matrix exponential, numerical differentiation and gradient checking, circulant matrices and the FFT | [Lecture notes](Ch10_Computing-with-NumPy/Concepts_Lecture.md) |

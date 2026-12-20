@@ -2,7 +2,7 @@
 
 [Repository Guide](README.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **Last Updated:** 2026-12-08
+> **Last Updated:** 2026-12-20
 
 ## Table of Contents
 
@@ -103,3 +103,5 @@
 | Reference | G. Strang, *Linear Algebra and Its Applications*, 4th ed. Belmont, CA, USA: Thomson Brooks/Cole, 2006. |
 | Reference | S. Lang, *Introduction to Linear Algebra*, 2nd ed. New York, NY, USA: Springer-Verlag, 1986. |
 | Lecture Slides | Chapter slides and section-by-section online lecture videos provided by the instructor |
+| Supplementary-Unit Reference | P. Bright, A. Edelman, and S. G. Johnson, "Matrix calculus (for machine learning and beyond)," arXiv:2501.14787, 2025. [Online]. Available: https://arxiv.org/abs/2501.14787 The Chapter 9 notes follow this work in explaining gradients of functions of a matrix variable and the order of multiplication in backpropagation. |
+| Supplementary-Unit Reference | NumPy Developers, "Linear algebra (numpy.linalg)," NumPy Manual. [Online]. Available: https://numpy.org/doc/stable/reference/routines.linalg.html The Chapter 10 notes mainly follow this documentation. |
