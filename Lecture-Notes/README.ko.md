@@ -2,7 +2,9 @@
 
 [레포지토리 안내](../README.ko.md) | [English](README.md) | [한국어](README.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-12-20
+
+## 교재 단원
 
 | 단원 | 주제 | 문서 |
 |:-----|:-----|:-----|
@@ -14,3 +16,12 @@
 | [6장 고유값과 고유벡터](Ch06_Eigenvalues-and-Eigenvectors/) | 고유값과 고유벡터, 행렬식과 대각합, 행렬의 대각화, 닮은 행렬, 대칭 행렬과 스펙트럼 정리, 스펙트럼 분해, 양정치 행렬과 판별법, 선형 미분방정식과 행렬의 지수 함수 | [강의 노트](Ch06_Eigenvalues-and-Eigenvectors/Concepts_Lecture.ko.md) |
 | [7장 특이값 분해](Ch07_Singular-Value-Decomposition/) | 특이값 분해(SVD)와 네 기본 부분공간, SVD의 기하학적 의미와 증명, SVD를 이용한 이미지 압축, 주성분 분석(PCA), 저랭크 근사와 행렬의 노름 | [강의 노트](Ch07_Singular-Value-Decomposition/Concepts_Lecture.ko.md) |
 | [8장 선형 변환](Ch08_Linear-Transformations/) | 선형 변환의 정의와 예, 미분과 적분의 선형성, 단사 변환과 전사 변환, 선형 변환의 행렬, 기저 변환, 좋은 기저 찾기(고유벡터, 특이벡터, Jordan 형식), 함수 공간의 기저 | [강의 노트](Ch08_Linear-Transformations/Concepts_Lecture.ko.md) |
+
+## 보충 단원
+
+수업에서 다루지 않은 주제를 보충한 단원입니다. 9장은 강의계획서의 15주차 주제였던 교재 9장의 최적화를, 10장은 NumPy를 이용한 선형대수의 수치 계산을 다룹니다.
+
+| 단원 | 주제 | 문서 |
+|:-----|:-----|:-----|
+| [9장 최적화의 선형대수](Ch09_Linear-Algebra-in-Optimization/) | 기울기와 1차 근사, 행렬 표기로 구하는 기울기, Jacobian 행렬, Hessian 행렬과 임계점의 판정, 행렬 변수 함수의 기울기, 경사 하강법과 조건수, 지그재그 경로와 모멘텀, Newton 방법, 다변수 연쇄 법칙과 역전파, 확률적 경사 하강법과 Kaczmarz 방법, 벡터 노름과 최소 노름 점, Lagrange 승수, 등식 제약 이차 계획과 KKT 행렬, 최소 노름 해와 정칙화 최소제곱 | [강의 노트](Ch09_Linear-Algebra-in-Optimization/Concepts_Lecture.ko.md) |
+| [10장 NumPy로 하는 선형대수 계산](Ch10_Computing-with-NumPy/) | NumPy 배열과 행렬 곱, 부동소수점과 기계 엡실론, solve와 LU 분해, 부분 피벗팅, 조건수와 오차의 증폭, Hilbert 행렬, 수치 랭크, 최소제곱의 세 가지 풀이와 정규방정식의 조건수, lstsq와 pinv, eig와 eigh, Jordan 형식의 민감성, SVD와 저랭크 근사, 행렬 지수 함수, 수치 미분과 기울기 점검, 순환 행렬과 FFT | [강의 노트](Ch10_Computing-with-NumPy/Concepts_Lecture.ko.md) |

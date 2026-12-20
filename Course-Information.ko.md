@@ -2,7 +2,7 @@
 
 [레포지토리 안내](README.ko.md) | [English](Course-Information.md) | [한국어](Course-Information.ko.md)
 
-> **최종 수정일:** 2026-12-08
+> **최종 수정일:** 2026-12-20
 
 ## 목차
 
@@ -103,3 +103,5 @@
 | 참고 도서 | G. Strang, *Linear Algebra and Its Applications*, 4th ed. Belmont, CA, USA: Thomson Brooks/Cole, 2006. |
 | 참고 도서 | S. Lang, *Introduction to Linear Algebra*, 2nd ed. New York, NY, USA: Springer-Verlag, 1986. |
 | 강의자료 | 교수자가 제공한 장별 슬라이드와 절별 온라인 강의 영상 |
+| 보충 단원 참고 자료 | P. Bright, A. Edelman, and S. G. Johnson, "Matrix calculus (for machine learning and beyond)," arXiv:2501.14787, 2025. [Online]. Available: https://arxiv.org/abs/2501.14787 9장 강의 노트가 행렬 변수 함수의 기울기와 역전파의 곱하는 순서를 설명할 때 따른 자료입니다. |
+| 보충 단원 참고 자료 | NumPy Developers, "Linear algebra (numpy.linalg)," NumPy Manual. [Online]. Available: https://numpy.org/doc/stable/reference/routines.linalg.html 10장 강의 노트가 주로 따른 자료입니다. |

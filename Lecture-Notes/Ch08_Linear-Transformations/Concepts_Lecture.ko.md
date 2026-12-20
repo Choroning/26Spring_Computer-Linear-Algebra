@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-26
+> **최종 수정일:** 2026-12-20
 >
 > Introduction to Linear Algebra, Strang, Ch 8
 
@@ -50,7 +50,7 @@
   - [3.5 최적 기저 3: 일반화 고유벡터 (Jordan 형식)](#35-최적-기저-3-일반화-고유벡터-jordan-형식)
   - [3.6 Jordan 형식: 구조와 정의](#36-jordan-형식-구조와-정의)
   - [3.7 예제: 2x2 Jordan 형식](#37-예제-2x2-jordan-형식)
-  - [3.8 예제: 3x3 Jordan 형식](#38-예제-3x3-jordan-형식)
+  - [3.8 Jordan 연쇄](#38-jordan-연쇄)
   - [3.9 함수 공간의 기저](#39-함수-공간의-기저)
   - [3.10 함수 공간의 직교 기저](#310-함수-공간의-직교-기저)
   - [3.11 Gram-Schmidt 과정을 이용한 Legendre 기저 구성](#311-gram-schmidt-과정을-이용한-legendre-기저-구성)
@@ -1030,7 +1030,7 @@ J = \begin{pmatrix} J_1 & & \\ & J_2 & \\ & & \ddots & \\ & & & J_s \end{pmatrix
 J_i = \begin{pmatrix} \lambda_i & 1 & 0 & \cdots & 0 \\ 0 & \lambda_i & 1 & \cdots & 0 \\ \vdots & & \ddots & \ddots & \vdots \\ 0 & \cdots & 0 & \lambda_i & 1 \\ 0 & \cdots & 0 & 0 & \lambda_i \end{pmatrix}
 ```
 
-> **핵심:** 최적 기저 $`B`$는 $`B^{-1}AB = J`$를 준다.
+따라서 **최적 기저 $`B`$는 $`B^{-1}AB = J`$를 준다.**
 
 ---
 
@@ -1084,72 +1084,24 @@ B^{-1}AB = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 
 
 ---
 
-### 3.8 예제: 3x3 Jordan 형식
+### 3.8 Jordan 연쇄
+
+고유값 $`\lambda`$에 독립 고유벡터가 하나뿐이고 그 Jordan 블록의 크기가 $`k`$이면, 블록에 대응하는 기저 벡터는 다음 **Jordan 연쇄(Jordan chain)** 로 구한다.
 
 ```math
-A = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}, \quad \lambda^3 = 0 \;\Rightarrow\; \lambda = 0
+(A - \lambda I)\mathbf{x}_1 = \mathbf{0}, \quad (A - \lambda I)\mathbf{x}_2 = \mathbf{x}_1, \quad \ldots, \quad (A - \lambda I)\mathbf{x}_k = \mathbf{x}_{k-1}
 ```
 
-**(i)** 고유벡터 찾기: $`(A - \lambda I)\mathbf{x} = \mathbf{0}`$
+$`\mathbf{x}_1`$은 고유벡터이고, 연쇄를 거슬러 올라가면 $`(A - \lambda I)^j\mathbf{x}_j = \mathbf{0}`$이다. $`A\mathbf{x}_1 = \lambda\mathbf{x}_1`$이고 $`A\mathbf{x}_j = \lambda\mathbf{x}_j + \mathbf{x}_{j-1}`$이므로, $`B = (\mathbf{x}_1 \; \cdots \; \mathbf{x}_k)`$로 두면 $`B^{-1}AB`$는 대각선에 $`\lambda`$, 그 바로 위에 1이 있는 $`k \times k`$ Jordan 블록이다. 3.7절은 $`k = 2`$인 경우이다.
+
+**예제:** $`A = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}`$는 $`\lambda^3 = 0`$이므로 $`\lambda = 0`$(삼중근)이고, $`A`$의 랭크가 2이므로 독립 고유벡터는 하나뿐이다. 고유벡터에서 시작해 연쇄의 방정식을 차례로 풀고, 일반화 고유벡터의 첫 성분(자유 변수)은 3.7절과 같이 0으로 택하면 다음을 얻는다.
 
 ```math
-(A - 0 \cdot I)\mathbf{x} = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}
-```
-
-$`x_3 = 0`$이고 $`x_2 + 2x_3 = 0`$에서 $`x_2 = 0`$이며, $`x_1`$은 자유 변수이다.
-
-```math
-\Rightarrow \mathbf{x}_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}
-```
-
-**(ii)** 첫 번째 일반화 고유벡터 찾기: $`(A - \lambda I)\mathbf{x}_2 = \mathbf{x}_1`$
-
-```math
-\begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}
-```
-
-$`x_3 = 0`$이고 $`x_2 + 2x_3 = 1`$에서 $`x_2 = 1`$이며, 자유 변수 $`x_1`$은 $`x_1 = 0`$으로 택한다.
-
-```math
-\Rightarrow \mathbf{x}_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
-```
-
-**(iii)** 두 번째 일반화 고유벡터 찾기: $`(A - \lambda I)\mathbf{x}_3 = \mathbf{x}_2`$
-
-```math
-\begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
-```
-
-$`x_3 = 1`$이고 $`x_2 + 2x_3 = 0`$에서 $`x_2 = -2`$이며, $`x_1 = 0`$으로 택한다.
-
-```math
-\Rightarrow \mathbf{x}_3 = \begin{pmatrix} 0 \\ -2 \\ 1 \end{pmatrix}
-```
-
-**(iv)** Jordan 연쇄 (Jordan chains):
-
-```math
-(A - \lambda I)\mathbf{x}_1 = \mathbf{0}
-```
-```math
-(A - \lambda I)^2\mathbf{x}_2 = (A - \lambda I)\mathbf{x}_1 = \mathbf{0}
-```
-```math
-(A - \lambda I)^3\mathbf{x}_3 = (A - \lambda I)^2\mathbf{x}_2 = \mathbf{0}
-```
-
-기저를 형성하면:
-
-```math
-B = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}, \quad B^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}
+\mathbf{x}_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \quad \mathbf{x}_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}, \quad \mathbf{x}_3 = \begin{pmatrix} 0 \\ -2 \\ 1 \end{pmatrix}
 ```
 
 ```math
-B^{-1}AB = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}
-```
-
-```math
-= \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} = J
+B = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}, \quad B^{-1}AB = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} = J
 ```
 
 이것은 고유값 $`\lambda = 0`$인 **1개의 Jordan 블록** (3x3)이다.

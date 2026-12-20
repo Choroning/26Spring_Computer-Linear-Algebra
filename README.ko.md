@@ -23,6 +23,8 @@
 ## 📝 레포지토리 소개
 
 - `Lecture-Notes/`에는 교재의 장 번호(`Ch01`\~`Ch08`)를 따른 강의 노트가 있습니다.
+- `Ch09`는 강의계획서의 15주차 주제(Linear Algebra in Optimization)이지만 수업에서 진행하지 않아 보충한 단원입니다.
+- `Ch10`은 수업에서 다루지 않은 NumPy 수치 계산을 보충한 단원이므로, 진도 표의 어느 주차에도 대응하지 않습니다.
 - 모든 강의 노트는 영어(`.md`)와 한국어(`.ko.md`) 파일이 짝을 이룹니다.
 - 과제 풀이는 올리지 않았습니다.
 
@@ -56,6 +58,7 @@
 |:-----|:-------:|:----:|:------|
 |Python 3|Python Software Foundation|macOS|    |
 |NumPy|NumFOCUS|macOS|수치 연산|
+|SciPy|NumFOCUS|macOS|과학 계산 (LU 분해, 행렬 지수 함수)|
 |Matplotlib|NumFOCUS|macOS|시각화|
 |JupyterLab|Project Jupyter|macOS|대화형 노트북|
 

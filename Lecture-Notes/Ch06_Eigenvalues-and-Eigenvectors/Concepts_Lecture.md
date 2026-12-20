@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-18
+> **Last Updated:** 2026-12-20
 >
 > Introduction to Linear Algebra, Strang, Ch 6
 
@@ -1854,35 +1854,15 @@ ii) $`\lambda_1 \lambda_2 = ad - bc > 0`$ (determinant positive)
 
 **Example 5:** Solve $`y'' + 4y' + 3y = 0`$
 
-Substitute $`y`$ with $`e^{\lambda t}`$: $`(\lambda^2 + 4\lambda + 3)e^{\lambda t} = 0`$
+Substituting $`y = e^{\lambda t}`$ gives $`\lambda^2 + 4\lambda + 3 = (\lambda + 1)(\lambda + 3) = 0`$, so $`\lambda = -1, -3`$ and $`y(t) = c_1 e^{-t} + c_2 e^{-3t}`$. Both solutions decay, so this is a **stable** solution.
 
-$`\implies \lambda^2 + 4\lambda + 3 = 0 \implies (\lambda + 3)(\lambda + 1) = 0`$
-
-$`\therefore \lambda = -1, -3`$
-
-$`\implies y(t) = c_1 e^{-t} + c_2 e^{-3t}`$, a decaying solution and hence a **stable** solution.
-
-Introduce $`\mathbf{u} = \begin{pmatrix} y' \\ y \end{pmatrix}`$: $`y'' = -4y' - 3y`$, $`y' = y'`$
-
-```math
-\frac{d}{dt}\begin{pmatrix} y' \\ y \end{pmatrix} = \begin{pmatrix} -4 & -3 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} y' \\ y \end{pmatrix}, \quad \frac{d\mathbf{u}}{dt} = A\mathbf{u}
-```
-
-$`|A - \lambda I| = \begin{vmatrix} -4 - \lambda & -3 \\ 1 & -\lambda \end{vmatrix} = \lambda^2 + 4\lambda + 3 = 0`$, so $`\lambda = -1, -3`$.
-
-Corresponding eigenvectors:
-
-$`\begin{pmatrix} -4+1 & -3 \\ 1 & +1 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \to \mathbf{x}_1 = \begin{pmatrix} -1 \\ 1 \end{pmatrix}`$
-
-$`\begin{pmatrix} -4+3 & -3 \\ 1 & +3 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \to \mathbf{x}_2 = \begin{pmatrix} -3 \\ 1 \end{pmatrix}`$
-
-The complete solution is:
+With $`\mathbf{u} = \begin{pmatrix} y' \\ y \end{pmatrix}`$, the matrix of Section 4.6 with $`\tilde{b} = 4`$, $`\tilde{k} = 3`$ is $`A = \begin{pmatrix} -4 & -3 \\ 1 & 0 \end{pmatrix}`$, and its characteristic equation is the one above. The eigenvectors $`(\lambda, 1)`$ of Section 4.6 give $`\mathbf{x}_1 = (-1, 1)`$ and $`\mathbf{x}_2 = (-3, 1)`$, so the complete solution is:
 
 ```math
 \begin{pmatrix} y' \\ y \end{pmatrix} = \mathbf{u}(t) = c_1 e^{-t}\begin{pmatrix} -1 \\ 1 \end{pmatrix} + c_2 e^{-3t}\begin{pmatrix} -3 \\ 1 \end{pmatrix}
 ```
 
-This leads to $`y(t) = c_1 e^{-t} + c_2 e^{-3t}`$.
+Its second component is $`y(t) = c_1 e^{-t} + c_2 e^{-3t}`$.
 
 **Example 6:** $`y'' - 2y' + y = 0`$
 

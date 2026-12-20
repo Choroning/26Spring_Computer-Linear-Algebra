@@ -2,7 +2,7 @@
 
 [Repository Guide](../../README.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **Last Updated:** 2026-11-17
+> **Last Updated:** 2026-12-20
 >
 > Introduction to Linear Algebra, Strang, Ch 8
 
@@ -50,7 +50,7 @@
   - [3.5 Best Basis 3: Generalized Eigenvectors (Jordan Form)](#35-best-basis-3-generalized-eigenvectors-jordan-form)
   - [3.6 Jordan Form: Structure and Definition](#36-jordan-form-structure-and-definition)
   - [3.7 Example: 2x2 Jordan Form](#37-example-2x2-jordan-form)
-  - [3.8 Example: 3x3 Jordan Form](#38-example-3x3-jordan-form)
+  - [3.8 Jordan Chains](#38-jordan-chains)
   - [3.9 Basis for Function Space](#39-basis-for-function-space)
   - [3.10 Orthogonal Bases for Function Space](#310-orthogonal-bases-for-function-space)
   - [3.11 Constructing the Legendre Basis via Gram-Schmidt](#311-constructing-the-legendre-basis-via-gram-schmidt)
@@ -1030,7 +1030,7 @@ where each **Jordan block** $`J_i`$ is:
 J_i = \begin{pmatrix} \lambda_i & 1 & 0 & \cdots & 0 \\ 0 & \lambda_i & 1 & \cdots & 0 \\ \vdots & & \ddots & \ddots & \vdots \\ 0 & \cdots & 0 & \lambda_i & 1 \\ 0 & \cdots & 0 & 0 & \lambda_i \end{pmatrix}
 ```
 
-> **Key Point:** The best basis $`B`$ gives $`B^{-1}AB = J`$.
+So **the best basis $`B`$ gives $`B^{-1}AB = J`$.**
 
 ---
 
@@ -1084,72 +1084,24 @@ This is **1 Jordan block** (2x2).
 
 ---
 
-### 3.8 Example: 3x3 Jordan Form
+### 3.8 Jordan Chains
+
+If an eigenvalue $`\lambda`$ has only one independent eigenvector and its Jordan block has size $`k`$, the basis vectors for that block come from the following **Jordan chain**.
 
 ```math
-A = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}, \quad \lambda^3 = 0 \;\Rightarrow\; \lambda = 0
+(A - \lambda I)\mathbf{x}_1 = \mathbf{0}, \quad (A - \lambda I)\mathbf{x}_2 = \mathbf{x}_1, \quad \ldots, \quad (A - \lambda I)\mathbf{x}_k = \mathbf{x}_{k-1}
 ```
 
-**(i)** Find eigenvector: $`(A - \lambda I)\mathbf{x} = \mathbf{0}`$
+$`\mathbf{x}_1`$ is an eigenvector, and going back along the chain gives $`(A - \lambda I)^j\mathbf{x}_j = \mathbf{0}`$. Since $`A\mathbf{x}_1 = \lambda\mathbf{x}_1`$ and $`A\mathbf{x}_j = \lambda\mathbf{x}_j + \mathbf{x}_{j-1}`$, taking $`B = (\mathbf{x}_1 \; \cdots \; \mathbf{x}_k)`$ makes $`B^{-1}AB`$ the $`k \times k`$ Jordan block with $`\lambda`$ on the diagonal and 1's just above it. Section 3.7 is the case $`k = 2`$.
+
+**Example:** $`A = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}`$ has $`\lambda^3 = 0`$, so $`\lambda = 0`$ (a triple root), and since $`A`$ has rank 2 there is only one independent eigenvector. Starting from the eigenvector, solve the chain equations in order and, as in Section 3.7, choose the first component (the free variable) of each generalized eigenvector to be 0:
 
 ```math
-(A - 0 \cdot I)\mathbf{x} = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}
-```
-
-$`x_3 = 0`$, then $`x_2 + 2x_3 = 0`$ gives $`x_2 = 0`$, and $`x_1`$ is a free variable.
-
-```math
-\Rightarrow \mathbf{x}_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}
-```
-
-**(ii)** Find first generalized eigenvector: $`(A - \lambda I)\mathbf{x}_2 = \mathbf{x}_1`$
-
-```math
-\begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}
-```
-
-$`x_3 = 0`$, then $`x_2 + 2x_3 = 1`$ gives $`x_2 = 1`$, and we choose the free variable $`x_1 = 0`$.
-
-```math
-\Rightarrow \mathbf{x}_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
-```
-
-**(iii)** Find second generalized eigenvector: $`(A - \lambda I)\mathbf{x}_3 = \mathbf{x}_2`$
-
-```math
-\begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}
-```
-
-$`x_3 = 1`$, then $`x_2 + 2x_3 = 0`$ gives $`x_2 = -2`$, and we choose $`x_1 = 0`$.
-
-```math
-\Rightarrow \mathbf{x}_3 = \begin{pmatrix} 0 \\ -2 \\ 1 \end{pmatrix}
-```
-
-**(iv)** Jordan chains:
-
-```math
-(A - \lambda I)\mathbf{x}_1 = \mathbf{0}
-```
-```math
-(A - \lambda I)^2\mathbf{x}_2 = (A - \lambda I)\mathbf{x}_1 = \mathbf{0}
-```
-```math
-(A - \lambda I)^3\mathbf{x}_3 = (A - \lambda I)^2\mathbf{x}_2 = \mathbf{0}
-```
-
-Form the basis:
-
-```math
-B = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}, \quad B^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}
+\mathbf{x}_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \quad \mathbf{x}_2 = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}, \quad \mathbf{x}_3 = \begin{pmatrix} 0 \\ -2 \\ 1 \end{pmatrix}
 ```
 
 ```math
-B^{-1}AB = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}
-```
-
-```math
-= \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} = J
+B = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}, \quad B^{-1}AB = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix} = J
 ```
 
 This is **1 Jordan block** (3x3) with eigenvalue $`\lambda = 0`$.

@@ -23,6 +23,8 @@ This repository archives lecture notes for the Computer Linear Algebra course.
 ## 📝 About This Repository
 
 - `Lecture-Notes/` holds lecture notes that follow the textbook's chapter numbers (`Ch01`-`Ch08`).
+- `Ch09` is a supplementary unit on the planned topic of week 15 in the syllabus (Linear Algebra in Optimization), which the course did not reach.
+- `Ch10` is a supplementary unit on numerical computation with NumPy, which the course did not cover, so it does not correspond to any week of the progress table.
 - Every lecture note comes as an English (`.md`) and Korean (`.ko.md`) pair.
 - Homework solutions are not included.
 
@@ -56,6 +58,7 @@ A course taught in English on the basic concepts of linear algebra, such as vect
 |:-----|:-------:|:----:|:------|
 |Python 3|Python Software Foundation|macOS|    |
 |NumPy|NumFOCUS|macOS|Numerical computing|
+|SciPy|NumFOCUS|macOS|Scientific computing (LU factorization, matrix exponential)|
 |Matplotlib|NumFOCUS|macOS|Visualization|
 |JupyterLab|Project Jupyter|macOS|Interactive notebooks|
 
