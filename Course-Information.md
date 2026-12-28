@@ -32,6 +32,7 @@
 - **Department:** Department of Computer Science and Software Engineering
 - **Intended For:** Third-year students
 - **Prerequisites:** Discrete Mathematics (recommended)
+- **Credits:** 3 credits (3 hours per week)
 - **Class Format:** Lectures are given in English, and each week consists of 2 hours of online classes and 1 hour of in-person class.
 
 ---
