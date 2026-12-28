@@ -2,16 +2,16 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-12-20
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Linear Algebra, Strang, Ch 8
 
 > **학습 목표:**
-> 1. 선형 변환을 정의하고 선형성을 검증할 수 있다
-> 2. 선형 변환의 행렬 표현을 구성할 수 있다
+> 1. 선형변환을 정의하고 선형성을 검증할 수 있다
+> 2. 선형변환의 행렬 표현을 구성할 수 있다
 > 3. 변환의 핵(kernel)과 치역(range)을 분석할 수 있다
 > 4. 기저 변환과 Jordan 형식을 이용해 변환의 좋은 기저를 찾을 수 있다
-> 5. 선형 변환이 단사인지 전사인지 판정할 수 있다
+> 5. 선형변환이 단사인지 전사인지 판정할 수 있다
 
 ---
 
@@ -19,19 +19,19 @@
 
 ## 목차
 
-- [1. 선형 변환의 개념 (8.1)](#1-선형-변환의-개념-81)
+- [1. 선형변환의 개념 (8.1)](#1-선형변환의-개념-81)
   - [1.1 정의와 선형성 조건](#11-정의와-선형성-조건)
-  - [1.2 선형 변환의 형식적 정의](#12-선형-변환의-형식적-정의)
+  - [1.2 선형변환의 형식적 정의](#12-선형변환의-형식적-정의)
   - [1.3 비선형 예제: 이동 변환과 아핀 변환](#13-비선형-예제-이동-변환과-아핀-변환)
   - [1.4 선형 및 비선형 변환의 예제들](#14-선형-및-비선형-변환의-예제들)
-  - [1.5 기저에 의해 결정되는 선형 변환](#15-기저에-의해-결정되는-선형-변환)
+  - [1.5 기저에 의해 결정되는 선형변환](#15-기저에-의해-결정되는-선형변환)
   - [1.6 기하학적 해석: 직선을 직선으로](#16-기하학적-해석-직선을-직선으로)
-  - [1.7 미적분에서의 선형 변환 (미분)](#17-미적분에서의-선형-변환-미분)
+  - [1.7 미적분에서의 선형변환 (미분)](#17-미적분에서의-선형변환-미분)
   - [1.8 예제 5: 적분도 선형이다](#18-예제-5-적분도-선형이다)
   - [1.9 예제 6: z=1 평면으로의 사영 (비선형)](#19-예제-6-z1-평면으로의-사영-비선형)
   - [1.10 예제 7: 가역 행렬과 치역/핵](#110-예제-7-가역-행렬과-치역핵)
   - [1.11 단사 변환과 전사 변환](#111-단사-변환과-전사-변환)
-- [2. 선형 변환의 행렬 (8.2)](#2-선형-변환의-행렬-82)
+- [2. 선형변환의 행렬 (8.2)](#2-선형변환의-행렬-82)
   - [2.1 핵심 아이디어 요약](#21-핵심-아이디어-요약)
   - [2.2 기저의 선택과 표준 행렬](#22-기저의-선택과-표준-행렬)
   - [2.3 예제 1: R^2에서 R^3으로의 표준 기저](#23-예제-1-r2에서-r3으로의-표준-기저)
@@ -61,17 +61,17 @@
 
 <br>
 
-## 1. 선형 변환의 개념 (8.1)
+## 1. 선형변환의 개념 (8.1)
 
 ### 1.1 정의와 선형성 조건
 
 **장 개요:**
 
-- **8.1** 선형 변환의 개념 (Idea of a Linear Transformation)
-- **8.2** 선형 변환의 행렬 (The Matrix of a Linear Transformation)
+- **8.1** 선형변환의 개념 (Idea of a Linear Transformation)
+- **8.2** 선형변환의 행렬 (The Matrix of a Linear Transformation)
 - **8.3** 좋은 기저 찾기 (The Search for a Good Basis)
 
-**선형 변환(linear transformation)** $`T`$는 벡터 $`\mathbf{u}`$를 벡터 $`T(\mathbf{u})`$로 보낸다:
+**선형변환(linear transformation)** $`T`$는 벡터 $`\mathbf{u}`$를 벡터 $`T(\mathbf{u})`$로 보낸다:
 
 ```math
 T: \mathbf{u} \longrightarrow T(\mathbf{u})
@@ -83,19 +83,19 @@ T: \mathbf{u} \longrightarrow T(\mathbf{u})
 T(c\mathbf{u} + d\mathbf{w}) = c\,T(\mathbf{u}) + d\,T(\mathbf{w})
 ```
 
-선형 변환은 항상 $`T(\mathbf{0}) = \mathbf{0}`$을 만족한다.
+선형변환은 항상 $`T(\mathbf{0}) = \mathbf{0}`$을 만족한다.
 
 따라서 $`\mathbf{u}_0 \neq \mathbf{0}`$이면 $`T(\mathbf{u}) = \mathbf{u} + \mathbf{u}_0`$은 선형이 **아니다** ($`T(\mathbf{0}) = \mathbf{u}_0 \neq \mathbf{0}`$이므로).
 
 입력 벡터 $`\mathbf{u}`$와 출력 $`T(\mathbf{u})`$는 $`\mathbb{R}^n`$ 또는 행렬 공간(matrix space) 또는 함수 공간(function space)에 속할 수 있다.
 
-$`A`$가 $`m \times n`$이면, $`T(\mathbf{u}) = A\mathbf{u}`$는 선형이며, 입력 공간 $`\mathbb{R}^n`$에서 출력 공간 $`\mathbb{R}^m`$으로의 변환이다.
+$`A`$가 $`m \times n`$이면, $`T(\mathbf{u}) = A\mathbf{u}`$는 선형이며, 입력공간 $`\mathbb{R}^n`$에서 출력 공간 $`\mathbb{R}^m`$으로의 변환이다.
 
 **미분(derivative)** $`T(f) = \dfrac{df}{dx}`$는 선형이다.
 
 **적분(integral)** $`T^+(f) = \displaystyle\int_0^x f(t)\,dt`$은 그 유사역(pseudoinverse)이다.
 
-두 선형 변환의 **곱(product)** $`ST`$도 여전히 선형이다:
+두 선형변환의 **곱(product)** $`ST`$도 여전히 선형이다:
 
 ```math
 (ST)(\mathbf{u}) = S(T(\mathbf{u}))
@@ -103,7 +103,7 @@ $`A`$가 $`m \times n`$이면, $`T(\mathbf{u}) = A\mathbf{u}`$는 선형이며, 
 
 ---
 
-### 1.2 선형 변환의 형식적 정의
+### 1.2 선형변환의 형식적 정의
 
 $`A: \mathbf{u} \longrightarrow A\mathbf{u}`$
 
@@ -130,7 +130,7 @@ $`\mathbf{y} = \mathbf{u} + \mathbf{w}`$에 대해 무슨 일이 일어나는가
 A\mathbf{y} = A(\mathbf{u} + \mathbf{w}) = A\mathbf{u} + A\mathbf{w}
 ```
 
-행렬 곱셈 $`T(\mathbf{u}) = A\mathbf{u}`$는 선형 변환을 제공한다.
+행렬 곱셈 $`T(\mathbf{u}) = A\mathbf{u}`$는 선형변환을 제공한다.
 
 변환 $`T`$는 벡터 공간 $`V`$에 속하는 각 입력 벡터 $`\mathbf{u}`$에 대해 출력 $`T(\mathbf{u})`$를 할당한다.
 
@@ -204,9 +204,9 @@ flowchart LR
 
 *그림 1. 컴퓨터 그래픽스의 아핀 변환: 회전 뒤 이동*
 
-> **[컴퓨터그래픽스]** 컴퓨터그래픽스는 도형을 화면에 배치할 때 회전, 크기 조절, 이동 같은 좌표 변환을 차례로 적용한다. 이 가운데 이동은 원점을 고정하지 않으므로 선형 변환이 아니며, 회전과 이동을 함께 쓰는 배치는 이 절의 아핀 변환으로 다룬다.
+> **[컴퓨터그래픽스]** 컴퓨터그래픽스는 도형을 화면에 배치할 때 회전, 크기 조절, 이동 같은 좌표 변환을 차례로 적용한다. 이 가운데 이동은 원점을 고정하지 않으므로 선형변환이 아니며, 회전과 이동을 함께 쓰는 배치는 이 절의 아핀 변환으로 다룬다.
 
-> **[딥러닝]** 신경망의 완전 연결 계층(fully connected layer)은 입력 $`\mathbf{x}`$에 가중치 행렬 $`W`$를 곱하고 편향 벡터 $`\mathbf{b}`$를 더해 $`\mathbf{y} = W\mathbf{x} + \mathbf{b}`$를 계산한다. $`\mathbf{b} \neq \mathbf{0}`$이면 이 계층은 선형 변환이 아니라 이 절의 아핀 변환이다. 아핀 변환의 합성은 다시 아핀 변환이므로, 계층을 쌓아 표현력을 얻으려면 계층 사이에 비선형 활성화 함수를 두어야 한다.
+> **[딥러닝]** 신경망의 완전 연결 계층(fully connected layer)은 입력 $`\mathbf{x}`$에 가중치 행렬 $`W`$를 곱하고 편향 벡터 $`\mathbf{b}`$를 더해 $`\mathbf{y} = W\mathbf{x} + \mathbf{b}`$를 계산한다. $`\mathbf{b} \neq \mathbf{0}`$이면 이 계층은 선형변환이 아니라 이 절의 아핀 변환이다. 아핀 변환의 합성은 다시 아핀 변환이므로, 계층을 쌓아 표현력을 얻으려면 계층 사이에 비선형 활성화 함수를 두어야 한다.
 
 ---
 
@@ -290,7 +290,7 @@ T(c_1\mathbf{u}_1 + c_2\mathbf{u}_2 + \cdots + c_n\mathbf{u}_n) = c_1\,T(\mathbf
 
 ---
 
-### 1.5 기저에 의해 결정되는 선형 변환
+### 1.5 기저에 의해 결정되는 선형변환
 
 기저(basis)에 속하는 모든 벡터 $`\mathbf{u}_1, \mathbf{u}_2, \ldots, \mathbf{u}_n`$에 대해 $`T(\mathbf{u}_1), \ldots, T(\mathbf{u}_n)`$을 안다고 하자.
 
@@ -298,22 +298,22 @@ T(c_1\mathbf{u}_1 + c_2\mathbf{u}_2 + \cdots + c_n\mathbf{u}_n) = c_1\,T(\mathbf
 
 선형성에 의해 $`T(\mathbf{y}) = c_1T(\mathbf{u}_1) + \cdots + c_nT(\mathbf{u}_n)`$이므로, 공간의 모든 $`\mathbf{y}`$에 대해 $`T(\mathbf{y})`$를 알 수 있다.
 
-> **핵심:** 선형 변환은 기저에 대한 작용에 의해 완전히 결정된다.
+> **핵심:** 선형변환은 기저에 대한 작용에 의해 완전히 결정된다.
 
 ---
 
 ### 1.6 기하학적 해석: 직선을 직선으로
 
-선형 변환은 다음을 보존한다:
+선형변환은 다음을 보존한다:
 - **직선을 직선으로** 보낸다 (lines to lines).
 - **삼각형을 삼각형으로** 보낸다 (triangles to triangles).
 - **등간격 점들을 등간격 점들로** 보낸다 (equally spaced points go to equally spaced points).
 
-> **주의:** 가역이 아닌 선형 변환에서는 직선이 한 점으로, 삼각형이 선분이나 한 점으로 찌그러질 수 있다. 위 성질은 가역인 선형 변환에서 그대로 성립한다.
+> **주의:** 가역이 아닌 선형변환에서는 직선이 한 점으로, 삼각형이 선분이나 한 점으로 찌그러질 수 있다. 위 성질은 가역인 선형변환에서 그대로 성립한다.
 
 ---
 
-### 1.7 미적분에서의 선형 변환 (미분)
+### 1.7 미적분에서의 선형변환 (미분)
 
 **예제 4.** $`T(u) = \dfrac{d}{dt}(u)`$
 
@@ -325,7 +325,7 @@ T(cu + dw) = \frac{d}{dt}(cu + dw) = c\frac{du}{dt} + d\frac{dw}{dt} = c\,T(u) +
 
 여기서 $`c, d \in \mathbb{R}`$이다.
 
-> **[미적분학]** 미분의 선형성은 미적분학에서 배우는 합의 법칙 $`(u + w)' = u' + w'`$과 상수배 법칙 $`(cu)' = cu'`$을 합친 것이다. 이 절은 두 법칙을 선형 변환의 두 조건으로 읽어, 미분과 적분을 함수 공간 위의 선형 변환과 그 행렬로 다룬다.
+> **[미적분학]** 미분의 선형성은 미적분학에서 배우는 합의 법칙 $`(u + w)' = u' + w'`$과 상수배 법칙 $`(cu)' = cu'`$을 합친 것이다. 이 절은 두 법칙을 선형변환의 두 조건으로 읽어, 미분과 적분을 함수 공간 위의 선형변환과 그 행렬로 다룬다.
 
 **$`T`$의 영공간 (nullspace):**
 
@@ -381,7 +381,7 @@ T: \begin{pmatrix} a \\ b \\ c \end{pmatrix} \longrightarrow \begin{pmatrix} b \
 a + bt + ct^2 \longrightarrow b + 2ct
 ```
 
-선형 변환 $`\dfrac{d}{dt}`$는 $`A\mathbf{u}`$에 대응된다:
+선형변환 $`\dfrac{d}{dt}`$는 $`A\mathbf{u}`$에 대응된다:
 
 ```math
 \begin{pmatrix} b \\ 2c \end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}\begin{pmatrix} a \\ b \\ c \end{pmatrix}
@@ -455,7 +455,7 @@ T^{-1}(T(\mathbf{u})) = A^{-1}(A\mathbf{u}) = \mathbf{u}
 
 $`T(\mathbf{u}) = A\mathbf{u}`$, $`S(\mathbf{u}) = B\mathbf{u}`$이면, $`T \circ S(\mathbf{u})`$는 $`AB\mathbf{u}`$에 대응된다.
 
-**질문.** $`V = \mathbb{R}^n`$에서 $`W = \mathbb{R}^m`$으로의 모든 선형 변환은 행렬에 의해 생성되는가? **그렇다.**
+**질문.** $`V = \mathbb{R}^n`$에서 $`W = \mathbb{R}^m`$으로의 모든 선형변환은 행렬에 의해 생성되는가? **그렇다.**
 
 모든 $`A\mathbf{u}`$의 집합이 **열공간(column space)** 이다.
 
@@ -479,7 +479,7 @@ T\text{의 핵 (Kernel)} = T(\mathbf{u}) = \mathbf{0}\text{인 모든 입력} \q
 
 > **용어 정의:** **전사 변환 (Onto Transformation).** $`W`$의 각 벡터가 적어도 하나의 입력의 상인 변환 $`T: V \to W`$를 말한다. 즉 치역이 공역 $`W`$ 전체와 같다.
 
-선형 변환의 단사 여부는 핵으로 판정할 수 있다. 선형성에 의해 $`T(\mathbf{u}) = T(\mathbf{w})`$는 $`T(\mathbf{u} - \mathbf{w}) = \mathbf{0}`$과 같으므로, 다음이 성립한다.
+선형변환의 단사 여부는 핵으로 판정할 수 있다. 선형성에 의해 $`T(\mathbf{u}) = T(\mathbf{w})`$는 $`T(\mathbf{u} - \mathbf{w}) = \mathbf{0}`$과 같으므로, 다음이 성립한다.
 
 ```math
 T\text{가 단사} \iff T\text{의 핵} = \lbrace\mathbf{0}\rbrace
@@ -508,7 +508,7 @@ $`B`$는 $`2 \times 3`$ 행렬이고 $`r = 2 = m`$이므로 전사이다. $`r < 
 
 <br>
 
-## 2. 선형 변환의 행렬 (8.2)
+## 2. 선형변환의 행렬 (8.2)
 
 ### 2.1 핵심 아이디어 요약
 
@@ -528,7 +528,7 @@ $`B`$는 $`2 \times 3`$ 행렬이고 $`r = 2 = m`$이므로 전사이다. $`r < 
 
 ### 2.2 기저의 선택과 표준 행렬
 
-변환 $`T`$는 입력 공간 $`V`$에서 출력 공간 $`W`$로 사상한다:
+변환 $`T`$는 입력공간 $`V`$에서 출력 공간 $`W`$로 사상한다:
 
 ```math
 V \xrightarrow{T} W
@@ -561,7 +561,7 @@ $`T: \mathbb{R}^2 \to \mathbb{R}^3`$
 \mathbf{u}_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \longrightarrow T(\mathbf{u}_2) = \begin{pmatrix} 5 \\ 5 \\ 5 \end{pmatrix}
 ```
 
-이 선형 변환을 행렬 $`A`$로 표현하면:
+이 선형변환을 행렬 $`A`$로 표현하면:
 
 ```math
 A = \begin{pmatrix} T(\mathbf{u}_1) & T(\mathbf{u}_2) \end{pmatrix} = \begin{pmatrix} 2 & 5 \\ 3 & 5 \\ 4 & 5 \end{pmatrix}
@@ -585,7 +585,7 @@ T(c_1\mathbf{u}_1 + c_2\mathbf{u}_2) = c_1\,T(\mathbf{u}_1) + c_2\,T(\mathbf{u}_
 
 ### 2.4 T에 대한 행렬의 구성
 
-**임의의** 선형 변환에 대한 행렬을 구성한다.
+**임의의** 선형변환에 대한 행렬을 구성한다.
 
 ```math
 V \xrightarrow{T} W, \quad \dim V = n, \quad \dim W = m
@@ -703,7 +703,7 @@ $`V = I`$이면 $`\mathbf{c} = \mathbf{u} = (x, y)^T`$이므로, $`W`$에서의 
 
 $`T(u) = \dfrac{du}{dx}`$
 
-입력 공간: $`V = \text{span}\lbrace1, x, x^2, x^3\rbrace`$, 기저 $`\mathbf{u}_1 = 1,\; \mathbf{u}_2 = x,\; \mathbf{u}_3 = x^2,\; \mathbf{u}_4 = x^3`$.
+입력공간: $`V = \text{span}\lbrace1, x, x^2, x^3\rbrace`$, 기저 $`\mathbf{u}_1 = 1,\; \mathbf{u}_2 = x,\; \mathbf{u}_3 = x^2,\; \mathbf{u}_4 = x^3`$.
 
 출력 공간: $`W = \text{span}\lbrace1, x, x^2\rbrace`$, 기저 $`\mathbf{w}_1 = 1,\; \mathbf{w}_2 = x,\; \mathbf{w}_3 = x^2`$.
 
@@ -812,7 +812,7 @@ U \xrightarrow{S} V \xrightarrow{T} W
 B: n \times p, \quad A: m \times n
 ```
 
-선형 변환 $`TS`$는 다음과 같이 작용한다:
+선형변환 $`TS`$는 다음과 같이 작용한다:
 - $`U`$의 임의의 벡터 $`\mathbf{u}`$에서 시작한다.
 - $`V`$의 $`S(\mathbf{u})`$로 이동한다.
 - 그런 다음 $`W`$의 $`T(S(\mathbf{u}))`$로 이동한다.
@@ -1229,19 +1229,19 @@ $`b_3`$은 $`x^2`$에서 $`1`$ 방향 성분을 빼서 얻는다: $`b_3 = x^2 - 
 
 | 개념 | 핵심 요약 |
 |:-----|:-----|
-| 선형 변환 (Linear Transformation) | $`T(c\mathbf{u} + d\mathbf{w}) = cT(\mathbf{u}) + dT(\mathbf{w})`$를 만족하며, 가산성과 동차성을 모두 만족해야 한다. |
-| $`T(\mathbf{0}) = \mathbf{0}`$ | 모든 선형 변환은 영벡터를 영벡터로 보낸다. |
+| 선형변환 (Linear Transformation) | $`T(c\mathbf{u} + d\mathbf{w}) = cT(\mathbf{u}) + dT(\mathbf{w})`$를 만족하며, 가산성과 동차성을 모두 만족해야 한다. |
+| $`T(\mathbf{0}) = \mathbf{0}`$ | 모든 선형변환은 영벡터를 영벡터로 보낸다. |
 | 비선형 예제 | 노름 $`\Vert\mathbf{u}\Vert`$과 이동 $`\mathbf{u} + \mathbf{u}_0`$($`\mathbf{u}_0 \neq \mathbf{0}`$)은 선형이 아니다. |
-| 아핀 변환 (Affine) | $`T(\mathbf{u}) = A\mathbf{u} + \mathbf{u}_0`$는 선형 변환에 이동을 더한 것으로, 컴퓨터 그래픽스에서 사용된다. |
+| 아핀 변환 (Affine) | $`T(\mathbf{u}) = A\mathbf{u} + \mathbf{u}_0`$는 선형변환에 이동을 더한 것으로, 컴퓨터 그래픽스에서 사용된다. |
 | 내적 (Dot product) | $`T(\mathbf{u}) = \mathbf{a}^T\mathbf{u}`$는 선형이다. |
-| 미분 (Derivative) | $`T(u) = du/dt`$는 함수 공간에서의 선형 변환이다. |
+| 미분 (Derivative) | $`T(u) = du/dt`$는 함수 공간에서의 선형변환이다. |
 | 적분 (Integration) | $`T^+(f) = \int_0^x f(t)\,dt`$도 선형이며, 그 행렬 $`A^+`$은 $`AA^+ = I`$를 만족한다. |
 | $`z=1`$으로의 사영 | $`T(\mathbf{0}) \neq \mathbf{0}`$이므로 선형이 아니다. |
 | 치역과 핵 (Range and Kernel) | $`T`$의 치역은 $`A`$의 열공간이고, $`T`$의 핵은 $`A`$의 영공간이다. |
 | 정의역, 공역, 상 | 정의역은 입력의 공간, 공역은 출력의 공간이고, $`\mathbf{u}`$의 상은 $`T(\mathbf{u})`$이다. |
-| 단사 변환 (One-to-One) | 각 출력이 많아야 하나의 입력의 상이며, 선형 변환에서는 핵이 $`\lbrace\mathbf{0}\rbrace`$인 것과 같고, $`T(\mathbf{u}) = A\mathbf{u}`$이면 $`r = n`$인 것과 같다. |
+| 단사 변환 (One-to-One) | 각 출력이 많아야 하나의 입력의 상이며, 선형변환에서는 핵이 $`\lbrace\mathbf{0}\rbrace`$인 것과 같고, $`T(\mathbf{u}) = A\mathbf{u}`$이면 $`r = n`$인 것과 같다. |
 | 전사 변환 (Onto) | 치역이 공역 전체이며, $`T(\mathbf{u}) = A\mathbf{u}`$이면 $`r = m`$인 것과 같다. |
-| 기저에 의한 결정 | 선형 변환은 기저 벡터에서의 값에 의해 완전히 결정된다. |
+| 기저에 의한 결정 | 선형변환은 기저 벡터에서의 값에 의해 완전히 결정된다. |
 | $`T`$의 행렬 | 열 $`j`$는 $`T(\mathbf{u}_j)`$를 출력 기저로 표현한 계수이며, 출력 기저가 표준 기저이면 $`A = (T(\mathbf{u}_1) \;\cdots\; T(\mathbf{u}_n))`$이다. |
 | 표준 행렬 (Standard matrix) | $`I`$의 열을 입출력 기저로 사용하면 $`T(\mathbf{u}) = A\mathbf{u}`$이다. |
 | 기저 변환 (Change of basis) | 새 행렬은 $`B_{\text{out}}^{-1} A B_{\text{in}}`$이며, 항등 변환에서는 $`B = W^{-1}V`$이다. |
@@ -1265,7 +1265,7 @@ $`b_3`$은 $`x^2`$에서 $`1`$ 방향 성분을 빼서 얻는다: $`b_3 = x^2 - 
 
 ## 점검 문제
 
-1. **선형성 판정:** $`T(x, y) = (x + y, 2x)`$와 $`S(x, y) = (x + 1, y)`$가 $`\mathbb{R}^2`$에서 $`\mathbb{R}^2`$로의 선형 변환인지 판정하라.
+1. **선형성 판정:** $`T(x, y) = (x + y, 2x)`$와 $`S(x, y) = (x + 1, y)`$가 $`\mathbb{R}^2`$에서 $`\mathbb{R}^2`$로의 선형변환인지 판정하라.
 
    <details>
    <summary>정답</summary>
@@ -1306,6 +1306,6 @@ $`b_3`$은 $`x^2`$에서 $`1`$ 방향 성분을 빼서 얻는다: $`b_3 = x^2 - 
    <details>
    <summary>정답</summary>
 
-   특성 방정식은 $`(1 - \lambda)(3 - \lambda) + 1 = \lambda^2 - 4\lambda + 4 = (\lambda - 2)^2 = 0`$이므로 $`\lambda = 2`$(중근)이다. $`A - 2I = \begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix}`$의 랭크가 1이므로 독립 고유벡터는 $`\mathbf{x}_1 = (1, 1)^T`$ 하나뿐이다. $`(A - 2I)\mathbf{x}_2 = \mathbf{x}_1`$에서 $`\mathbf{x}_2 = (a, b)^T`$라 하면 $`-a + b = 1`$이므로 $`\mathbf{x}_2 = (0, 1)^T`$로 택할 수 있다. $`B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}`$로 두면 $`B^{-1}AB = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} = J`$이다.
+   특성방정식은 $`(1 - \lambda)(3 - \lambda) + 1 = \lambda^2 - 4\lambda + 4 = (\lambda - 2)^2 = 0`$이므로 $`\lambda = 2`$(중근)이다. $`A - 2I = \begin{pmatrix} -1 & 1 \\ -1 & 1 \end{pmatrix}`$의 랭크가 1이므로 독립 고유벡터는 $`\mathbf{x}_1 = (1, 1)^T`$ 하나뿐이다. $`(A - 2I)\mathbf{x}_2 = \mathbf{x}_1`$에서 $`\mathbf{x}_2 = (a, b)^T`$라 하면 $`-a + b = 1`$이므로 $`\mathbf{x}_2 = (0, 1)^T`$로 택할 수 있다. $`B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}`$로 두면 $`B^{-1}AB = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} = J`$이다.
 
    </details>

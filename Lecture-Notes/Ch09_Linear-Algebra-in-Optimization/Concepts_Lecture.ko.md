@@ -2,15 +2,15 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-12-20
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Linear Algebra, Strang, Ch 9
 
 > **학습 목표:**
 > 1. 다변수 함수의 기울기, Jacobian 행렬, Hessian 행렬을 구하고 2차 근사로 임계점의 종류를 판정할 수 있다
-> 2. 선형 함수, 이차 형식, 최소제곱 오차, 행렬 변수 함수의 기울기를 행렬 표기로 유도할 수 있다
+> 2. 선형함수, 이차 형식, 최소제곱 오차, 행렬 변수 함수의 기울기를 행렬 표기로 유도할 수 있다
 > 3. 다변수 연쇄 법칙을 Jacobian 행렬의 곱으로 쓰고, 역전파가 출력 쪽부터 벡터와 행렬을 곱하는 이유를 설명할 수 있다
-> 4. 경사 하강법, 모멘텀, Newton 방법, 확률적 경사 하강법의 갱신식을 쓰고, 수렴 속도가 Hessian의 조건수에 따라 달라지는 이유를 설명할 수 있다
+> 4. 경사하강법, 모멘텀, Newton 방법, 확률적 경사하강법의 갱신식을 쓰고, 수렴 속도가 Hessian의 조건수에 따라 달라지는 이유를 설명할 수 있다
 > 5. Lagrange 승수로 등식 제약이 있는 이차 함수의 최솟값을 구하고, 최소 노름 해와 정칙화 최소제곱을 유사역행렬과 연결할 수 있다
 
 ---
@@ -23,17 +23,17 @@
   - [1.3 Jacobian 행렬](#13-jacobian-행렬)
   - [1.4 Hessian 행렬과 2차 근사](#14-hessian-행렬과-2차-근사)
   - [1.5 행렬 변수 함수의 기울기](#15-행렬-변수-함수의-기울기)
-- [2. 경사 하강법과 Newton 방법 (9.1)](#2-경사-하강법과-newton-방법-91)
-  - [2.1 경사 하강법과 수렴 조건](#21-경사-하강법과-수렴-조건)
+- [2. 경사하강법과 Newton 방법 (9.1)](#2-경사하강법과-newton-방법-91)
+  - [2.1 경사하강법과 수렴 조건](#21-경사하강법과-수렴-조건)
   - [2.2 좁은 골짜기와 지그재그 경로](#22-좁은-골짜기와-지그재그-경로)
   - [2.3 모멘텀](#23-모멘텀)
   - [2.4 Newton 방법](#24-newton-방법)
-- [3. 역전파와 확률적 경사 하강법 (9.2)](#3-역전파와-확률적-경사-하강법-92)
+- [3. 역전파와 확률적 경사하강법 (9.2)](#3-역전파와-확률적-경사하강법-92)
   - [3.1 다변수 연쇄 법칙](#31-다변수-연쇄-법칙)
   - [3.2 곱하는 순서와 계산 비용](#32-곱하는-순서와-계산-비용)
   - [3.3 선형 계층과 ReLU의 도함수](#33-선형-계층과-relu의-도함수)
   - [3.4 역전파 알고리즘과 예제](#34-역전파-알고리즘과-예제)
-  - [3.5 확률적 경사 하강법과 Kaczmarz 방법](#35-확률적-경사-하강법과-kaczmarz-방법)
+  - [3.5 확률적 경사하강법과 Kaczmarz 방법](#35-확률적-경사하강법과-kaczmarz-방법)
 - [4. 제약, Lagrange 승수, 최소 노름 (9.3)](#4-제약-lagrange-승수-최소-노름-93)
   - [4.1 벡터 노름과 최소 노름 점](#41-벡터-노름과-최소-노름-점)
   - [4.2 Lagrange 승수](#42-lagrange-승수)
@@ -64,7 +64,7 @@
 F(\mathbf{x} + \Delta\mathbf{x}) \approx F(\mathbf{x}) + (\Delta\mathbf{x})^T\nabla F(\mathbf{x})
 ```
 
-오른쪽은 $`\Delta\mathbf{x}`$의 선형 함수이므로, 그래프 $`y = F(\mathbf{x})`$에 점 $`\mathbf{x}`$에서 닿는 접평면을 나타낸다.
+오른쪽은 $`\Delta\mathbf{x}`$의 선형함수이므로, 그래프 $`y = F(\mathbf{x})`$에 점 $`\mathbf{x}`$에서 닿는 접평면을 나타낸다.
 
 **가장 가파른 방향.** 단위 벡터 $`\mathbf{u}`$ 방향으로 $`t`$만큼 움직이면 $`F(\mathbf{x} + t\mathbf{u}) \approx F(\mathbf{x}) + t\,\mathbf{u}^T\nabla F`$이므로, 그 방향의 기울기(방향 도함수)는 $`\mathbf{u}^T\nabla F`$이다. Schwarz 부등식(1장 3.6절)에 의해 $`\vert\mathbf{u}^T\nabla F\vert \leq \Vert\mathbf{u}\Vert\,\Vert\nabla F\Vert = \Vert\nabla F\Vert`$이고, 등호는 $`\mathbf{u}`$가 $`\nabla F`$와 평행할 때 성립한다. 따라서 다음이 성립한다.
 
@@ -77,7 +77,7 @@ F(\mathbf{x} + \Delta\mathbf{x}) \approx F(\mathbf{x}) + (\Delta\mathbf{x})^T\na
 
 자주 쓰는 함수의 기울기는 성분마다 편미분하지 않고 행렬 표기로 한 번에 구할 수 있다. 방법은 $`F(\mathbf{x} + \mathbf{h}) - F(\mathbf{x})`$를 전개해 $`\mathbf{h}`$에 대한 1차 항을 $`\mathbf{h}^T(\text{어떤 벡터})`$ 꼴로 쓰는 것이다. 1.1절의 1차 근사에 따라 그 벡터가 기울기이다.
 
-**(1) 선형 함수:** $`F(\mathbf{x}) = \mathbf{a}^T\mathbf{x}`$이면 $`F(\mathbf{x} + \mathbf{h}) - F(\mathbf{x}) = \mathbf{a}^T\mathbf{h} = \mathbf{h}^T\mathbf{a}`$이므로 $`\nabla F = \mathbf{a}`$이다.
+**(1) 선형함수:** $`F(\mathbf{x}) = \mathbf{a}^T\mathbf{x}`$이면 $`F(\mathbf{x} + \mathbf{h}) - F(\mathbf{x}) = \mathbf{a}^T\mathbf{h} = \mathbf{h}^T\mathbf{a}`$이므로 $`\nabla F = \mathbf{a}`$이다.
 
 **(2) 이차 형식:** $`F(\mathbf{x}) = \mathbf{x}^T A\mathbf{x}`$($`A`$는 $`n \times n`$)이면
 
@@ -119,9 +119,9 @@ F(\mathbf{x}) = \frac{1}{2}\mathbf{x}^T S\mathbf{x} - \mathbf{b}^T\mathbf{x}, \q
 \mathbf{f}(\mathbf{x} + \Delta\mathbf{x}) \approx \mathbf{f}(\mathbf{x}) + J(\mathbf{x})\,\Delta\mathbf{x}
 ```
 
-곧 Jacobian 행렬은 점 $`\mathbf{x}`$ 근처에서 $`\mathbf{f}`$를 가장 잘 근사하는 선형 변환(8장)의 행렬이다. 스칼라 함수($`m = 1`$)의 Jacobian 행렬은 $`1 \times n`$ 행벡터 $`(\nabla F)^T`$이다.
+곧 Jacobian 행렬은 점 $`\mathbf{x}`$ 근처에서 $`\mathbf{f}`$를 가장 잘 근사하는 선형변환(8장)의 행렬이다. 스칼라 함수($`m = 1`$)의 Jacobian 행렬은 $`1 \times n`$ 행벡터 $`(\nabla F)^T`$이다.
 
-- $`\mathbf{f}(\mathbf{x}) = A\mathbf{x} + \mathbf{b}`$이면 $`\mathbf{f}(\mathbf{x} + \Delta\mathbf{x}) - \mathbf{f}(\mathbf{x}) = A\Delta\mathbf{x}`$이므로 $`J = A`$이다. 선형 변환의 가장 좋은 선형 근사는 그 자신이다.
+- $`\mathbf{f}(\mathbf{x}) = A\mathbf{x} + \mathbf{b}`$이면 $`\mathbf{f}(\mathbf{x} + \Delta\mathbf{x}) - \mathbf{f}(\mathbf{x}) = A\Delta\mathbf{x}`$이므로 $`J = A`$이다. 선형변환의 가장 좋은 선형 근사는 그 자신이다.
 - $`\mathbf{f}(x, y) = (xy, \; x^2 + y)`$이면 $`J = \begin{pmatrix} y & x \\ 2x & 1 \end{pmatrix}`$이다. 점 $`(2, 1)`$에서 $`\mathbf{f} = (2, 5)`$, $`J = \begin{pmatrix} 1 & 2 \\ 4 & 1 \end{pmatrix}`$이므로, $`\Delta\mathbf{x} = (0.01, -0.02)`$에 대한 1차 근사는 $`(2, 5) + (0.01 - 0.04, \; 0.04 - 0.02) = (1.97, 5.02)`$이다. 실제 값 $`\mathbf{f}(2.01, 0.98) = (1.9698, 5.0201)`$과의 차이는 $`\Delta\mathbf{x}`$의 2차 크기이다.
 
 ### 1.4 Hessian 행렬과 2차 근사
@@ -179,9 +179,9 @@ $`H(\mathbf{x})`$가 모든 점에서 양정치이면 $`F`$는 순볼록 함수�
 
 <br>
 
-## 2. 경사 하강법과 Newton 방법 (9.1)
+## 2. 경사하강법과 Newton 방법 (9.1)
 
-### 2.1 경사 하강법과 수렴 조건
+### 2.1 경사하강법과 수렴 조건
 
 변수가 많으면 $`\nabla F = \mathbf{0}`$을 직접 풀 수 없으므로, 점을 조금씩 옮겨 최솟값 점에 다가간다. 1.1절에서 $`-\nabla F`$가 가장 빨리 내려가는 방향이므로 다음 갱신이 자연스럽다(6장 3.12절).
 
@@ -208,7 +208,7 @@ $`\eta > 0`$는 학습률(learning rate) 또는 보폭(step size)이다. $`\eta`
 
 > **용어 정의:** **조건수(condition number).** 대칭 양정치 행렬 $`S`$의 조건수는 $`\kappa(S) = \lambda_{\max}/\lambda_{\min}`$이다. 가역 행렬 $`A`$의 조건수는 7장의 특이값으로 $`\sigma_{\max}/\sigma_{\min}`$이라 정의하며(10장 3절), 대칭 양정치 행렬에서는 특이값이 고유값과 같으므로 두 정의가 일치한다.
 
-> **핵심:** 경사 하강법의 속도는 Hessian 행렬의 조건수가 정한다. $`\kappa`$가 1에 가까우면(그릇이 둥글면) 빨리 수렴하고, $`\kappa`$가 크면(그릇이 한 방향으로 길쭉하면) $`\rho`$가 1에 가까워져 느리다.
+> **핵심:** 경사하강법의 속도는 Hessian 행렬의 조건수가 정한다. $`\kappa`$가 1에 가까우면(그릇이 둥글면) 빨리 수렴하고, $`\kappa`$가 크면(그릇이 한 방향으로 길쭉하면) $`\rho`$가 1에 가까워져 느리다.
 
 ### 2.2 좁은 골짜기와 지그재그 경로
 
@@ -246,7 +246,7 @@ $`\beta`$는 직전 방향을 얼마나 남길지 정하는 계수이다. 갱신
 \text{경사 하강법: } \left(\frac{1 - b}{1 + b}\right)^2, \qquad \text{모멘텀: } \left(\frac{1 - \sqrt{b}}{1 + \sqrt{b}}\right)^2
 ```
 
-$`b`$가 $`\sqrt{b}`$로 바뀐 것이 핵심이다. $`b = 1/100`$이면 경사 하강법은 $`(99/101)^2 \approx 0.96`$, 모멘텀은 $`(0.9/1.1)^2 \approx 0.67`$이다. 경사 하강법 10단계가 $`F`$를 $`0.96^{10} \approx 0.67`$배로 줄이는 동안 모멘텀은 한 단계로 같은 일을 하며, 모멘텀 10단계는 $`F`$를 약 $`0.018`$배로 줄인다. 조건수 $`\kappa = 1/b`$가 여기서도 모든 것을 정한다.
+$`b`$가 $`\sqrt{b}`$로 바뀐 것이 핵심이다. $`b = 1/100`$이면 경사하강법은 $`(99/101)^2 \approx 0.96`$, 모멘텀은 $`(0.9/1.1)^2 \approx 0.67`$이다. 경사하강법 10단계가 $`F`$를 $`0.96^{10} \approx 0.67`$배로 줄이는 동안 모멘텀은 한 단계로 같은 일을 하며, 모멘텀 10단계는 $`F`$를 약 $`0.018`$배로 줄인다. 조건수 $`\kappa = 1/b`$가 여기서도 모든 것을 정한다.
 
 ### 2.4 Newton 방법
 
@@ -261,13 +261,13 @@ $`\Delta\mathbf{x} = -H^{-1}\nabla F`$로 쓰지만, 실제로는 $`H^{-1}`$을 
 - **이차 모델 함수는 한 단계에 풀린다.** $`F = \frac{1}{2}\mathbf{x}^T S\mathbf{x} - \mathbf{b}^T\mathbf{x}`$이면 $`H = S`$이고 $`\Delta\mathbf{x} = -S^{-1}(S\mathbf{x}_0 - \mathbf{b}) = -\mathbf{x}_0 + S^{-1}\mathbf{b}`$이므로 $`\mathbf{x}_1 = S^{-1}\mathbf{b} = \mathbf{x}^*`$이다.
 - **최솟값 점 근처에서 오차가 제곱된다.** $`\nabla F = x^2 - 4 = 0`$(곧 $`\sqrt{4}`$)을 풀면 $`H = 2x`$이므로 $`x_{k+1} = x_k - (x_k^2 - 4)/(2x_k) = \frac{1}{2}(x_k + 4/x_k)`$이다. $`x_0 = 4`$에서 $`x_1 = 2.5`$, $`x_2 = 2.05`$, $`x_3 = 2.00061`$, $`x_4 = 2.00000009`$이다. 오차 $`x_k - 2`$는 $`0.5, 0.05, 6.1 \times 10^{-4}, 9.3 \times 10^{-8}`$로, 단계마다 정확한 자릿수가 약 두 배가 된다. 실제로 $`x_{k+1} - 2 = (x_k - 2)^2/(2x_k)`$이다.
 
-> **주의:** Newton 방법은 단계마다 $`n(n+1)/2`$개의 서로 다른 2계 편도함수로 $`H`$를 만들고 $`n \times n`$ 연립방정식을 풀어야 한다. 소거법의 비용은 약 $`n^3/3`$번의 곱셈(2장 4.4절)이므로, 가중치가 수백만 개인 신경망에서는 쓸 수 없다. 또 $`H`$가 양정치가 아닌 점에서는 Newton 단계가 내려가는 방향이 아닐 수 있다. 그래서 큰 문제에서는 1계 도함수만 쓰는 경사 하강법과 그 변형이 기본 방법이다.
+> **주의:** Newton 방법은 단계마다 $`n(n+1)/2`$개의 서로 다른 2계 편도함수로 $`H`$를 만들고 $`n \times n`$ 연립방정식을 풀어야 한다. 소거법의 비용은 약 $`n^3/3`$번의 곱셈(2장 4.4절)이므로, 가중치가 수백만 개인 신경망에서는 쓸 수 없다. 또 $`H`$가 양정치가 아닌 점에서는 Newton 단계가 내려가는 방향이 아닐 수 있다. 그래서 큰 문제에서는 1계 도함수만 쓰는 경사하강법과 그 변형이 기본 방법이다.
 
 ---
 
 <br>
 
-## 3. 역전파와 확률적 경사 하강법 (9.2)
+## 3. 역전파와 확률적 경사하강법 (9.2)
 
 ### 3.1 다변수 연쇄 법칙
 
@@ -301,7 +301,7 @@ $`\Delta\mathbf{x} = -H^{-1}\nabla F`$로 쓰지만, 실제로는 $`H^{-1}`$을 
 \frac{\partial\ell}{\partial\mathbf{x}} = \underbrace{\frac{\partial\ell}{\partial F_L}}_{1 \times n}\;\underbrace{\frac{\partial F_L}{\partial F_{L-1}}}_{n \times n}\cdots\underbrace{\frac{\partial F_2}{\partial F_1}}_{n \times n}\;\underbrace{\frac{\partial F_1}{\partial\mathbf{x}}}_{n \times n}
 ```
 
-행렬 곱은 결합 법칙을 만족하므로 어느 쪽부터 곱해도 결과는 같지만, 비용은 크게 다르다. $`m \times q`$ 행렬과 $`q \times p`$ 행렬의 곱에는 $`mqp`$번의 곱셈이 든다(1장 5.3절).
+행렬 곱은 결합법칙을 만족하므로 어느 쪽부터 곱해도 결과는 같지만, 비용은 크게 다르다. $`m \times q`$ 행렬과 $`q \times p`$ 행렬의 곱에는 $`mqp`$번의 곱셈이 든다(1장 5.3절).
 
 - **오른쪽부터(입력 쪽부터) 곱하면** 단계마다 $`n \times n`$ 행렬끼리 곱하므로 한 단계에 $`n^3`$번이다.
 - **왼쪽부터(출력 쪽부터) 곱하면** 맨 왼쪽이 행벡터이므로 단계마다 (행벡터)(행렬) 곱이 되어 한 단계에 $`n^2`$번이다.
@@ -312,7 +312,7 @@ $`\Delta\mathbf{x} = -H^{-1}\nabla F`$로 쓰지만, 실제로는 $`H^{-1}`$을 
 
 ### 3.3 선형 계층과 ReLU의 도함수
 
-> **[딥러닝]** 완전 연결 신경망의 한 계층은 입력 $`\mathbf{v}`$에 가중치 행렬 $`A`$를 곱하고 편향 $`\mathbf{b}`$를 더한 $`\mathbf{w} = A\mathbf{v} + \mathbf{b}`$에 비선형 활성화 함수를 성분마다 적용한다. 가장 흔한 활성화 함수는 $`\text{ReLU}(z) = \max(0, z)`$이다. 학습은 손실을 줄이도록 모든 계층의 $`A`$와 $`\mathbf{b}`$를 경사 하강법으로 고치는 일이다.
+> **[딥러닝]** 완전 연결 신경망의 한 계층은 입력 $`\mathbf{v}`$에 가중치 행렬 $`A`$를 곱하고 편향 $`\mathbf{b}`$를 더한 $`\mathbf{w} = A\mathbf{v} + \mathbf{b}`$에 비선형 활성화 함수를 성분마다 적용한다. 가장 흔한 활성화 함수는 $`\text{ReLU}(z) = \max(0, z)`$이다. 학습은 손실을 줄이도록 모든 계층의 $`A`$와 $`\mathbf{b}`$를 경사하강법으로 고치는 일이다.
 
 **선형 계층.** $`\mathbf{w} = A\mathbf{v} + \mathbf{b}`$의 출력 $`w_i = \sum_k A_{ik}v_k + b_i`$를 각 변수로 미분하면 다음과 같다.
 
@@ -328,7 +328,7 @@ $`\Delta\mathbf{x} = -H^{-1}\nabla F`$로 쓰지만, 실제로는 $`H^{-1}`$을 
 
 가중치의 기울기 $`\mathbf{g}\mathbf{v}^T`$는 랭크 1 행렬이고, 앞 계층으로 넘기는 기울기 $`A^T\mathbf{g}`$는 전치 행렬을 곱해 얻는다. 둘째 식은 $`\delta\ell \approx \mathbf{g}^T(\delta A)\mathbf{v} = \langle\mathbf{g}\mathbf{v}^T, \delta A\rangle_F`$에서, 셋째 식은 $`\mathbf{g}^T A\,\delta\mathbf{v} = (A^T\mathbf{g})^T\delta\mathbf{v}`$에서 나온다.
 
-**ReLU.** $`\mathbf{v} = \text{ReLU}(\mathbf{w})`$는 성분마다 작용하므로 Jacobian 행렬은 대각 행렬 $`D = \text{diag}(d_1, \ldots, d_n)`$이고, $`w_i > 0`$이면 $`d_i = 1`$, $`w_i < 0`$이면 $`d_i = 0`$이다($`w_i = 0`$에서는 도함수가 없으며, 계산에서는 보통 0으로 둔다). 따라서 $`\partial\ell/\partial\mathbf{w} = D\,(\partial\ell/\partial\mathbf{v})`$이다. 이 대각 행렬은 음수였던 성분의 기울기를 막아 앞 계층으로 전하지 않는다.
+**ReLU.** $`\mathbf{v} = \text{ReLU}(\mathbf{w})`$는 성분마다 작용하므로 Jacobian 행렬은 대각행렬 $`D = \text{diag}(d_1, \ldots, d_n)`$이고, $`w_i > 0`$이면 $`d_i = 1`$, $`w_i < 0`$이면 $`d_i = 0`$이다($`w_i = 0`$에서는 도함수가 없으며, 계산에서는 보통 0으로 둔다). 따라서 $`\partial\ell/\partial\mathbf{w} = D\,(\partial\ell/\partial\mathbf{v})`$이다. 이 대각행렬은 음수였던 성분의 기울기를 막아 앞 계층으로 전하지 않는다.
 
 ### 3.4 역전파 알고리즘과 예제
 
@@ -361,11 +361,11 @@ $`D_1`$은 $`\mathbf{w}_1`$에서 계산한 ReLU의 대각 Jacobian 행렬이다
 
 $`\mathbf{w}_1`$의 둘째 성분이 음수여서 ReLU가 0을 냈으므로, $`A_1`$의 둘째 행과 $`\mathbf{b}_1`$의 둘째 성분은 이 입력에서 기울기가 0이다. 이 값들을 수치 미분으로 확인하는 방법은 10장 7절에서 다룬다.
 
-### 3.5 확률적 경사 하강법과 Kaczmarz 방법
+### 3.5 확률적 경사하강법과 Kaczmarz 방법
 
 학습 자료가 $`N`$개의 표본 $`(\mathbf{v}_i, \mathbf{w}_i)`$이면 전체 손실은 표본별 손실의 평균 $`L(\mathbf{x}) = \frac{1}{N}\sum_{i=1}^N\ell_i(\mathbf{x})`$이고, 그 기울기도 $`N`$개 기울기의 평균이다. $`N`$이 수백만이면 한 단계마다 모든 표본의 기울기를 구하는 것은 너무 비싸다.
 
-**확률적 경사 하강법(stochastic gradient descent, SGD)** 은 매 단계 표본 하나나 작은 묶음(미니배치, mini-batch) $`B`$개를 무작위로 골라 그 기울기만으로 갱신한다.
+**확률적 경사하강법(stochastic gradient descent, SGD)** 은 매 단계 표본 하나나 작은 묶음(미니배치, mini-batch) $`B`$개를 무작위로 골라 그 기울기만으로 갱신한다.
 
 ```math
 \mathbf{x}_{k+1} = \mathbf{x}_k - \eta\,\frac{1}{B}\sum_{i \in \text{batch}_k}\nabla\ell_i(\mathbf{x}_k)
@@ -492,7 +492,7 @@ S\mathbf{x} - A^T\boldsymbol{\lambda} = \mathbf{0}, \qquad A\mathbf{x} = \mathbf
 K\begin{pmatrix} \mathbf{x} \\ -\boldsymbol{\lambda} \end{pmatrix} = \begin{pmatrix} S & A^T \\ A & 0 \end{pmatrix}\begin{pmatrix} \mathbf{x} \\ -\boldsymbol{\lambda} \end{pmatrix} = \begin{pmatrix} \mathbf{0} \\ \mathbf{b} \end{pmatrix}
 ```
 
-$`K`$를 KKT 행렬(Karush-Kuhn-Tucker matrix)이라 한다. 블록 소거로 둘째 블록 행에서 첫째 블록 행의 $`AS^{-1}`$배를 빼면 오른쪽 아래 블록이 $`-AS^{-1}A^T`$(Schur 보수)가 된다. 따라서 $`K`$의 피벗은 $`S`$에서 나온 $`n`$개가 양수, $`-AS^{-1}A^T`$에서 나온 $`m`$개가 음수이다. 이 소거를 $`K = L\,\text{diag}(S, \, -AS^{-1}A^T)\,L^T`$($`L`$은 가역)로 쓰면 $`K`$는 블록 대각 행렬과 합동이므로, 6장 3.11절에 따라 고유값도 양수 $`n`$개와 음수 $`m`$개이다. 위 예제의 $`K = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 4 & 1 \\ 2 & 1 & 0 \end{pmatrix}`$는 피벗이 $`1, 4, -17/4`$이고 고유값은 약 $`4.32, 2.35, -1.67`$이다. $`K`$는 양정치도 음정치도 아니며, $`(\mathbf{x}^*, \boldsymbol{\lambda}^*)`$는 Lagrangian의 최솟값이 아니라 안장점이다($`\mathbf{x}`$에 대해 볼록, $`\boldsymbol{\lambda}`$에 대해 선형).
+$`K`$를 KKT 행렬(Karush-Kuhn-Tucker matrix)이라 한다. 블록 소거로 둘째 블록 행에서 첫째 블록 행의 $`AS^{-1}`$배를 빼면 오른쪽 아래 블록이 $`-AS^{-1}A^T`$(Schur 보수)가 된다. 따라서 $`K`$의 피벗은 $`S`$에서 나온 $`n`$개가 양수, $`-AS^{-1}A^T`$에서 나온 $`m`$개가 음수이다. 이 소거를 $`K = L\,\text{diag}(S, \, -AS^{-1}A^T)\,L^T`$($`L`$은 가역)로 쓰면 $`K`$는 블록 대각행렬과 합동이므로, 6장 3.11절에 따라 고유값도 양수 $`n`$개와 음수 $`m`$개이다. 위 예제의 $`K = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 4 & 1 \\ 2 & 1 & 0 \end{pmatrix}`$는 피벗이 $`1, 4, -17/4`$이고 고유값은 약 $`4.32, 2.35, -1.67`$이다. $`K`$는 양정치도 음정치도 아니며, $`(\mathbf{x}^*, \boldsymbol{\lambda}^*)`$는 Lagrangian의 최솟값이 아니라 안장점이다($`\mathbf{x}`$에 대해 볼록, $`\boldsymbol{\lambda}`$에 대해 선형).
 
 **부등식 제약.** 제약이 $`\mathbf{a}_i^T\mathbf{x} \geq b_i`$처럼 부등식이면 이 절의 Lagrangian에서 승수는 $`\lambda_i \geq 0`$을 만족해야 한다. 최솟값 점에서 등호로 성립하는 제약(활성 제약)만 승수가 양수일 수 있고, 등호가 아닌 제약은 $`\lambda_i = 0`$이어서 없어도 답이 같다. 어느 제약이 활성인지 미리 모르는 것이 부등식 제약 문제를 어렵게 만든다.
 
@@ -542,7 +542,7 @@ $`A^T A`$는 양반정치이므로 고유값이 $`\sigma_i^2 \geq 0`$이고, $`A
 |:-----|:-----|
 | 모든 정사각 행렬 $`A`$에 대해 $`\nabla(\mathbf{x}^T A\mathbf{x}) = 2A\mathbf{x}`$이다. | **F.** 일반적으로 $`(A + A^T)\mathbf{x}`$이며, $`A`$가 대칭일 때만 $`2A\mathbf{x}`$이다(1.2절). |
 | 임계점에서 Hessian 행렬이 부정치이면 그 점은 안장점이다. | **T.** 고유값이 양수인 방향으로는 올라가고 음수인 방향으로는 내려가기 때문이다(1.4절). |
-| 이차 모델 함수에서 고정 보폭 경사 하강법은 $`\eta`$가 아무리 커도 수렴한다. | **F.** $`0 < \eta < 2/\lambda_{\max}`$일 때만 수렴한다(2.1절). |
+| 이차 모델 함수에서 고정 보폭 경사하강법은 $`\eta`$가 아무리 커도 수렴한다. | **F.** $`0 < \eta < 2/\lambda_{\max}`$일 때만 수렴한다(2.1절). |
 | 역전파는 Jacobian 행렬의 곱을 출력 쪽부터 계산하므로 단계마다 벡터와 행렬의 곱만 한다. | **T.** 손실이 스칼라여서 맨 왼쪽 인수가 행벡터이기 때문이다(3.2절). |
 | $`\alpha > 0`$이면 $`A`$의 열이 종속이어도 정칙화 최소제곱의 해는 하나뿐이다. | **T.** $`A^T A + \alpha I`$의 고유값이 $`\sigma_i^2 + \alpha > 0`$이어서 가역이기 때문이다(4.4절). |
 | Lagrange 승수는 제약의 오른쪽 값이 바뀔 때 최솟값이 변하는 비율이다. | **T.** 4.2절과 4.3절에서 $`\partial F^*/\partial\mathbf{b} = \boldsymbol{\lambda}^*`$이다. |
@@ -561,13 +561,13 @@ $`A^T A`$는 양반정치이므로 고유값이 $`\sigma_i^2 \geq 0`$이고, $`A
 | Jacobian 행렬 | $`J_{ij} = \partial f_i/\partial x_j`$인 $`m \times n`$ 행렬로, $`\mathbf{f}(\mathbf{x} + \Delta\mathbf{x}) \approx \mathbf{f}(\mathbf{x}) + J\Delta\mathbf{x}`$이다. |
 | Hessian 행렬 | 2계 편도함수의 대칭 행렬로, 임계점에서 양정치이면 극소, 음정치이면 극대, 부정치이면 안장점이다. |
 | 행렬 변수의 기울기 | Frobenius 내적으로 정의하며, $`\nabla(\mathbf{u}^T X\mathbf{v}) = \mathbf{u}\mathbf{v}^T`$, $`\nabla\log\det X = (X^{-1})^T`$이다. |
-| 경사 하강법 | $`\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\nabla F`$이고, 이차 모델에서 $`0 < \eta < 2/\lambda_{\max}`$일 때 수렴하며 최적 비율은 $`(\kappa - 1)/(\kappa + 1)`$이다. |
+| 경사하강법 | $`\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\nabla F`$이고, 이차 모델에서 $`0 < \eta < 2/\lambda_{\max}`$일 때 수렴하며 최적 비율은 $`(\kappa - 1)/(\kappa + 1)`$이다. |
 | 조건수와 지그재그 | 조건수 $`\kappa = \lambda_{\max}/\lambda_{\min}`$가 크면 등위선이 길쭉해 경로가 지그재그로 느리게 수렴한다. |
 | 모멘텀 | 직전 방향을 $`\beta`$배 더해, 2.2절의 모델($`\kappa = 1/b`$)에서 $`F`$의 한 단계 감소율을 $`((1 - b)/(1 + b))^2`$에서 $`((1 - \sqrt{b})/(1 + \sqrt{b}))^2`$로 개선한다. |
 | Newton 방법 | $`H\Delta\mathbf{x} = -\nabla F`$를 풀며, 이차 함수는 한 단계에 풀리고 해 근처에서 오차가 제곱되지만 큰 문제에는 비싸다. |
-| 다변수 연쇄 법칙 | 합성 함수의 Jacobian 행렬은 Jacobian 행렬들의 곱 $`\frac{\partial\mathbf{h}}{\partial\mathbf{x}} = \frac{\partial\mathbf{f}}{\partial\mathbf{g}}\frac{\partial\mathbf{g}}{\partial\mathbf{x}}`$이다. |
+| 다변수 연쇄 법칙 | 합성함수의 Jacobian 행렬은 Jacobian 행렬들의 곱 $`\frac{\partial\mathbf{h}}{\partial\mathbf{x}} = \frac{\partial\mathbf{f}}{\partial\mathbf{g}}\frac{\partial\mathbf{g}}{\partial\mathbf{x}}`$이다. |
 | 역전파 | 출력 쪽부터 곱하는 역방향 모드로, 선형 계층에서 $`\partial\ell/\partial A = \mathbf{g}\mathbf{v}^T`$, $`\partial\ell/\partial\mathbf{v} = A^T\mathbf{g}`$를 계층마다 적용한다. |
-| 확률적 경사 하강법 | 무작위로 고른 표본이나 미니배치의 기울기로 갱신하며, 처음에 빠르고 끝에서 진동한다. |
+| 확률적 경사하강법 | 무작위로 고른 표본이나 미니배치의 기울기로 갱신하며, 처음에 빠르고 끝에서 진동한다. |
 | Kaczmarz 방법 | 한 행의 방정식이 나타내는 초평면 위로 사영하는 갱신으로, 최소제곱의 SGD에 해당한다. |
 | 노름과 희소성 | 직선 위의 최소 노름 점은 $`\ell^1`$에서 희소하고 $`\ell^2`$에서 수선의 발이며 $`\ell^\infty`$에서 성분의 크기가 같다. |
 | Lagrange 승수 | 최솟값 점에서 $`\nabla F`$가 제약의 법선과 평행하고, 승수는 $`\partial F^*/\partial b`$이다. |
@@ -608,7 +608,7 @@ $`A^T A`$는 양반정치이므로 고유값이 $`\sigma_i^2 \geq 0`$이고, $`A
 
    </details>
 
-4. **경사 하강법의 보폭:** $`F = \frac{1}{2}(10x^2 + y^2)`$에 고정 보폭 경사 하강법을 쓸 때 수렴하는 $`\eta`$의 범위, 가장 좋은 고정 보폭, 그때 한 단계마다 오차에 곱해지는 비율을 구하라.
+4. **경사하강법의 보폭:** $`F = \frac{1}{2}(10x^2 + y^2)`$에 고정 보폭 경사하강법을 쓸 때 수렴하는 $`\eta`$의 범위, 가장 좋은 고정 보폭, 그때 한 단계마다 오차에 곱해지는 비율을 구하라.
 
    <details>
    <summary>정답</summary>

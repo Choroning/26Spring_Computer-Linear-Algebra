@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Linear Algebra, Strang, Ch 4
 
@@ -71,7 +71,7 @@
   - [5.4 일반 m x n 행렬 A의 유사역행렬 A^+](#54-일반-m-x-n-행렬-a의-유사역행렬-a)
   - [5.5 A^+의 큰 그림](#55-a의-큰-그림)
   - [5.6 예제 1: A^+ 구하기](#56-예제-1-a-구하기)
-  - [5.7 대각 행렬의 유사역행렬](#57-대각-행렬의-유사역행렬)
+  - [5.7 대각행렬의 유사역행렬](#57-대각행렬의-유사역행렬)
   - [5.8 분해를 통한 유사역행렬](#58-분해를-통한-유사역행렬)
   - [5.9 A의 중요한 작용: 행공간에서 열공간으로](#59-a의-중요한-작용-행공간에서-열공간으로)
   - [5.10 A = CR의 유사역행렬 A^+ = R^+C^+](#510-a--cr의-유사역행렬-a--rc)
@@ -1113,7 +1113,7 @@ A^T\mathbf{b} = \begin{pmatrix} 1 & 1 & 1 \\ -2 & 0 & 2 \end{pmatrix}\begin{pmat
 
 따라서 $`b = \alpha_1 = 7/3`$, $`a = \alpha_2 = 3/4`$이고 최적 직선은 $`\hat{y} = \frac{3}{4}x + \frac{7}{3}`$이다.
 
-> **참고:** $`\mathbf{a}_2 \perp \mathbf{a}_1`$(직교 열벡터)이므로 $`A^T A`$가 대각 행렬이 된다.
+> **참고:** $`\mathbf{a}_2 \perp \mathbf{a}_1`$(직교 열벡터)이므로 $`A^T A`$가 대각행렬이 된다.
 
 ### 3.9 A에 종속 열이 있을 때의 최소제곱 해
 
@@ -1233,7 +1233,7 @@ A = (\mathbf{a}_1 \; \mathbf{a}_2 \; \cdots \; \mathbf{a}_n)
 A^T A = \begin{pmatrix} \mathbf{a}_1^T\mathbf{a}_1 & 0 & \cdots & 0 \\ 0 & \mathbf{a}_2^T\mathbf{a}_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \mathbf{a}_n^T\mathbf{a}_n \end{pmatrix}
 ```
 
-이는 **대각 행렬**이다.
+이는 **대각행렬**이다.
 
 **ii)** Gram-Schmidt 과정을 통해 정규직교 벡터 $`\mathbf{q}_i`$를 구성한다.
 
@@ -1708,7 +1708,7 @@ AA^+ = \begin{pmatrix} 2 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 1/2 & 0 \\ 0 
 A^+A = \begin{pmatrix} 1/2 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 2 & 0 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} = P_{\text{row}}
 ```
 
-### 5.7 대각 행렬의 유사역행렬
+### 5.7 대각행렬의 유사역행렬
 
 ```math
 D = \begin{pmatrix} 2 & & \\ & 3 & \\ & & 0 \end{pmatrix}, \quad D^+ = \begin{pmatrix} 1/2 & & \\ & 1/3 & \\ & & 0 \end{pmatrix}

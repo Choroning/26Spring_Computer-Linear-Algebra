@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Linear Algebra, Strang, Ch 7
 
@@ -80,7 +80,7 @@ SVD는 **두 집합의 정규직교 벡터**(orthonormal vectors)를 찾는 것�
 - $`\dim N(A) = n - r`$
 - $`\dim N(A^T) = m - r`$
 
-SVD는 입력 공간을 출력 공간으로 사상한다:
+SVD는 입력공간을 출력 공간으로 사상한다:
 
 ```math
 A\mathbf{v}_i = \sigma_i \mathbf{u}_i
@@ -301,7 +301,7 @@ $`A = U\Sigma V^T`$가 벡터에 작용하는 기하학적 해석:
 
 **기하학적 그림:**
 
-- 입력 공간의 단위원은 먼저 $`V^T`$에 의해 회전하여, $`\mathbf{v}_1, \mathbf{v}_2`$ 방향이 좌표축에 정렬된다.
+- 입력공간의 단위원은 먼저 $`V^T`$에 의해 회전하여, $`\mathbf{v}_1, \mathbf{v}_2`$ 방향이 좌표축에 정렬된다.
 - 그런 다음 $`\Sigma`$가 이를 타원으로 신축한다 (반축 길이 $`\sigma_1`$과 $`\sigma_2`$).
 - 마지막으로 $`U`$가 타원을 최종 방향으로 회전한다.
 
@@ -475,7 +475,7 @@ $`\text{rank}(A) = 2`$이므로 특이값은 $`\sigma_1, \sigma_2`$ 두 개이�
 A^T A = \begin{pmatrix} 5 & 0 \\ 4 & 3 \end{pmatrix}\begin{pmatrix} 5 & 4 \\ 0 & 3 \end{pmatrix} = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}
 ```
 
-특성 방정식:
+특성방정식:
 
 ```math
 \lambda^2 - 50\lambda + 225 = 0
@@ -787,7 +787,7 @@ A = A_0 - \begin{pmatrix} 3 \\ 0 \end{pmatrix}(1\;1\;1\;1\;1) = \begin{pmatrix} 
 S = \frac{AA^T}{n - 1}
 ```
 
-> **[확률및통계]** 표본 공분산 행렬은 확률및통계에서 배우는 표본 분산과 표본 공분산을 행렬로 모은 것으로, 대각 원소는 각 측정값의 표본 분산이고 비대각 원소는 두 측정값 사이의 표본 공분산이다. 분모를 $`n`$이 아니라 $`n - 1`$로 두면 표본으로부터 모집단의 공분산을 편향 없이 추정할 수 있으며, PCA는 이 행렬의 고유벡터로 분산이 가장 큰 방향을 찾는다.
+> **[확률및통계]** 표본 공분산 행렬은 확률및통계에서 배우는 표본분산과 표본 공분산을 행렬로 모은 것으로, 대각 원소는 각 측정값의 표본분산이고 비대각 원소는 두 측정값 사이의 표본 공분산이다. 분모를 $`n`$이 아니라 $`n - 1`$로 두면 표본으로부터 모집단의 공분산을 편향 없이 추정할 수 있으며, PCA는 이 행렬의 고유벡터로 분산이 가장 큰 방향을 찾는다.
 
 ```math
 AA^T = \begin{pmatrix} 2 & 1 & 0 & -1 & -2 \\ -1 & 1 & 0 & 1 & -1 \end{pmatrix}\begin{pmatrix} 2 & -1 \\ 1 & 1 \\ 0 & 0 \\ -1 & 1 \\ -2 & -1 \end{pmatrix} = \begin{pmatrix} 10 & 0 \\ 0 & 4 \end{pmatrix}

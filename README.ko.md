@@ -43,7 +43,7 @@
 
 ### 과목 개요
 
-벡터 공간, 선형 변환, 행렬, 연립일차방정식, 고유값 같은 선형대수학의 기본 개념을 Gilbert Strang의 교재를 따라 배우는 영어 강의 과목입니다. 교수자, 수업 일정, 평가, 수업 운영 규정, 진도는 [강의 정보 문서](Course-Information.ko.md)에 정리했습니다.
+벡터 공간, 선형변환, 행렬, 연립일차방정식, 고유값 같은 선형대수학의 기본 개념을 Gilbert Strang의 교재를 따라 배우는 영어 강의 과목입니다. 교수자, 수업 일정, 평가, 수업 운영 규정, 진도는 [강의 정보 문서](Course-Information.ko.md)에 정리했습니다.
 
 <br><a name="prerequisites"></a>
 ## ✅ 사전 요구사항
@@ -58,7 +58,7 @@
 |:-----|:-------:|:----:|:------|
 |Python 3|Python Software Foundation|macOS|    |
 |NumPy|NumFOCUS|macOS|수치 연산|
-|SciPy|NumFOCUS|macOS|과학 계산 (LU 분해, 행렬 지수 함수)|
+|SciPy|NumFOCUS|macOS|과학 계산 (LU 분해, 행렬 지수함수)|
 |Matplotlib|NumFOCUS|macOS|시각화|
 |JupyterLab|Project Jupyter|macOS|대화형 노트북|
 

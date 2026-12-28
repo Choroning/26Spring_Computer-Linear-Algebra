@@ -2,7 +2,7 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Linear Algebra, Strang, Ch 3
 
@@ -367,7 +367,7 @@ $`\mathcal{U}`$는 부분공간이 **아니다**.
 
 $`\mathcal{U}`$는 모든 상삼각 행렬 (Upper Triangular Matrix) $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`$의 집합이다.
 
-$`\mathbb{D}`$는 모든 대각 행렬 (Diagonal Matrix) $`\begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix}`$의 집합이다.
+$`\mathbb{D}`$는 모든 대각행렬 (Diagonal Matrix) $`\begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix}`$의 집합이다.
 
 **$`\mathcal{U}`$와 $`\mathbb{D}`$ 모두 $`\mathbb{M}`$의 부분공간이다:**
 
@@ -1218,7 +1218,7 @@ ii) $`\mathbb{M}`$을 생성한다: $`\begin{pmatrix} a & b \\ c & d \end{pmatri
 
 - $`A_1, A_2, A_4 = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$는 상삼각 행렬 (Upper Triangular Matrix) 부분공간 $`\mathcal{U}`$의 기저이다: $`\mathcal{U} \ni \begin{pmatrix} a & b \\ 0 & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + b\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
 
-- $`A_1, A_4`$는 대각 행렬 (Diagonal Matrix) 부분공간 $`\mathbb{D}`$의 기저이다: $`\mathbb{D} \ni \begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
+- $`A_1, A_4`$는 대각행렬 (Diagonal Matrix) 부분공간 $`\mathbb{D}`$의 기저이다: $`\mathbb{D} \ni \begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
 
 - $`A_1, A_4, A_2 + A_3`$는 대칭 행렬 (Symmetric Matrix) 부분공간 $`\mathbb{S}`$의 기저이다: $`\mathbb{S} \ni \begin{pmatrix} a & b \\ b & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + b\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
 
@@ -1227,7 +1227,7 @@ ii) $`\mathbb{M}`$을 생성한다: $`\begin{pmatrix} a & b \\ c & d \end{pmatri
 | 공간 | 차원 |
 |:------|:----------|
 | 전체 $`n \times n`$ 행렬 공간 | $`n^2`$ |
-| 대각 행렬 | $`n`$ |
+| 대각행렬 | $`n`$ |
 | 상삼각 행렬 | $`\frac{1}{2}n^2 + \frac{1}{2}n`$ |
 | 대칭 행렬 | $`\frac{1}{2}n^2 + \frac{1}{2}n`$ |
 
@@ -1503,7 +1503,7 @@ flowchart LR
 | $`r + (n - r) = n`$ | 행공간과 영공간이 함께 $`\mathbb{R}^n`$을 채우며, 두 차원의 합은 $`n`$이다. |
 | $`r + (m - r) = m`$ | 열공간과 좌영공간이 함께 $`\mathbb{R}^m`$을 채우며, 두 차원의 합은 $`m`$이다. |
 | 직교성 (Orthogonality) | $`\mathbb{R}^n`$에서 $`N(A) \perp C(A^T)`$이고, $`\mathbb{R}^m`$에서 $`N(A^T) \perp C(A)`$이다. |
-| 행렬 공간 차원 | $`n \times n`$ 행렬 전체는 $`n^2`$차원, 대각 행렬은 $`n`$차원, 상삼각 행렬과 대칭 행렬은 각각 $`\frac{n^2+n}{2}`$차원이다. |
+| 행렬 공간 차원 | $`n \times n`$ 행렬 전체는 $`n^2`$차원, 대각행렬은 $`n`$차원, 상삼각 행렬과 대칭 행렬은 각각 $`\frac{n^2+n}{2}`$차원이다. |
 | 함수 공간 (Function Space) | $`y'' = 0, -y, y`$의 해는 각각 기저 $`\lbrace1,x\rbrace`$, $`\lbrace\sin x, \cos x\rbrace`$, $`\lbrace e^x, e^{-x}\rbrace`$를 가지는 2차원 공간을 이룬다. |
 | 기본 정리 (Fundamental Theorem) | $`\dim C(A) = \dim C(A^T) = r`$, $`\dim N(A) = n-r`$, $`\dim N(A^T) = m-r`$이다. |
 
