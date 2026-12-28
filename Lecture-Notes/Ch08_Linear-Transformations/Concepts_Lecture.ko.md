@@ -1,4 +1,4 @@
-# 8장 — 선형 변환
+# 8장 — 선형변환
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
