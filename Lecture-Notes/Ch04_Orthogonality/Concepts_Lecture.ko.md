@@ -7,46 +7,46 @@
 > Introduction to Linear Algebra, Strang, Ch 4
 
 > **학습 목표:**
-> 1. 벡터와 부분공간의 직교성을 정의할 수 있다
-> 2. 직선과 부분공간으로의 사영을 계산할 수 있다
+> 1. 벡터와 부분 공간의 직교성을 정의할 수 있다
+> 2. 직선과 부분 공간으로의 사영을 계산할 수 있다
 > 3. Gram-Schmidt 과정을 적용하여 정규직교 기저와 QR 분해를 구할 수 있다
 > 4. 사영을 이용하여 최소제곱 문제를 풀 수 있다
-> 5. 좌역행렬, 우역행렬, 유사역행렬을 구할 수 있다
+> 5. 좌 역행렬, 우 역행렬, 유사 역행렬을 구할 수 있다
 
 ---
 
 ## 목차
 
-- [1. 벡터와 부분공간의 직교성 (4.1)](#1-벡터와-부분공간의-직교성-41)
+- [1. 벡터와 부분 공간의 직교성 (4.1)](#1-벡터와-부분-공간의-직교성-41)
   - [1.1 직교 벡터](#11-직교-벡터)
-  - [1.2 기본 부분공간은 직교한다](#12-기본-부분공간은-직교한다)
+  - [1.2 기본 부분 공간은 직교한다](#12-기본-부분-공간은-직교한다)
   - [1.3 사영 미리보기](#13-사영-미리보기)
-  - [1.4 직교 부분공간](#14-직교-부분공간)
+  - [1.4 직교 부분 공간](#14-직교-부분-공간)
   - [1.5 직교 여공간과 차원](#15-직교-여공간과-차원)
-  - [1.6 네 부분공간의 큰 그림](#16-네-부분공간의-큰-그림)
+  - [1.6 네 부분 공간의 큰 그림](#16-네-부분-공간의-큰-그림)
   - [1.7 최소 노름 해](#17-최소-노름-해)
-  - [1.8 예제: 가역 부분행렬](#18-예제-가역-부분행렬)
-  - [1.9 부분공간의 기저 결합](#19-부분공간의-기저-결합)
+  - [1.8 예제: 가역 부분 행렬](#18-예제-가역-부분-행렬)
+  - [1.9 부분 공간의 기저 결합](#19-부분-공간의-기저-결합)
   - [1.10 R^n에서의 두 성질](#110-rn에서의-두-성질)
   - [1.11 n x n 행렬 A의 성질](#111-n-x-n-행렬-a의-성질)
-  - [1.12 예제 3: 네 부분공간](#112-예제-3-네-부분공간)
-- [2. 직선과 부분공간으로의 사영 (4.2)](#2-직선과-부분공간으로의-사영-42)
+  - [1.12 예제 3: 네 부분 공간](#112-예제-3-네-부분-공간)
+- [2. 직선과 부분 공간으로의 사영 (4.2)](#2-직선과-부분-공간으로의-사영-42)
   - [2.1 핵심 사실 요약](#21-핵심-사실-요약)
   - [2.2 직선으로의 사영](#22-직선으로의-사영)
   - [2.3 사영 행렬 P (직선으로의 사영)](#23-사영-행렬-p-직선으로의-사영)
   - [2.4 R^3에서의 사영 예제](#24-r3에서의-사영-예제)
-  - [2.5 부분공간으로의 사영](#25-부분공간으로의-사영)
+  - [2.5 부분 공간으로의 사영](#25-부분-공간으로의-사영)
   - [2.6 n = 2에서의 유도](#26-n--2에서의-유도)
-  - [2.7 n차원 부분공간으로의 확장](#27-n차원-부분공간으로의-확장)
-  - [2.8 예제 2: 부분공간으로의 사영](#28-예제-2-부분공간으로의-사영)
+  - [2.7 n차원 부분 공간으로의 확장](#27-n차원-부분-공간으로의-확장)
+  - [2.8 예제 2: 부분 공간으로의 사영](#28-예제-2-부분-공간으로의-사영)
   - [2.9 A^T A는 A가 LI 열을 가질 때만 가역](#29-at-a는-a가-li-열을-가질-때만-가역)
   - [2.10 풀이 예제 (4.2A)](#210-풀이-예제-42a)
 - [3. 최소제곱 근사 (4.3)](#3-최소제곱-근사-43)
   - [3.1 핵심 사실 요약](#31-핵심-사실-요약)
-  - [3.2 과잉결정 시스템](#32-과잉결정-시스템)
+  - [3.2 과잉 결정 시스템](#32-과잉-결정-시스템)
   - [3.3 예제 1: 직선 적합](#33-예제-1-직선-적합)
   - [3.4 오차 최소화: 미적분 접근](#34-오차-최소화-미적분-접근)
-  - [3.5 직선 적합의 일반 정규방정식](#35-직선-적합의-일반-정규방정식)
+  - [3.5 직선 적합의 일반 정규 방정식](#35-직선-적합의-일반-정규-방정식)
   - [3.6 오차 최소화: 세 가지 접근](#36-오차-최소화-세-가지-접근)
   - [3.7 최소제곱의 큰 그림](#37-최소제곱의-큰-그림)
   - [3.8 예제 2: 또 다른 직선 적합](#38-예제-2-또-다른-직선-적합)
@@ -64,18 +64,18 @@
   - [4.8 Gram-Schmidt 예제](#48-gram-schmidt-예제)
   - [4.9 분해 A = QR](#49-분해-a--qr)
   - [4.10 응용: QR을 통한 최소제곱](#410-응용-qr을-통한-최소제곱)
-- [5. 행렬의 유사역행렬 (4.5)](#5-행렬의-유사역행렬-45)
+- [5. 행렬의 유사 역행렬 (4.5)](#5-행렬의-유사-역행렬-45)
   - [5.1 양측 역행렬과 편측 역행렬](#51-양측-역행렬과-편측-역행렬)
   - [5.2 항등-유사 행렬의 세 경우](#52-항등-유사-행렬의-세-경우)
-  - [5.3 좌역행렬과 우역행렬](#53-좌역행렬과-우역행렬)
-  - [5.4 일반 m x n 행렬 A의 유사역행렬 A^+](#54-일반-m-x-n-행렬-a의-유사역행렬-a)
+  - [5.3 좌 역행렬과 우 역행렬](#53-좌-역행렬과-우-역행렬)
+  - [5.4 일반 m x n 행렬 A의 유사 역행렬 A^+](#54-일반-m-x-n-행렬-a의-유사-역행렬-a)
   - [5.5 A^+의 큰 그림](#55-a의-큰-그림)
   - [5.6 예제 1: A^+ 구하기](#56-예제-1-a-구하기)
-  - [5.7 대각행렬의 유사역행렬](#57-대각행렬의-유사역행렬)
-  - [5.8 분해를 통한 유사역행렬](#58-분해를-통한-유사역행렬)
+  - [5.7 대각 행렬의 유사 역행렬](#57-대각-행렬의-유사-역행렬)
+  - [5.8 분해를 통한 유사 역행렬](#58-분해를-통한-유사-역행렬)
   - [5.9 A의 중요한 작용: 행공간에서 열공간으로](#59-a의-중요한-작용-행공간에서-열공간으로)
-  - [5.10 A = CR의 유사역행렬 A^+ = R^+C^+](#510-a--cr의-유사역행렬-a--rc)
-  - [5.11 예제: 5x4 행렬의 유사역행렬](#511-예제-5x4-행렬의-유사역행렬)
+  - [5.10 A = CR의 유사 역행렬 A^+ = R^+C^+](#510-a--cr의-유사-역행렬-a--rc)
+  - [5.11 예제: 5x4 행렬의 유사 역행렬](#511-예제-5x4-행렬의-유사-역행렬)
 - [요약](#요약)
 - [점검 문제](#점검-문제)
 
@@ -83,7 +83,7 @@
 
 <br>
 
-## 1. 벡터와 부분공간의 직교성 (4.1)
+## 1. 벡터와 부분 공간의 직교성 (4.1)
 
 ### 1.1 직교 벡터
 
@@ -135,7 +135,7 @@ $`\theta = 90°`$일 때, $`\mathbf{v}^T \mathbf{w} = 0`$이다.
 \|\mathbf{v}\|^2 + \|\mathbf{w}\|^2 = \|\mathbf{v} + \mathbf{w}\|^2
 ```
 
-### 1.2 기본 부분공간은 직교한다
+### 1.2 기본 부분 공간은 직교한다
 
 **(1)** $`A`$의 영공간(nullspace) $`\mathcal{N}(A)`$는 행공간(row space) $`C(A^T)`$에 직교하는 모든 벡터를 포함한다.
 
@@ -189,17 +189,17 @@ A^T A \hat{\mathbf{x}} = A^T \mathbf{b}
 
 이것이 **최소제곱(least squares)** 이다. $`A^T A = I`$이면 문제가 쉬워진다. 그러한 행렬 $`A`$를 구성하는 방법은 4절(직교 기저와 Gram-Schmidt)에서 다룬다.
 
-### 1.4 직교 부분공간
+### 1.4 직교 부분 공간
 
-> **용어 정의:** 부분공간 $`V`$와 $`W`$가 다음을 만족할 때 두 부분공간은 **직교(orthogonal)** 한다고 한다:
+> **용어 정의:** 부분 공간 $`V`$와 $`W`$가 다음을 만족할 때 두 부분 공간은 **직교(orthogonal)** 한다고 한다:
 >
 > ```math
 > \mathbf{v}^T \mathbf{w} = 0 \quad \forall \, \mathbf{v} \in V, \, \mathbf{w} \in W
 > ```
 
-예를 들어 원점을 지나는 직선(1차원 부분공간)과, 원점을 지나며 그 직선에 수직인 평면(2차원 부분공간)을 생각한다. 직선 위의 모든 벡터는 평면 위의 모든 벡터에 수직이다.
+예를 들어 원점을 지나는 직선(1차원 부분 공간)과, 원점을 지나며 그 직선에 수직인 평면(2차원 부분 공간)을 생각한다. 직선 위의 모든 벡터는 평면 위의 모든 벡터에 수직이다.
 
-**(3)** $`A`$의 행공간은 $`A`$의 영공간에 직교한다. $`A`$의 열공간은 $`A^T`$의 영공간(= $`A`$의 좌영공간)에 직교한다.
+**(3)** $`A`$의 행공간은 $`A`$의 영공간에 직교한다. $`A`$의 열공간은 $`A^T`$의 영공간(= $`A`$의 좌영 공간)에 직교한다.
 
 **$`C(A^T) \perp \mathcal{N}(A)`$ 증명:**
 
@@ -237,7 +237,7 @@ $`A`$의 영공간에 있는 $`\mathbf{x}`$는 $`A`$의 행공간에 있는 $`A^
 r + (n - r) = n \quad \text{그리고} \quad r + (m - r) = m
 ```
 
-이 차원 관계를 이루는 두 쌍, 곧 행공간과 영공간, 열공간과 좌영공간이 **직교 여공간(orthogonal complements)** 이다.
+이 차원 관계를 이루는 두 쌍, 곧 행공간과 영공간, 열공간과 좌영 공간이 **직교 여공간(orthogonal complements)** 이다.
 
 **예제 1:**
 
@@ -285,22 +285,22 @@ $`\text{rank}(A^T) = \text{rank}(R_0) = 2`$, $`m - r = 2 - 2 = 0`$ (자유 변�
 \dim C(A) + \dim \mathcal{N}(A^T) = 2 + 0 = 2 = m
 ```
 
-**중요한 제약:** $`V`$와 $`W`$가 $`\mathbb{R}^n`$의 직교 부분공간이면:
+**중요한 제약:** $`V`$와 $`W`$가 $`\mathbb{R}^n`$의 직교 부분 공간이면:
 
 ```math
 \dim V + \dim W \leq n
 ```
 
-차원의 합이 전체 공간의 차원과 같은 두 직교 부분공간은 특별한 이름을 갖는데, 이를 **직교 여공간(orthogonal complements)** 이라 한다. $`V`$의 직교 여공간 $`V^\perp`$는 $`V`$에 직교하는 모든 벡터를 포함한다.
+차원의 합이 전체 공간의 차원과 같은 두 직교 부분 공간은 특별한 이름을 갖는데, 이를 **직교 여공간(orthogonal complements)** 이라 한다. $`V`$의 직교 여공간 $`V^\perp`$는 $`V`$에 직교하는 모든 벡터를 포함한다.
 
 **직교 여공간 쌍:**
 
 | 쌍 | 차원 | 공간 |
 |:-----|:-----------|:------|
 | 행공간과 영공간 | $`r + (n-r) = n`$ | $`\mathbb{R}^n`$ |
-| 열공간과 좌영공간 | $`r + (m-r) = m`$ | $`\mathbb{R}^m`$ |
+| 열공간과 좌영 공간 | $`r + (m-r) = m`$ | $`\mathbb{R}^m`$ |
 
-*표 1. 기본 부분공간의 직교 여공간 쌍과 차원*
+*표 1. 기본 부분 공간의 직교 여공간 쌍과 차원*
 
 ```math
 \mathcal{N}(A) \text{는 } \mathbb{R}^n\text{에서 행공간 } C(A^T)\text{의 직교 여공간이다}
@@ -320,7 +320,7 @@ $`\text{rank}(A^T) = \text{rank}(R_0) = 2`$, $`m - r = 2 - 2 = 0`$ (자유 변�
 \mathbb{R}^m \ni \mathbf{y} = \mathbf{y}_{\text{col}} + \mathbf{y}_{\text{left null}}
 ```
 
-### 1.6 네 부분공간의 큰 그림
+### 1.6 네 부분 공간의 큰 그림
 
 $`A`$를 $`\mathbf{x}`$에 곱하면:
 
@@ -358,7 +358,7 @@ flowchart LR
     nul -- "Ax_n = 0" --> zero
 ```
 
-*그림 1. 네 기본 부분공간과 A에 의한 사상*
+*그림 1. 네 기본 부분 공간과 A에 의한 사상*
 
 ### 1.7 최소 노름 해
 
@@ -382,9 +382,9 @@ flowchart LR
 
 **증명:** $`A\mathbf{x}_r = A\mathbf{x}_r' = \mathbf{b}`$라 하자. 그러면 $`A\mathbf{x}_r - A\mathbf{x}_r' = A(\mathbf{x}_r - \mathbf{x}_r') = \mathbf{0}`$이므로 $`\mathbf{x}_r - \mathbf{x}_r' \in \mathcal{N}(A)`$이다. $`\mathbf{x}_r`$과 $`\mathbf{x}_r'`$ 모두 $`C(A^T)`$에서 오므로 $`\mathbf{x}_r - \mathbf{x}_r' \in C(A^T)`$이다. $`C(A^T)`$와 $`\mathcal{N}(A)`$는 직교하므로 두 공간에 모두 속하는 벡터 $`\mathbf{v}`$는 자기 자신과 직교하여 $`\mathbf{v}^T\mathbf{v} = \|\mathbf{v}\|^2 = 0`$, 곧 $`\mathbf{v} = \mathbf{0}`$이다. 두 공간의 공통 원소는 $`\mathbf{0}`$뿐이므로 $`\mathbf{x}_r - \mathbf{x}_r' = \mathbf{0}`$, 즉 $`\mathbf{x}_r = \mathbf{x}_r'`$이다. $`\square`$
 
-### 1.8 예제: 가역 부분행렬
+### 1.8 예제: 가역 부분 행렬
 
-**예제 2:** 랭크 $`r`$인 모든 행렬은 $`r \times r`$ 가역 부분행렬을 갖는다.
+**예제 2:** 랭크 $`r`$인 모든 행렬은 $`r \times r`$ 가역 부분 행렬을 갖는다.
 
 ```math
 A = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 1 & 2 & 4 & 5 & 6 \\ 1 & 2 & 4 & 5 & 6 \end{pmatrix}
@@ -408,9 +408,9 @@ $`R_1 - 3R_2`$:
 \begin{pmatrix} 1 & 2 & 0 & 1 & 2 \\ 0 & 0 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}, \quad \text{rank}(A) = 2
 ```
 
-$`A`$는 행 1, 2와 피벗 열 1, 3이 만나는 곳에 $`2 \times 2`$ 가역 부분행렬 $`\begin{pmatrix} 1 & 3 \\ 1 & 4 \end{pmatrix}`$를 포함한다(행렬식 $`4 - 3 = 1 \neq 0`$).
+$`A`$는 행 1, 2와 피벗 열 1, 3이 만나는 곳에 $`2 \times 2`$ 가역 부분 행렬 $`\begin{pmatrix} 1 & 3 \\ 1 & 4 \end{pmatrix}`$를 포함한다(행렬식 $`4 - 3 = 1 \neq 0`$).
 
-### 1.9 부분공간의 기저 결합
+### 1.9 부분 공간의 기저 결합
 
 **기저(basis)** 는 공간을 생성하는 선형독립 벡터들을 포함한다.
 
@@ -440,7 +440,7 @@ $`\mathbb{R}^n`$의 차원은 $`n`$이다. $`\mathbb{R}^n`$의 기저 벡터 수
 
 **i)** $`\lbrace\mathbf{u}_1, \mathbf{u}_2, \ldots, \mathbf{u}_n\rbrace`$은 LI이다. 이 집합이 $`\mathbb{R}^n`$을 생성함을 보여야 한다.
 
-$`A = (\mathbf{u}_1 \; \mathbf{u}_2 \; \cdots \; \mathbf{u}_n) \in \mathbb{R}^{n \times n}`$으로 둔다. 목표는 임의의 $`\mathbf{v} \in \mathbb{R}^n`$에 대해 $`A\mathbf{x} = \mathbf{v}`$를 만족하는 유일한 $`\mathbf{x}`$를 찾는 것이다. 정사각 행렬 $`A`$의 열이 LI이므로 $`A`$는 완전 랭크이고 역행렬이 존재한다: $`A^{-1}A\mathbf{x} = A^{-1}\mathbf{v}`$, 따라서 $`\mathbf{x} = A^{-1}\mathbf{v}`$이다. 그러므로 $`\mathbf{v} = A\mathbf{x}`$는 $`\mathbf{u}_i`$의 선형결합이다.
+$`A = (\mathbf{u}_1 \; \mathbf{u}_2 \; \cdots \; \mathbf{u}_n) \in \mathbb{R}^{n \times n}`$으로 둔다. 목표는 임의의 $`\mathbf{v} \in \mathbb{R}^n`$에 대해 $`A\mathbf{x} = \mathbf{v}`$를 만족하는 유일한 $`\mathbf{x}`$를 찾는 것이다. 정사각 행렬 $`A`$의 열이 LI이므로 $`A`$는 완전 랭크이고 역행렬이 존재한다: $`A^{-1}A\mathbf{x} = A^{-1}\mathbf{v}`$, 따라서 $`\mathbf{x} = A^{-1}\mathbf{v}`$이다. 그러므로 $`\mathbf{v} = A\mathbf{x}`$는 $`\mathbf{u}_i`$의 선형 결합이다.
 
 **ii)** $`\lbrace\mathbf{u}_1, \mathbf{u}_2, \ldots, \mathbf{u}_m\rbrace`$이 $`\mathbb{R}^n`$을 생성하므로 임의의 $`\mathbf{v} \in \mathbb{R}^n`$은 $`\mathbf{v} = c_1\mathbf{u}_1 + c_2\mathbf{u}_2 + \cdots + c_m\mathbf{u}_m`$으로 쓸 수 있다. $`A = (\mathbf{u}_1 \; \mathbf{u}_2 \; \cdots \; \mathbf{u}_m)`$이라 하면 이는 $`n \times m`$ 행렬이다. $`A`$의 기약행사다리꼴은 $`r \leq m`$개의 독립 열벡터를 보여 주며, 이 열들(번호를 다시 매겨 $`\lbrace\mathbf{u}_1, \mathbf{u}_2, \ldots, \mathbf{u}_r\rbrace`$이라 한다)은 나머지 열을 모두 표현하므로 여전히 $`\mathbb{R}^n`$을 생성한다. $`m < n`$이라고 가정하면 $`r \leq m < n`$이고 $`\lbrace\mathbf{u}_1, \mathbf{u}_2, \ldots, \mathbf{u}_r\rbrace`$이 $`\mathbb{R}^n`$의 기저가 되는데, 이는 $`\dim \mathbb{R}^n = n`$에 모순이다. 따라서 $`m \geq n`$이다.
 
@@ -458,9 +458,9 @@ $`A = (\mathbf{u}_1 \; \mathbf{u}_2 \; \cdots \; \mathbf{u}_n) \in \mathbb{R}^{n
 
 **iii)** 완전 랭크 $`A, B \in \mathbb{R}^{n \times n}`$에 대해 $`AB = I`$이면, $`BA = I`$이다.
 
-**증명:** $`AB = I`$이면 $`B(AB) = BI = B`$이다. 결합법칙에 의해 $`(BA)B = B(AB) = B = IB`$이고, 분배법칙에 의해 $`(BA - I)B = 0`$이다. $`B`$는 완전 랭크 정사각 행렬이므로 가역이며, 양변의 오른쪽에 $`B^{-1}`$을 곱하면 $`BA - I = 0`$, 곧 $`BA = I`$이다.
+**증명:** $`AB = I`$이면 $`B(AB) = BI = B`$이다. 결합 법칙에 의해 $`(BA)B = B(AB) = B = IB`$이고, 분배 법칙에 의해 $`(BA - I)B = 0`$이다. $`B`$는 완전 랭크 정사각 행렬이므로 가역이며, 양변의 오른쪽에 $`B^{-1}`$을 곱하면 $`BA - I = 0`$, 곧 $`BA = I`$이다.
 
-### 1.12 예제 3: 네 부분공간
+### 1.12 예제 3: 네 부분 공간
 
 ```math
 A = \begin{pmatrix} 1 & 2 \\ 3 & 6 \end{pmatrix}
@@ -526,7 +526,7 @@ $`\mathbf{x}_p`$를 $`\mathbf{x}_r`$과 $`\mathbf{x}_n`$으로 더 분해할 수
 
 <br>
 
-## 2. 직선과 부분공간으로의 사영 (4.2)
+## 2. 직선과 부분 공간으로의 사영 (4.2)
 
 ### 2.1 핵심 사실 요약
 
@@ -542,7 +542,7 @@ $`\mathbf{x}_p`$를 $`\mathbf{x}_r`$과 $`\mathbf{x}_n`$으로 더 분해할 수
 \|\mathbf{p}\|^2 + \|\mathbf{e}\|^2 = \|\mathbf{b}\|^2
 ```
 
-**(3)** 부분공간 $`S`$로의 $`\mathbf{b}`$의 사영은 $`S`$에서 가장 가까운 벡터 $`\mathbf{p}`$이고, $`\mathbf{b} - \mathbf{p}`$는 $`S`$에 직교한다.
+**(3)** 부분 공간 $`S`$로의 $`\mathbf{b}`$의 사영은 $`S`$에서 가장 가까운 벡터 $`\mathbf{p}`$이고, $`\mathbf{b} - \mathbf{p}`$는 $`S`$에 직교한다.
 
 **(4)** $`A`$가 독립인 열을 가질 때 $`A^T A`$는 가역(invertible)이고 대칭이다: $`\mathcal{N}(A^T A) = \mathcal{N}(A)`$.
 
@@ -626,7 +626,7 @@ $`\mathbf{b}`$는 두 부분으로 분리된다: $`\mathbf{b} = \mathbf{p} + \ma
 P = \frac{\mathbf{a}\mathbf{a}^T}{\mathbf{a}^T\mathbf{a}}
 ```
 
-> **참고:** $`\mathbf{a}\mathbf{a}^T`$는 **랭크 1** 행렬이다(열 곱하기 행). $`P`$는 $`\mathbf{a}`$를 지나는 직선인 1차원 부분공간으로 사영하며, 이 직선이 $`C(P)`$이다.
+> **참고:** $`\mathbf{a}\mathbf{a}^T`$는 **랭크 1** 행렬이다(열 곱하기 행). $`P`$는 $`\mathbf{a}`$를 지나는 직선인 1차원 부분 공간으로 사영하며, 이 직선이 $`C(P)`$이다.
 
 **예제:** $`\mathbf{a} = \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}`$를 지나는 직선으로의 사영 행렬 $`P = \frac{\mathbf{a}\mathbf{a}^T}{\mathbf{a}^T\mathbf{a}}`$를 구하라.
 
@@ -652,7 +652,7 @@ P^2 = \frac{1}{9}\begin{pmatrix} 1 & 2 & 2 \\ 2 & 4 & 4 \\ 2 & 4 & 4 \end{pmatri
 
 **대각합(trace):** $`\text{diag}(P) \cdot \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} = \frac{1}{9}(1\;4\;4)\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} = \frac{1}{9} \cdot 9 = 1`$.
 
-**여사영 (complementary projection):** $`P`$가 한 부분공간으로 사영하면, $`I - P`$는 수직 부분공간(직교 여공간)으로 사영한다. $`I - P`$는 $`\mathbf{a}`$에 수직인 평면으로 사영한다.
+**여사영 (complementary projection):** $`P`$가 한 부분 공간으로 사영하면, $`I - P`$는 수직 부분 공간(직교 여공간)으로 사영한다. $`I - P`$는 $`\mathbf{a}`$에 수직인 평면으로 사영한다.
 
 ### 2.4 R^3에서의 사영 예제
 
@@ -668,19 +668,19 @@ P_1 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \quad P
 **관찰 사항:**
 - $`P_1 + P_2 = I_{3 \times 3}`$이다.
 - $`P_1 P_2 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}`$, 곧 영 행렬이다.
-- $`P_1`$과 $`P_2`$가 사영하는 $`z`$축과 $`xy`$평면은 서로 직교하는 부분공간이다.
+- $`P_1`$과 $`P_2`$가 사영하는 $`z`$축과 $`xy`$평면은 서로 직교하는 부분 공간이다.
 - 직선과 평면은 $`\dim(\text{직선}) + \dim(\text{평면}) = 1 + 2 = 3`$이므로 직교 여공간이다.
-- 모든 벡터 $`\mathbf{b}`$는 두 부분공간에서의 부분의 합이다:
+- 모든 벡터 $`\mathbf{b}`$는 두 부분 공간에서의 부분의 합이다:
 
 ```math
 \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} x \\ y \\ 0 \end{pmatrix} + \begin{pmatrix} 0 \\ 0 \\ z \end{pmatrix} = \mathbf{p}_2 + \mathbf{p}_1
 ```
 
-### 2.5 부분공간으로의 사영
+### 2.5 부분 공간으로의 사영
 
-$`\mathbb{R}^m`$의 모든 부분공간은 자체의 $`m \times m`$ 사영 행렬 $`P`$를 갖는다. 사영 행렬 $`P`$는 해당 부분을 만든다: $`\mathbf{p} = P\mathbf{b}`$.
+$`\mathbb{R}^m`$의 모든 부분 공간은 자체의 $`m \times m`$ 사영 행렬 $`P`$를 갖는다. 사영 행렬 $`P`$는 해당 부분을 만든다: $`\mathbf{p} = P\mathbf{b}`$.
 
-부분공간은 기저 벡터를 열로 갖는 행렬의 열공간으로 나타낼 수 있다. 예를 들어:
+부분 공간은 기저 벡터를 열로 갖는 행렬의 열공간으로 나타낼 수 있다. 예를 들어:
 
 ```math
 A_1 = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}, \quad A_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad A_3 = \begin{pmatrix} 2 & 3 \\ 2 & 3 \\ 0 & 0 \end{pmatrix}
@@ -694,13 +694,13 @@ LI인 $`n`$개의 벡터 $`\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3, \ldots, \ma
 \mathbf{p} = \alpha_1\mathbf{a}_1 + \alpha_2\mathbf{a}_2 + \cdots + \alpha_n\mathbf{a}_n
 ```
 
-이것이 주어진 벡터 $`\mathbf{b}`$에 가장 가깝도록 한다. 각 $`\mathbf{b} \in \mathbb{R}^m`$을 $`\mathbf{a}`$들이 생성하는 $`n`$차원 부분공간으로 사영하는 것이다:
+이것이 주어진 벡터 $`\mathbf{b}`$에 가장 가깝도록 한다. 각 $`\mathbf{b} \in \mathbb{R}^m`$을 $`\mathbf{a}`$들이 생성하는 $`n`$차원 부분 공간으로 사영하는 것이다:
 
 ```math
 A = (\mathbf{a}_1 \; \mathbf{a}_2 \; \cdots \; \mathbf{a}_n)
 ```
 
-$`C(A)`$는 $`\mathbb{R}^m`$의 부분공간이다. $`A\mathbf{x} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \cdots + x_n\mathbf{a}_n \in C(A)`$.
+$`C(A)`$는 $`\mathbb{R}^m`$의 부분 공간이다. $`A\mathbf{x} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \cdots + x_n\mathbf{a}_n \in C(A)`$.
 
 $`\mathbf{b}`$에 가장 가까운 특정 결합 $`\mathbf{p} = A\hat{\boldsymbol{\alpha}}`$를 찾는다. $`\hat{\boldsymbol{\alpha}}`$는 그 결합의 계수 벡터이고, $`\mathbf{p} = A\hat{\boldsymbol{\alpha}}`$가 $`C(A)`$에서의 최적 벡터이다.
 
@@ -712,13 +712,13 @@ $`n > 1`$일 때: $`\hat{\boldsymbol{\alpha}} = \begin{pmatrix} \alpha_1 \\ \alp
 
 $`n = 2`$, $`A = (\mathbf{a}_1 \; \mathbf{a}_2)`$로 하자.
 
-부분공간 $`S`$는 $`\mathbf{a}_1, \mathbf{a}_2`$로 생성된다:
+부분 공간 $`S`$는 $`\mathbf{a}_1, \mathbf{a}_2`$로 생성된다:
 
 ```math
 \mathbf{p} = \alpha_1\mathbf{a}_1 + \alpha_2\mathbf{a}_2 = A\hat{\boldsymbol{\alpha}} \in C(A)
 ```
 
-오차 벡터 $`\mathbf{e} = \mathbf{b} - \mathbf{p}`$는 부분공간 $`S`$에 수직이다:
+오차 벡터 $`\mathbf{e} = \mathbf{b} - \mathbf{p}`$는 부분 공간 $`S`$에 수직이다:
 
 ```math
 \mathbf{a}_1 \cdot \mathbf{e} = 0, \quad \mathbf{a}_2 \cdot \mathbf{e} = 0
@@ -756,9 +756,9 @@ $`A^T A`$가 가역이면:
 P = A(A^T A)^{-1} A^T
 ```
 
-### 2.7 n차원 부분공간으로의 확장
+### 2.7 n차원 부분 공간으로의 확장
 
-$`n`$차원 부분공간으로 쉽게 확장할 수 있으며, $`n`$개의 방정식을 갖는다:
+$`n`$차원 부분 공간으로 쉽게 확장할 수 있으며, $`n`$개의 방정식을 갖는다:
 
 ```math
 \mathbf{a}_1^T(\mathbf{b} - A\hat{\boldsymbol{\alpha}}) = 0, \quad \mathbf{a}_2^T(\mathbf{b} - A\hat{\boldsymbol{\alpha}}) = 0, \quad \ldots, \quad \mathbf{a}_n^T(\mathbf{b} - A\hat{\boldsymbol{\alpha}}) = 0
@@ -770,10 +770,10 @@ A^T(\mathbf{b} - A\hat{\boldsymbol{\alpha}}) = \mathbf{0}
 
 **비고:**
 - $`\mathbf{e} = \mathbf{b} - A\hat{\boldsymbol{\alpha}}`$는 $`\mathcal{N}(A^T)`$에 있으며, 이는 $`C(A)`$에 수직이다.
-- $`A`$의 좌영공간(left nullspace)이 오차 벡터를 포함한다.
+- $`A`$의 좌영 공간(left nullspace)이 오차 벡터를 포함한다.
 - $`\mathbf{b}`$는 사영 $`\mathbf{p}`$와 오차 $`\mathbf{e}`$로 분리된다.
 
-### 2.8 예제 2: 부분공간으로의 사영
+### 2.8 예제 2: 부분 공간으로의 사영
 
 ```math
 A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}, \quad \mathbf{b} = \begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix}
@@ -903,7 +903,7 @@ $`A^T\mathbf{e}^* = \mathbf{0}`$이므로, $`A(A^T A)^{-1}A^T\mathbf{e}^* = \mat
 
 **(5)** 이 경우 $`A^T A`$는 $`2 \times 2`$ 행렬 $`\begin{pmatrix} m & \sum t_i \\ \sum t_i & \sum t_i^2 \end{pmatrix}`$이고 $`A^T\mathbf{b}`$는 $`\begin{pmatrix} \sum b_i \\ \sum t_i b_i \end{pmatrix}`$이다.
 
-### 3.2 과잉결정 시스템
+### 3.2 과잉 결정 시스템
 
 $`A\mathbf{x} = \mathbf{b}`$에 해가 없는 경우가 자주 발생한다. 행렬 $`A`$는 열보다 행이 더 많다 ($`m > n`$). 방정식 수가 미지수 수보다 많다. $`n`$개의 열은 $`m`$차원 공간의 작은 부분만 생성한다.
 
@@ -951,7 +951,7 @@ E = \|\mathbf{y} - \hat{\mathbf{y}}\|^2 = (y_1 - \hat{y}_1)^2 + (y_2 - \hat{y}_2
 
 여기서 $`\hat{y} = ax + b`$.
 
-> **[미적분학]** 여러 변수의 함수가 최솟값을 갖는 점에서는 각 변수에 대한 편미분이 모두 0이다. 오차 제곱합 $`E(a, b)`$를 $`a`$와 $`b`$로 각각 편미분해 0으로 놓은 아래의 두 식이 곧 최소제곱의 정규방정식이 된다.
+> **[미적분학]** 여러 변수의 함수가 최솟값을 갖는 점에서는 각 변수에 대한 편미분이 모두 0이다. 오차 제곱합 $`E(a, b)`$를 $`a`$와 $`b`$로 각각 편미분해 0으로 놓은 아래의 두 식이 곧 최소제곱의 정규 방정식이 된다.
 
 ```math
 \frac{\partial E}{\partial a} = -2\sum_{i=1}^{3}(y_i - \hat{y}_i)x_i = 0
@@ -985,13 +985,13 @@ $`\sum(y_i - \hat{y}_i) = 0`$으로부터: $`\sum y_i = a\sum x_i + b\sum 1`$
 
 따라서 최적 직선은 $`\hat{y} = -3x + 5`$이다.
 
-### 3.5 직선 적합의 일반 정규방정식
+### 3.5 직선 적합의 일반 정규 방정식
 
 ```math
 A^T A = \begin{pmatrix} \sum x_i^2 & \sum x_i \\ \sum x_i & \sum 1 \end{pmatrix}, \quad A^T\mathbf{b} = \begin{pmatrix} \sum x_i y_i \\ \sum y_i \end{pmatrix}
 ```
 
-정규방정식 $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{b}`$:
+정규 방정식 $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{b}`$:
 
 ```math
 \begin{pmatrix} \sum x_i^2 & \sum x_i \\ \sum x_i & \sum 1 \end{pmatrix}\begin{pmatrix} \alpha_1 \\ \alpha_2 \end{pmatrix} = \begin{pmatrix} \sum x_i y_i \\ \sum y_i \end{pmatrix}
@@ -1113,7 +1113,7 @@ A^T\mathbf{b} = \begin{pmatrix} 1 & 1 & 1 \\ -2 & 0 & 2 \end{pmatrix}\begin{pmat
 
 따라서 $`b = \alpha_1 = 7/3`$, $`a = \alpha_2 = 3/4`$이고 최적 직선은 $`\hat{y} = \frac{3}{4}x + \frac{7}{3}`$이다.
 
-> **참고:** $`\mathbf{a}_2 \perp \mathbf{a}_1`$(직교 열벡터)이므로 $`A^T A`$가 대각행렬이 된다.
+> **참고:** $`\mathbf{a}_2 \perp \mathbf{a}_1`$(직교 열벡터)이므로 $`A^T A`$가 대각 행렬이 된다.
 
 ### 3.9 A에 종속 열이 있을 때의 최소제곱 해
 
@@ -1133,9 +1133,9 @@ $`A\hat{\boldsymbol{\alpha}} = \mathbf{p}`$는 **많은 해**를 갖는다: $`\b
 
 문제는 $`A`$가 종속 열을 가지고 $`\mathcal{N}(A) \ni \begin{pmatrix} 1 \\ -1 \end{pmatrix}`$이라는 것이다.
 
-최적 해를 어떻게 찾을 수 있는가? 이 문제는 5절에서 다루는 $`A`$의 **유사역행렬(pseudoinverse)** 로 해결한다.
+최적 해를 어떻게 찾을 수 있는가? 이 문제는 5절에서 다루는 $`A`$의 **유사 역행렬(pseudoinverse)** 로 해결한다.
 
-> **참고:** **정규방정식의 해의 존재.** 정규방정식 $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{b}`$는 $`A`$의 열이 종속이어도 항상 해를 갖는다. $`\mathbf{b} = \mathbf{p} + \mathbf{e}`$($`\mathbf{p} \in C(A)`$, $`\mathbf{e} \in \mathcal{N}(A^T)`$)로 나누면 $`A\hat{\boldsymbol{\alpha}} = \mathbf{p}`$는 반드시 풀리고, 양변에 $`A^T`$를 곱하면 $`A^T\mathbf{e} = \mathbf{0}`$이므로 $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{p} = A^T\mathbf{b}`$가 되기 때문이다. $`A^T A`$가 가역이 아니면(2.9절) 이러한 해가 무수히 많지만, 어느 해를 택해도 $`A\hat{\boldsymbol{\alpha}}`$는 같은 사영 $`\mathbf{p}`$이다. 실제 데이터 적합에서는 열보다 행이 훨씬 많고, 같은 양을 단위만 바꿔 두 번 기록한 경우처럼 열 사이에 정확한 선형 관계가 있지 않은 한 열이 독립이므로 보통 $`A^T A`$는 가역이다.
+> **참고:** **정규 방정식의 해의 존재.** 정규 방정식 $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{b}`$는 $`A`$의 열이 종속이어도 항상 해를 갖는다. $`\mathbf{b} = \mathbf{p} + \mathbf{e}`$($`\mathbf{p} \in C(A)`$, $`\mathbf{e} \in \mathcal{N}(A^T)`$)로 나누면 $`A\hat{\boldsymbol{\alpha}} = \mathbf{p}`$는 반드시 풀리고, 양변에 $`A^T`$를 곱하면 $`A^T\mathbf{e} = \mathbf{0}`$이므로 $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{p} = A^T\mathbf{b}`$가 되기 때문이다. $`A^T A`$가 가역이 아니면(2.9절) 이러한 해가 무수히 많지만, 어느 해를 택해도 $`A\hat{\boldsymbol{\alpha}}`$는 같은 사영 $`\mathbf{p}`$이다. 실제 데이터 적합에서는 열보다 행이 훨씬 많고, 같은 양을 단위만 바꿔 두 번 기록한 경우처럼 열 사이에 정확한 선형 관계가 있지 않은 한 열이 독립이므로 보통 $`A^T A`$는 가역이다.
 
 ### 3.10 포물선 적합
 
@@ -1233,7 +1233,7 @@ A = (\mathbf{a}_1 \; \mathbf{a}_2 \; \cdots \; \mathbf{a}_n)
 A^T A = \begin{pmatrix} \mathbf{a}_1^T\mathbf{a}_1 & 0 & \cdots & 0 \\ 0 & \mathbf{a}_2^T\mathbf{a}_2 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & \mathbf{a}_n^T\mathbf{a}_n \end{pmatrix}
 ```
 
-이는 **대각행렬**이다.
+이는 **대각 행렬**이다.
 
 **ii)** Gram-Schmidt 과정을 통해 정규직교 벡터 $`\mathbf{q}_i`$를 구성한다.
 
@@ -1367,7 +1367,7 @@ $`A = Q`$이고 $`A^T A = Q^T Q = I`$이면:
 \mathbf{b} = \mathbf{q}_1(\mathbf{q}_1^T\mathbf{b}) + \mathbf{q}_2(\mathbf{q}_2^T\mathbf{b}) + \cdots + \mathbf{q}_n(\mathbf{q}_n^T\mathbf{b}) = QQ^T\mathbf{b}
 ```
 
-$`QQ^T = I`$는 **Fourier 급수(Fourier series)** 의 기초이다. Fourier 급수는 $`\mathbf{b}`$를 서로 수직인 조각으로 분해한 뒤 기저 벡터의 선형결합으로 $`\mathbf{b}`$를 다시 합친다.
+$`QQ^T = I`$는 **Fourier 급수(Fourier series)** 의 기초이다. Fourier 급수는 $`\mathbf{b}`$를 서로 수직인 조각으로 분해한 뒤 기저 벡터의 선형 결합으로 $`\mathbf{b}`$를 다시 합친다.
 
 ### 4.6 예제 4: 정사각 직교 행렬
 
@@ -1439,7 +1439,7 @@ $`\mathbf{b}`$를 $`\mathbf{q}_1`$에 대해 $`\mathbf{b}_\parallel`$과 $`\math
 \mathbf{q}_3 = \frac{\mathbf{r}_3}{\|\mathbf{r}_3\|}
 ```
 
-모든 벡터 $`\mathbf{a}, \mathbf{b}, \mathbf{c}, \mathbf{r}_1, \mathbf{r}_2, \mathbf{r}_3, \mathbf{q}_1, \mathbf{q}_2, \mathbf{q}_3`$는 하나의 부분공간 ($`\mathbb{R}^3`$)에 있다.
+모든 벡터 $`\mathbf{a}, \mathbf{b}, \mathbf{c}, \mathbf{r}_1, \mathbf{r}_2, \mathbf{r}_3, \mathbf{q}_1, \mathbf{q}_2, \mathbf{q}_3`$는 하나의 부분 공간 ($`\mathbb{R}^3`$)에 있다.
 
 ### 4.8 Gram-Schmidt 예제
 
@@ -1557,7 +1557,7 @@ $`R`$이 상삼각 행렬이므로 $`R\hat{\boldsymbol{\alpha}} = Q^T\mathbf{b}`
 
 <br>
 
-## 5. 행렬의 유사역행렬 (4.5)
+## 5. 행렬의 유사 역행렬 (4.5)
 
 ### 5.1 양측 역행렬과 편측 역행렬
 
@@ -1577,7 +1577,7 @@ A^+ A = I \quad (A^+ \text{는 } A\text{의 좌역행렬})
 AA^+ = I \quad (A^+ \text{는 } A\text{의 우역행렬})
 ```
 
-모든 행렬 $`A`$는 유사역행렬(pseudoinverse) $`A^+`$를 갖는다.
+모든 행렬 $`A`$는 유사 역행렬(pseudoinverse) $`A^+`$를 갖는다.
 
 ### 5.2 항등-유사 행렬의 세 경우
 
@@ -1585,7 +1585,7 @@ AA^+ = I \quad (A^+ \text{는 } A\text{의 우역행렬})
 
 $`\dim C(I) = 2`$, $`\dim \mathcal{N}(I^T) = 0`$, $`\dim C(I^T) = 2`$, $`\dim \mathcal{N}(I) = 0`$.
 
-네 부분공간 모두 전체이거나 자명하다.
+네 부분 공간 모두 전체이거나 자명하다.
 
 **(2)** $`I_L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}_{2 \times 3}`$, $`m = 2`$, $`n = 3`$, $`\text{rank}(I_L) = 2 = r = m`$.
 
@@ -1595,7 +1595,7 @@ $`\dim C(I_L) = 2`$, $`\dim \mathcal{N}(I_L^T) = 0`$, $`\dim C(I_L^T) = 2`$, $`\
 
 $`I_L I_R = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_{2 \times 2}`$
 
-$`I_L`$은 $`I_R`$의 좌역행렬이고, $`I_R`$은 $`I_L`$의 우역행렬이다.
+$`I_L`$은 $`I_R`$의 좌 역행렬이고, $`I_R`$은 $`I_L`$의 우 역행렬이다.
 
 **(3)** $`I_R = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 0 \end{pmatrix}_{3 \times 2}`$, $`m = 3`$, $`n = 2`$, $`\text{rank}(I_R) = 2 = r = n`$.
 
@@ -1603,9 +1603,9 @@ $`I_L`$은 $`I_R`$의 좌역행렬이고, $`I_R`$은 $`I_L`$의 우역행렬이�
 
 $`\dim C(I_R) = 2`$, $`\dim \mathcal{N}(I_R^T) = 1`$, $`\dim C(I_R^T) = 2`$, $`\dim \mathcal{N}(I_R) = 0`$.
 
-### 5.3 좌역행렬과 우역행렬
+### 5.3 좌 역행렬과 우 역행렬
 
-| | $`A^+A = I_{n \times n}`$ (좌역행렬) | $`AA^+ = I_{m \times m}`$ (우역행렬) |
+| | $`A^+A = I_{n \times n}`$ (좌 역행렬) | $`AA^+ = I_{m \times m}`$ (우 역행렬) |
 |:---|:---|:---|
 | **조건** | 열 완전 랭크: $`r = n < m`$ | 행 완전 랭크: $`r = m < n`$ |
 | **해석** | 미지수 수 < 방정식 수 | 방정식 수 < 미지수 수 |
@@ -1614,13 +1614,13 @@ $`\dim C(I_R) = 2`$, $`\dim \mathcal{N}(I_R^T) = 1`$, $`\dim C(I_R^T) = 2`$, $`\
 | **$`A^T A`$ 또는 $`AA^T`$** | $`A^T A`$는 $`n \times n`$이고 가역 | $`AA^T`$는 $`m \times m`$이고 가역 |
 | **공식** | $`A^+ = (A^T A)^{-1}A^T`$ | $`A^+ = A^T(AA^T)^{-1}`$ |
 
-*표 2. 좌역행렬과 우역행렬이 존재하는 조건과 성질*
+*표 2. 좌 역행렬과 우 역행렬이 존재하는 조건과 성질*
 
-**좌역행렬의 경우:** $`A^+A = I`$는 최소제곱에서의 행렬을 설명한다. $`\hat{\boldsymbol{\alpha}} = A^+\mathbf{b}`$는 $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{b}`$의 해이며, $`\mathbf{b}`$는 $`C(A)`$에 없을 수 있고 $`\hat{\boldsymbol{\alpha}}`$는 $`C(A^T)`$에 있다.
+**좌 역행렬의 경우:** $`A^+A = I`$는 최소제곱에서의 행렬을 설명한다. $`\hat{\boldsymbol{\alpha}} = A^+\mathbf{b}`$는 $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{b}`$의 해이며, $`\mathbf{b}`$는 $`C(A)`$에 없을 수 있고 $`\hat{\boldsymbol{\alpha}}`$는 $`C(A^T)`$에 있다.
 
-**우역행렬의 경우:** $`AA^+ = I`$. $`\mathbf{x}^+ = A^+\mathbf{b}`$는 $`A\mathbf{x} = \mathbf{b}`$의 최소 길이 해이며, $`\mathbf{b}`$는 $`C(A)`$에 있고 $`\mathbf{x}^+`$는 $`C(A^T)`$에 있다.
+**우 역행렬의 경우:** $`AA^+ = I`$. $`\mathbf{x}^+ = A^+\mathbf{b}`$는 $`A\mathbf{x} = \mathbf{b}`$의 최소 길이 해이며, $`\mathbf{b}`$는 $`C(A)`$에 있고 $`\mathbf{x}^+`$는 $`C(A^T)`$에 있다.
 
-### 5.4 일반 m x n 행렬 A의 유사역행렬 A^+
+### 5.4 일반 m x n 행렬 A의 유사 역행렬 A^+
 
 **단계 1:** 모든 벡터 $`\mathbf{b} \in \mathbb{R}^m`$은 두 수직 부분 $`\mathbf{p}`$와 $`\mathbf{z}`$를 가지며, $`\mathbf{b} = \mathbf{p} + \mathbf{z}`$이다.
 
@@ -1632,7 +1632,7 @@ $`\dim C(I_R) = 2`$, $`\dim \mathcal{N}(I_R^T) = 1`$, $`\dim C(I_R^T) = 2`$, $`\
 
 ### 5.5 A^+의 큰 그림
 
-- $`A^+`$는 $`A^T`$와 동일한 네 부분공간을 공유한다.
+- $`A^+`$는 $`A^T`$와 동일한 네 부분 공간을 공유한다.
 - $`A^+`$는 가능할 때 $`A`$를 역전한다: 열공간에서 행공간으로.
 
 ```math
@@ -1668,7 +1668,7 @@ flowchart LR
     lnul -- "A⁺z = 0" --> zero
 ```
 
-*그림 3. 유사역행렬 A⁺에 의한 사상*
+*그림 3. 유사 역행렬 A⁺에 의한 사상*
 
 ### 5.6 예제 1: A^+ 구하기
 
@@ -1708,7 +1708,7 @@ AA^+ = \begin{pmatrix} 2 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 1/2 & 0 \\ 0 
 A^+A = \begin{pmatrix} 1/2 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 2 & 0 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} = P_{\text{row}}
 ```
 
-### 5.7 대각행렬의 유사역행렬
+### 5.7 대각 행렬의 유사 역행렬
 
 ```math
 D = \begin{pmatrix} 2 & & \\ & 3 & \\ & & 0 \end{pmatrix}, \quad D^+ = \begin{pmatrix} 1/2 & & \\ & 1/3 & \\ & & 0 \end{pmatrix}
@@ -1716,7 +1716,7 @@ D = \begin{pmatrix} 2 & & \\ & 3 & \\ & & 0 \end{pmatrix}, \quad D^+ = \begin{pm
 
 0이 아닌 대각 성분은 역수로 바꾸고, 0은 0으로 둔다.
 
-### 5.8 분해를 통한 유사역행렬
+### 5.8 분해를 통한 유사 역행렬
 
 $`U, V`$를 직교 행렬이라 하자. $`A = UDV^T`$이면 $`V^{-T} = V`$, $`U^{-1} = U^T`$이고 다음이 성립한다:
 
@@ -1726,11 +1726,11 @@ A^+ = (UDV^T)^+ = V^{-T}D^+U^{-1}
 
 > **주의:** $`U, V`$가 직교 행렬이 아닌 일반 가역 행렬이면 이 공식은 $`D`$가 가역인 경우($`A^{-1} = V^{-T}D^{-1}U^{-1}`$)를 제외하고 일반적으로 성립하지 않는다. 예를 들어 $`U = I`$, $`D = \text{diag}(1, 0)`$, $`V^T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`$이면 $`A = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}`$, $`A^+ = \frac{1}{2}\begin{pmatrix} 1 & 0 \\ 1 & 0 \end{pmatrix}`$이지만 $`V^{-T}D^+U^{-1} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}`$이다.
 
-**예제 (열 완전 랭크):** $`A = \begin{pmatrix} 1 \\ 1 \end{pmatrix}`$, $`\text{rank}(A) = 1 = r = n < m`$. 열 완전 랭크, 좌역행렬이 존재한다.
+**예제 (열 완전 랭크):** $`A = \begin{pmatrix} 1 \\ 1 \end{pmatrix}`$, $`\text{rank}(A) = 1 = r = n < m`$. 열 완전 랭크, 좌 역행렬이 존재한다.
 
 $`A^+A = 1`$. $`A^+ = (A^T A)^{-1}A^T = ((1\;1)\begin{pmatrix} 1 \\ 1 \end{pmatrix})^{-1}(1\;1) = \frac{1}{2}(1\;1)`$.
 
-**예제 (행 완전 랭크):** $`A = (1\;1)`$, $`\text{rank}(A) = 1 = m < n`$. 행 완전 랭크, 우역행렬이 존재한다.
+**예제 (행 완전 랭크):** $`A = (1\;1)`$, $`\text{rank}(A) = 1 = m < n`$. 행 완전 랭크, 우 역행렬이 존재한다.
 
 $`AA^+ = 1`$. $`A^+ = A^T(AA^T)^{-1} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}((1\;1)\begin{pmatrix} 1 \\ 1 \end{pmatrix})^{-1} = \frac{1}{2}\begin{pmatrix} 1 \\ 1 \end{pmatrix}`$.
 
@@ -1750,12 +1750,12 @@ C(A) \xrightarrow{A^+} C(A^T)
 
 **ii)** $`\forall\,\mathbf{b} \in C(A)`$, $`\exists!\,\mathbf{x}^+ \in C(A^T)`$: $`A^+\mathbf{b} = \mathbf{x}^+`$. 즉 $`\mathbf{b} \in C(A)`$마다 $`A\mathbf{x}^+ = \mathbf{b}`$를 만족하는 $`\mathbf{x}^+ \in C(A^T)`$가 i)에 의해 유일하게 정해지고, $`A^+`$는 $`\mathbf{b}`$를 이 $`\mathbf{x}^+`$로 보낸다.
 
-### 5.10 A = CR의 유사역행렬 A^+ = R^+C^+
+### 5.10 A = CR의 유사 역행렬 A^+ = R^+C^+
 
 $`A = CR`$이 주어지고, $`C`$는 $`r`$개의 독립 열(열 완전 랭크), $`R`$는 $`r`$개의 독립 행(행 완전 랭크)을 가지면:
 
-- $`C`$ 열 완전 랭크: $`\exists (C^T C)^{-1}`$, $`C`$의 좌역행렬 존재: $`C^+C = I`$, $`C^+ = (C^T C)^{-1}C^T`$.
-- $`R`$ 행 완전 랭크: $`\exists (RR^T)^{-1}`$, $`R`$의 우역행렬 존재: $`RR^+ = I`$, $`R^+ = R^T(RR^T)^{-1}`$.
+- $`C`$ 열 완전 랭크: $`\exists (C^T C)^{-1}`$, $`C`$의 좌 역행렬 존재: $`C^+C = I`$, $`C^+ = (C^T C)^{-1}C^T`$.
+- $`R`$ 행 완전 랭크: $`\exists (RR^T)^{-1}`$, $`R`$의 우 역행렬 존재: $`RR^+ = I`$, $`R^+ = R^T(RR^T)^{-1}`$.
 
 ```math
 A^+ = R^+C^+ = R^T(RR^T)^{-1}(C^T C)^{-1}C^T
@@ -1767,7 +1767,7 @@ A^+ = R^+C^+ = R^T(RR^T)^{-1}(C^T C)^{-1}C^T
 
 ($`C^T C R R^T = C^T(CR)R^T = C^T A R^T`$이므로.)
 
-### 5.11 예제: 5x4 행렬의 유사역행렬
+### 5.11 예제: 5x4 행렬의 유사 역행렬
 
 ```math
 A = \begin{pmatrix} -1 & 1 & 0 & 0 \\ -1 & 0 & 1 & 0 \\ 0 & -1 & 1 & 0 \\ -1 & 0 & 0 & 1 \\ 0 & -1 & 0 & 1 \end{pmatrix}_{5 \times 4}
@@ -1814,13 +1814,13 @@ $`R`$은 행 완전 랭크: $`\mathcal{N}(R^T) = \lbrace\mathbf{0}\rbrace`$. $`C
 | 개념 | 핵심 요약 |
 |:-----|:-----|
 | 직교 벡터 (orthogonal vectors) | $`\mathbf{v}^T\mathbf{w} = 0`$이면 피타고라스 정리 $`\Vert\mathbf{v}\Vert^2 + \Vert\mathbf{w}\Vert^2 = \Vert\mathbf{v} + \mathbf{w}\Vert^2`$이 성립한다. |
-| 기본 부분공간의 직교성 | $`\mathbb{R}^n`$에서 $`C(A^T) \perp \mathcal{N}(A)`$이고, $`\mathbb{R}^m`$에서 $`C(A) \perp \mathcal{N}(A^T)`$이다. |
-| 직교 여공간 (orthogonal complement) | $`\mathbb{R}^n`$의 부분공간 $`V`$에 대해 $`\dim V + \dim V^\perp = n`$이고, 모든 $`\mathbf{x}`$는 $`\mathbf{x} = \mathbf{x}_r + \mathbf{x}_n`$으로 분해된다. |
+| 기본 부분 공간의 직교성 | $`\mathbb{R}^n`$에서 $`C(A^T) \perp \mathcal{N}(A)`$이고, $`\mathbb{R}^m`$에서 $`C(A) \perp \mathcal{N}(A^T)`$이다. |
+| 직교 여공간 (orthogonal complement) | $`\mathbb{R}^n`$의 부분 공간 $`V`$에 대해 $`\dim V + \dim V^\perp = n`$이고, 모든 $`\mathbf{x}`$는 $`\mathbf{x} = \mathbf{x}_r + \mathbf{x}_n`$으로 분해된다. |
 | 직선으로의 사영 | 사영은 $`\mathbf{p} = \frac{\mathbf{a}^T\mathbf{b}}{\mathbf{a}^T\mathbf{a}}\mathbf{a}`$이고, 사영 행렬은 $`P = \frac{\mathbf{a}\mathbf{a}^T}{\mathbf{a}^T\mathbf{a}}`$이다. |
-| 부분공간으로의 사영 | 사영은 $`\mathbf{p} = A(A^T A)^{-1}A^T\mathbf{b}`$이고, 사영 행렬 $`P = A(A^T A)^{-1}A^T`$는 $`P^2 = P = P^T`$를 만족한다. |
+| 부분 공간으로의 사영 | 사영은 $`\mathbf{p} = A(A^T A)^{-1}A^T\mathbf{b}`$이고, 사영 행렬 $`P = A(A^T A)^{-1}A^T`$는 $`P^2 = P = P^T`$를 만족한다. |
 | $`A^T A`$ 가역성 | $`A^T A`$가 가역인 것은 $`A`$의 열이 LI인 것, 곧 $`\mathcal{N}(A) = \lbrace\mathbf{0}\rbrace`$인 것과 동치이다. |
 | 최소제곱 해 | $`\hat{\boldsymbol{\alpha}} = (A^T A)^{-1}A^T\mathbf{b}`$는 $`E = \Vert A\mathbf{x} - \mathbf{b}\Vert^2`$를 최소화한다. |
-| 정규방정식 (normal equations) | $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{b}`$이며, 기하, 대수, 미적분의 세 방법으로 유도된다. |
+| 정규 방정식 (normal equations) | $`A^T A\hat{\boldsymbol{\alpha}} = A^T\mathbf{b}`$이며, 기하, 대수, 미적분의 세 방법으로 유도된다. |
 | 직선 적합 (line fitting) | $`A = \begin{pmatrix} x_1 & 1 \\ \vdots & \vdots \\ x_m & 1 \end{pmatrix}`$이면 $`A^T A = \begin{pmatrix} \sum x_i^2 & \sum x_i \\ \sum x_i & m \end{pmatrix}`$이다. |
 | 포물선 적합 (parabola fitting) | $`A`$의 열은 $`(1, 1, \ldots)`$, $`(t_1, t_2, \ldots)`$, $`(t_1^2, t_2^2, \ldots)`$이다. |
 | 정규직교 벡터 (orthonormal vectors) | $`\mathbf{q}_i^T\mathbf{q}_j = \delta_{ij}`$이고, 이들을 열로 하는 $`Q`$는 $`Q^T Q = I`$를 만족한다. |
@@ -1830,11 +1830,11 @@ $`R`$은 행 완전 랭크: $`\mathcal{N}(R^T) = \lbrace\mathbf{0}\rbrace`$. $`C
 | Gram-Schmidt 과정 | $`\mathbf{r}_1 = \mathbf{a}`$, $`\mathbf{r}_2 = \mathbf{b} - (\mathbf{b} \cdot \mathbf{q}_1)\mathbf{q}_1`$, $`\mathbf{r}_3 = \mathbf{c} - (\mathbf{c} \cdot \mathbf{q}_1)\mathbf{q}_1 - (\mathbf{c} \cdot \mathbf{q}_2)\mathbf{q}_2`$로 직교 벡터를 만들고 각각 정규화한다. |
 | QR 분해 (QR factorization) | $`A = QR`$에서 $`Q`$는 정규직교 열을 갖고, $`R`$은 대각선이 양수인 상삼각 행렬이다. |
 | QR을 통한 최소제곱 | $`R\hat{\boldsymbol{\alpha}} = Q^T\mathbf{b}`$는 $`R`$이 상삼각 행렬이므로 후진 대입으로 빠르게 풀린다. |
-| 유사역행렬 $`A^+`$ (pseudoinverse) | $`A^+`$는 $`C(A)`$에서 $`C(A^T)`$로 $`A`$를 역전하며, $`\mathbf{z} \in \mathcal{N}(A^T)`$이면 $`A^+\mathbf{z} = \mathbf{0}`$이다. |
-| 좌역행렬 ($`r = n < m`$) | $`A^+ = (A^T A)^{-1}A^T`$이고 $`A^+A = I`$이며, $`A^+\mathbf{b}`$는 최소제곱 해이다. |
-| 우역행렬 ($`r = m < n`$) | $`A^+ = A^T(AA^T)^{-1}`$이고 $`AA^+ = I`$이며, $`A^+\mathbf{b}`$는 최소 길이 해이다. |
+| 유사 역행렬 $`A^+`$ (pseudoinverse) | $`A^+`$는 $`C(A)`$에서 $`C(A^T)`$로 $`A`$를 역전하며, $`\mathbf{z} \in \mathcal{N}(A^T)`$이면 $`A^+\mathbf{z} = \mathbf{0}`$이다. |
+| 좌 역행렬 ($`r = n < m`$) | $`A^+ = (A^T A)^{-1}A^T`$이고 $`A^+A = I`$이며, $`A^+\mathbf{b}`$는 최소제곱 해이다. |
+| 우 역행렬 ($`r = m < n`$) | $`A^+ = A^T(AA^T)^{-1}`$이고 $`AA^+ = I`$이며, $`A^+\mathbf{b}`$는 최소 길이 해이다. |
 | $`A^+A`$와 $`AA^+`$ | $`A^+A = P_{\text{row}}`$는 행공간으로의 사영이고, $`AA^+ = P_{\text{col}}`$은 열공간으로의 사영이다. |
-| $`A = CR`$을 통한 유사역행렬 | $`A^+ = R^+C^+ = R^T(C^T AR^T)^{-1}C^T`$이다. |
+| $`A = CR`$을 통한 유사 역행렬 | $`A^+ = R^+C^+ = R^T(C^T AR^T)^{-1}C^T`$이다. |
 
 ---
 
@@ -1851,16 +1851,16 @@ $`R`$은 행 완전 랭크: $`\mathcal{N}(R^T) = \lbrace\mathbf{0}\rbrace`$. $`C
 
    </details>
 
-2. **네 부분공간의 차원:** $`A`$가 랭크 2인 $`3 \times 5`$ 행렬일 때 네 기본 부분공간의 차원을 구하고, 어느 두 부분공간이 어느 공간에서 직교 여공간을 이루는지 쓰라.
+2. **네 부분 공간의 차원:** $`A`$가 랭크 2인 $`3 \times 5`$ 행렬일 때 네 기본 부분 공간의 차원을 구하고, 어느 두 부분 공간이 어느 공간에서 직교 여공간을 이루는지 쓰라.
 
    <details>
    <summary>정답</summary>
 
-   $`m = 3`$, $`n = 5`$, $`r = 2`$이다. 행공간 $`C(A^T)`$와 열공간 $`C(A)`$의 차원은 2이고, 영공간 $`\mathcal{N}(A)`$의 차원은 $`n - r = 3`$, 좌영공간 $`\mathcal{N}(A^T)`$의 차원은 $`m - r = 1`$이다. $`C(A^T)`$와 $`\mathcal{N}(A)`$는 $`\mathbb{R}^5`$에서 직교 여공간이고($`2 + 3 = 5`$), $`C(A)`$와 $`\mathcal{N}(A^T)`$는 $`\mathbb{R}^3`$에서 직교 여공간이다($`2 + 1 = 3`$).
+   $`m = 3`$, $`n = 5`$, $`r = 2`$이다. 행공간 $`C(A^T)`$와 열공간 $`C(A)`$의 차원은 2이고, 영공간 $`\mathcal{N}(A)`$의 차원은 $`n - r = 3`$, 좌영 공간 $`\mathcal{N}(A^T)`$의 차원은 $`m - r = 1`$이다. $`C(A^T)`$와 $`\mathcal{N}(A)`$는 $`\mathbb{R}^5`$에서 직교 여공간이고($`2 + 3 = 5`$), $`C(A)`$와 $`\mathcal{N}(A^T)`$는 $`\mathbb{R}^3`$에서 직교 여공간이다($`2 + 1 = 3`$).
 
    </details>
 
-3. **최소제곱 직선:** 점 $`(0, 1)`$, $`(1, 1)`$, $`(2, 4)`$에 가장 가까운 직선 $`\hat{y} = \alpha_1 + \alpha_2 x`$를 정규방정식으로 구하고, 오차 벡터 $`\mathbf{e}`$가 $`A`$의 두 열에 수직임을 확인하라.
+3. **최소제곱 직선:** 점 $`(0, 1)`$, $`(1, 1)`$, $`(2, 4)`$에 가장 가까운 직선 $`\hat{y} = \alpha_1 + \alpha_2 x`$를 정규 방정식으로 구하고, 오차 벡터 $`\mathbf{e}`$가 $`A`$의 두 열에 수직임을 확인하라.
 
    <details>
    <summary>정답</summary>
@@ -1878,7 +1878,7 @@ $`R`$은 행 완전 랭크: $`\mathcal{N}(R^T) = \lbrace\mathbf{0}\rbrace`$. $`C
 
    </details>
 
-5. **종속 열과 유사역행렬:** 3.9절의 $`A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}`$와 $`\mathbf{b} = (1, 3)`$에 대해 $`A = CR`$을 이용하여 $`A^+`$를 구하고, $`\hat{\boldsymbol{\alpha}} = A^+\mathbf{b}`$와 $`A\hat{\boldsymbol{\alpha}}`$를 구하라.
+5. **종속 열과 유사 역행렬:** 3.9절의 $`A = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}`$와 $`\mathbf{b} = (1, 3)`$에 대해 $`A = CR`$을 이용하여 $`A^+`$를 구하고, $`\hat{\boldsymbol{\alpha}} = A^+\mathbf{b}`$와 $`A\hat{\boldsymbol{\alpha}}`$를 구하라.
 
    <details>
    <summary>정답</summary>

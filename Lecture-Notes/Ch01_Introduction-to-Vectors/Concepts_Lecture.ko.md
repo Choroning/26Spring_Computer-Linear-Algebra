@@ -2,12 +2,12 @@
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
-> **최종 수정일:** 2026-11-27
+> **최종 수정일:** 2026-12-29
 >
 > Introduction to Linear Algebra, Strang, Ch 1
 
 > **학습 목표:**
-> 1. 벡터를 정의하고 선형결합을 수행할 수 있다
+> 1. 벡터를 정의하고 선형 결합을 수행할 수 있다
 > 2. 내적을 계산하고 직교성의 기하학적 의미를 이해할 수 있다
 > 3. 기본적인 행렬-벡터 곱셈을 수행할 수 있다
 > 4. 열공간, 랭크, 기저의 의미를 설명할 수 있다
@@ -24,11 +24,11 @@
   - [1.2 벡터의 길이](#12-벡터의-길이)
   - [1.3 내적 (Dot Product)](#13-내적-dot-product)
   - [1.4 열벡터로 구성된 행렬](#14-열벡터로-구성된-행렬)
-  - [1.5 행렬-벡터 곱은 선형결합](#15-행렬-벡터-곱은-선형결합)
+  - [1.5 행렬-벡터 곱은 선형 결합](#15-행렬-벡터-곱은-선형-결합)
   - [1.6 종속벡터 (Dependent Vectors)](#16-종속벡터-dependent-vectors)
   - [1.7 행렬 곱셈 미리보기](#17-행렬-곱셈-미리보기)
-- [2. 벡터와 선형결합 (1.1)](#2-벡터와-선형결합-11)
-  - [2.1 R^2에서의 선형결합](#21-r2에서의-선형결합)
+- [2. 벡터와 선형 결합 (1.1)](#2-벡터와-선형-결합-11)
+  - [2.1 R^2에서의 선형 결합](#21-r2에서의-선형-결합)
   - [2.2 두 가지 핵심 질문](#22-두-가지-핵심-질문)
   - [2.3 고차원으로의 확장](#23-고차원으로의-확장)
   - [2.4 두 방정식 풀기](#24-두-방정식-풀기)
@@ -70,7 +70,7 @@
 ## 1. 벡터와 행렬 (워밍업)
 
 **교재 1장의 구성 (이 정리본의 2~5절에 차례로 대응한다):**
-- 1.1 벡터와 선형결합 (Linear Combination)
+- 1.1 벡터와 선형 결합 (Linear Combination)
 - 1.2 내적으로부터의 길이와 각도 (Lengths and Angles from Dot Products)
 - 1.3 행렬과 열공간 (Matrices and their Column Spaces)
 - 1.4 행렬 곱셈 $`AB`$와 $`CR`$ (Matrix Multiplication)
@@ -95,7 +95,7 @@
 c\mathbf{v} + d\mathbf{w} = c\begin{pmatrix} 2 \\ 4 \end{pmatrix} + d\begin{pmatrix} 1 \\ 3 \end{pmatrix} \in \mathbb{R}^2
 ```
 
-> **핵심:** $`\mathbf{v}`$와 $`\mathbf{w}`$는 한 직선 위에 있지 않으므로, 두 벡터의 선형결합 $`c\mathbf{v} + d\mathbf{w}`$는 $`xy`$ 평면 전체를 채운다.
+> **핵심:** $`\mathbf{v}`$와 $`\mathbf{w}`$는 한 직선 위에 있지 않으므로, 두 벡터의 선형 결합 $`c\mathbf{v} + d\mathbf{w}`$는 $`xy`$ 평면 전체를 채운다.
 
 ### 1.2 벡터의 길이
 
@@ -129,7 +129,7 @@ $`\mathbf{v}`$와 $`\mathbf{w}`$의 내적:
 A = \begin{pmatrix} \mathbf{v} & \mathbf{w} \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix}
 ```
 
-### 1.5 행렬-벡터 곱은 선형결합
+### 1.5 행렬-벡터 곱은 선형 결합
 
 행렬 $`A`$에 벡터 $`\begin{pmatrix} c \\ d \end{pmatrix}`$를 곱하면:
 
@@ -137,7 +137,7 @@ A = \begin{pmatrix} \mathbf{v} & \mathbf{w} \end{pmatrix} = \begin{pmatrix} 2 & 
 A \begin{pmatrix} c \\ d \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix} \begin{pmatrix} c \\ d \end{pmatrix} = c\begin{pmatrix} 2 \\ 4 \end{pmatrix} + d\begin{pmatrix} 1 \\ 3 \end{pmatrix}
 ```
 
-이것은 **$`\mathbf{v}`$와 $`\mathbf{w}`$의 선형결합**이다.
+이것은 **$`\mathbf{v}`$와 $`\mathbf{w}`$의 선형 결합**이다.
 
 $`\mathbf{x} = \begin{pmatrix} c \\ d \end{pmatrix}`$로 놓으면, 모든 결합 $`A\mathbf{x}`$는 행렬 $`A`$의 **열공간(column space)** 을 이룬다. 이 예에서 열공간은 $`xy`$ 평면 전체이다.
 
@@ -161,11 +161,11 @@ B = \begin{pmatrix} \mathbf{v} & \mathbf{w} & \mathbf{z} \end{pmatrix} = \begin{
 
 <br>
 
-## 2. 벡터와 선형결합 (1.1)
+## 2. 벡터와 선형 결합 (1.1)
 
-### 2.1 R^2에서의 선형결합
+### 2.1 R^2에서의 선형 결합
 
-**(1)** $`2\mathbf{v} - 3\mathbf{w}`$는 벡터 $`\mathbf{v}`$와 $`\mathbf{w}`$의 선형결합 $`c\mathbf{v} + d\mathbf{w}`$이다.
+**(1)** $`2\mathbf{v} - 3\mathbf{w}`$는 벡터 $`\mathbf{v}`$와 $`\mathbf{w}`$의 선형 결합 $`c\mathbf{v} + d\mathbf{w}`$이다.
 
 **(2)** $`\mathbf{v} = \begin{pmatrix} 4 \\ 1 \end{pmatrix}`$이고 $`\mathbf{w} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}`$이면:
 
@@ -179,13 +179,13 @@ B = \begin{pmatrix} \mathbf{v} & \mathbf{w} & \mathbf{z} \end{pmatrix} = \begin{
 
 $`\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}`$은 그 평면 위에 있지 **않다**.
 
-#### 선형결합의 구성
+#### 선형 결합의 구성
 
-벡터 $`\mathbf{v}`$와 $`\mathbf{w}`$의 선형결합은 두 가지 기본 연산으로 구성된다:
+벡터 $`\mathbf{v}`$와 $`\mathbf{w}`$의 선형 결합은 두 가지 기본 연산으로 구성된다:
 1. **스칼라 곱셈:** $`c\mathbf{v}`$, $`d\mathbf{w}`$
 2. **벡터 덧셈:** $`\mathbf{v} + \mathbf{w}`$
 
-이로부터 $`\mathbf{v}`$와 $`\mathbf{w}`$의 **선형결합** $`c\mathbf{v} + d\mathbf{w}`$가 만들어진다.
+이로부터 $`\mathbf{v}`$와 $`\mathbf{w}`$의 **선형 결합** $`c\mathbf{v} + d\mathbf{w}`$가 만들어진다.
 
 ### 2.2 두 가지 핵심 질문
 
@@ -236,11 +236,11 @@ A\mathbf{x} = \begin{pmatrix} | & | & & | \\ \mathbf{v}_1 & \mathbf{v}_2 & \cdot
 A\mathbf{x} = \mathbf{b}
 ```
 
-#### 선형결합 $`c\mathbf{v} + d\mathbf{w}`$
+#### 선형 결합 $`c\mathbf{v} + d\mathbf{w}`$
 
 $`\mathbf{v} \in \mathbb{R}^2`$라 하자. $`\mathbf{v}`$는 두 성분을 가진다: $`\mathbf{v} = \begin{pmatrix} v_1 \\ v_2 \end{pmatrix}`$.
 
-기하학적으로 $`\mathbf{v} + \mathbf{w} = \mathbf{w} + \mathbf{v}`$이며, 이 교환법칙은 평행사변형 법칙으로 확인할 수 있다(그림 1).
+기하학적으로 $`\mathbf{v} + \mathbf{w} = \mathbf{w} + \mathbf{v}`$이며, 이 교환 법칙은 평행사변형 법칙으로 확인할 수 있다(그림 1).
 
 ```text
                     v
@@ -252,13 +252,13 @@ $`\mathbf{v} \in \mathbb{R}^2`$라 하자. $`\mathbf{v}`$는 두 성분을 가�
                 v
 ```
 
-*그림 1. 벡터 덧셈의 교환법칙을 보여 주는 평행사변형*
+*그림 1. 벡터 덧셈의 교환 법칙을 보여 주는 평행사변형*
 
 $`\mathbf{v} \neq \mathbf{0}`$이면 벡터 $`c\mathbf{v}`$는 $`xy`$ 평면에서 무한히 긴 직선을 채운다.
 
 $`\mathbf{w}`$가 그 직선 위에 있지 않으면, 벡터 $`d\mathbf{w}`$는 두 번째 직선을 채운다.
 
-**이때 선형결합 $`c\mathbf{v} + d\mathbf{w}`$는 평면을 채운다.**
+**이때 선형 결합 $`c\mathbf{v} + d\mathbf{w}`$는 평면을 채운다.**
 
 **특수한 경우:**
 - $`1\mathbf{v} + 1\mathbf{w}`$는 두 벡터의 합이다.
@@ -274,7 +274,7 @@ $`\mathbf{w}`$가 그 직선 위에 있지 않으면, 벡터 $`d\mathbf{w}`$는 
 c\begin{pmatrix} 2 \\ 1 \end{pmatrix} + d\begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} 8 \\ 2 \end{pmatrix} \quad \cdots (*)
 ```
 
-이것은 다음 연립방정식과 동치이다:
+이것은 다음 연립 방정식과 동치이다:
 
 ```math
 \begin{cases} 2c + 2d = 8 \\ c - d = 2 \end{cases}
@@ -336,9 +336,9 @@ cv_2 + dw_2 = b_2
 
 **기하학적 의미**
 
-연립방정식 $`xv_1 + yw_1 = b_1`$과 $`xv_2 + yw_2 = b_2`$는 두 직선을 나타낸다. 해 $`(c, d)`$는 교점이다:
+연립 방정식 $`xv_1 + yw_1 = b_1`$과 $`xv_2 + yw_2 = b_2`$는 두 직선을 나타낸다. 해 $`(c, d)`$는 교점이다:
 
-- 두 일차방정식은 점 $`(c, d)`$에서 만난다.
+- 두 일차 방정식은 점 $`(c, d)`$에서 만난다.
 - $`\mathbf{v}`$와 $`\mathbf{w}`$는 **선형독립(linearly independent)** 이다.
 - $`A = \begin{pmatrix} v_1 & w_1 \\ v_2 & w_2 \end{pmatrix}`$는 **가역(invertible)** 이다.
 
@@ -346,7 +346,7 @@ cv_2 + dw_2 = b_2
 
 $`\mathbf{v} \| \mathbf{w}`$ (즉, $`v_1 w_2 = v_2 w_1`$이며, 성분이 0이 아니면 $`\frac{v_1}{v_2} = \frac{w_1}{w_2}`$)일 때 **실패한다**.
 
-이때 연립방정식은 다음과 같다:
+이때 연립 방정식은 다음과 같다:
 
 ```math
 xv_1 + yw_1 = b_1
@@ -402,7 +402,7 @@ $`\hat{i}, \hat{j}, \hat{k}`$는 3차원 공간에서 $`x, y, z`$ 축 방향의 
 
 영이 아닌 벡터 $`\mathbf{v}, \mathbf{w} \in \mathbb{R}^3`$가 **독립**이라 하자. 즉 $`\mathbf{w}`$는 $`\mathbf{v}`$의 배수 $`c\mathbf{v}`$가 아니다.
 
-그러면 이들의 선형결합은 3차원 공간 내의 **평면** (평평한 면)을 채운다.
+그러면 이들의 선형 결합은 3차원 공간 내의 **평면** (평평한 면)을 채운다.
 
 ---
 
@@ -605,7 +605,7 @@ $`p_i q_i`$는 가격 $`p_i`$로 $`q_i`$ 단위를 구매한 비용이다.
 \mathbf{v} \cdot \mathbf{w} = \cos\alpha\cos\beta + \sin\alpha\sin\beta
 ```
 
-삼각함수의 덧셈정리에 의해 이 값은 $`\cos(\beta - \alpha)`$이다.
+삼각 함수의 덧셈 정리에 의해 이 값은 $`\cos(\beta - \alpha)`$이다.
 
 따라서 $`0 \leq \beta - \alpha \leq \pi`$이면 벡터 사이의 각도는 $`\theta = \beta - \alpha`$이다.
 
@@ -801,7 +801,7 @@ A = \begin{pmatrix} | & | & & | \\ \mathbf{a}_1 & \mathbf{a}_2 & \cdots & \mathb
 **질문:** $`m \times n`$ 행렬 $`A`$는 $`n \times 1`$ 벡터 $`\mathbf{x}`$를 어떻게 곱하는가?
 
 1. $`\mathbf{x}`$와 $`A`$의 행들의 **내적**으로 계산한다.
-2. $`A`$의 열들의 **선형결합**으로 계산한다.
+2. $`A`$의 열들의 **선형 결합**으로 계산한다.
 
 #### $`A\mathbf{x}`$의 두 가지 관점
 
@@ -815,7 +815,7 @@ A\mathbf{x} = \begin{pmatrix} -1 & 1 & 0 & 0 \\ 0 & -1 & 1 & 0 \\ 0 & 0 & -1 & 1
 
 $`A`$의 각 행은 벡터 $`\mathbf{x}`$와 같은 수의 성분을 가진다.
 
-**(2) 열 관점 (선형결합):**
+**(2) 열 관점 (선형 결합):**
 
 ```math
 A\mathbf{x} = \begin{pmatrix} | & | & & | \\ \mathbf{a}_1 & \mathbf{a}_2 & \cdots & \mathbf{a}_n \\ | & | & & | \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \cdots + x_n\mathbf{a}_n
@@ -911,7 +911,7 @@ v_4 = x_4, \quad v_3 = x_4 + x_3, \quad v_2 = x_4 + x_3 + x_2, \quad v_1 = x_4 +
 
 ### 4.4 생성 (Span)
 
-**생성(span)** 은 벡터 집합의 모든 선형결합을 기술한다.
+**생성(span)** 은 벡터 집합의 모든 선형 결합을 기술한다.
 
 **$`A`$의 열들의 생성은 열공간이다.**
 
@@ -930,7 +930,7 @@ v_4 = x_4, \quad v_3 = x_4 + x_3, \quad v_2 = x_4 + x_3 + x_2, \quad v_1 = x_4 +
 A_5 = \begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 1 \end{pmatrix}
 ```
 
-$`A_5`$의 열공간은 $`\mathbb{R}^4`$ 내의 **3차원 부분공간**이다. 4번째 열은 그 부분공간에 속한다.
+$`A_5`$의 열공간은 $`\mathbb{R}^4`$ 내의 **3차원 부분 공간**이다. 4번째 열은 그 부분 공간에 속한다.
 
 $`A_5\mathbf{x} = \mathbf{v}`$는 $`\mathbf{v} \in C(A_5)`$일 때만 풀 수 있다.
 
@@ -1120,17 +1120,17 @@ AB = \begin{pmatrix} | & | & & | \\ A\mathbf{b}_1 & A\mathbf{b}_2 & \cdots & A\m
 AB \neq BA \quad \text{일반적으로.}
 ```
 
-행렬 곱셈은 교환법칙이 성립하지 **않는다**.
+행렬 곱셈은 교환 법칙이 성립하지 **않는다**.
 
-**결합법칙:**
+**결합 법칙:**
 
 ```math
 (AB)C = A(BC)
 ```
 
-행렬 곱셈에서 결합법칙은 **성립한다**.
+행렬 곱셈에서 결합 법칙은 **성립한다**.
 
-**분배법칙:**
+**분배 법칙:**
 
 ```math
 A(B + C) = AB + AC
@@ -1374,16 +1374,16 @@ $`AB`$의 각 행은 **$`B`$의 행들의 결합**이다. 결합 계수는 $`A`$
 
 | 개념 | 핵심 요약 |
 |:-----|:-----|
-| 선형결합 (Linear Combination) | 스칼라 곱셈과 벡터 덧셈으로 만든 $`c\mathbf{v} + d\mathbf{w}`$이다. |
+| 선형 결합 (Linear Combination) | 스칼라 곱셈과 벡터 덧셈으로 만든 $`c\mathbf{v} + d\mathbf{w}`$이다. |
 | 열공간 (Column Space) $`C(A)`$ | 모든 벡터 $`A\mathbf{x}`$, 즉 $`A`$의 열들의 모든 결합으로 이루어진다. |
-| 생성 (Span) | 벡터 집합의 모든 선형결합이다. |
+| 생성 (Span) | 벡터 집합의 모든 선형 결합이다. |
 | 종속 벡터와 생성 | 종속 벡터를 더해도 생성은 넓어지지 않고, 결합의 표현이 유일하지 않게 된다. |
 | 독립벡터 (Independent Vectors) | $`A\mathbf{x} = \mathbf{0}`$이 $`\mathbf{x} = \mathbf{0}`$일 때만 성립하면 $`A`$의 열들은 독립이다. |
 | 종속벡터 (Dependent Vector) | 다른 벡터들의 결합으로 쓸 수 있는 벡터이다. |
 | 랭크 (Rank) | 독립 열의 수이며, 독립 행의 수와 같다. |
 | 기저 (Basis) | 처음 $`r`$개의 독립 열이 $`C(A)`$의 기저를 이룬다. |
 | 내적 (Dot Product) | $`\mathbf{v} \cdot \mathbf{w} = \sum v_i w_i`$이며, 길이와 각도 정보를 제공한다. |
-| 내적의 성질 | 내적은 교환법칙과 각 변수에 대한 선형성을 만족하고, $`\mathbf{v} \cdot \mathbf{v} \geq 0`$이며 등호는 $`\mathbf{v} = \mathbf{0}`$일 때만 성립한다. |
+| 내적의 성질 | 내적은 교환 법칙과 각 변수에 대한 선형성을 만족하고, $`\mathbf{v} \cdot \mathbf{v} \geq 0`$이며 등호는 $`\mathbf{v} = \mathbf{0}`$일 때만 성립한다. |
 | 길이 (노름, Norm) | $`\Vert\mathbf{v}\Vert = \sqrt{\mathbf{v} \cdot \mathbf{v}}`$이다. |
 | 두 벡터 사이의 거리 | $`\Vert\mathbf{v} - \mathbf{w}\Vert`$이다. |
 | 단위벡터 (Unit Vector) | $`\Vert\mathbf{v}\Vert = 1`$인 벡터이며, 영이 아닌 벡터는 $`\mathbf{v}/\Vert\mathbf{v}\Vert`$로 정규화한다. |
@@ -1397,8 +1397,8 @@ $`AB`$의 각 행은 **$`B`$의 행들의 결합**이다. 결합 계수는 $`A`$
 | 행 관점 | $`AB`$의 각 행은 $`B`$의 행들의 결합이다. |
 | $`AB`$의 비용 | $`A \in \mathbb{R}^{m \times n}`$, $`B \in \mathbb{R}^{n \times p}`$이면 $`mnp`$번의 곱셈이 필요하다. |
 | 비교환성 (Non-commutativity) | 일반적으로 $`AB \neq BA`$이다. |
-| 결합법칙 (Associativity) | $`(AB)C = A(BC)`$이다. |
-| 분배법칙 (Distributivity) | $`A(B+C) = AB + AC`$이다. |
+| 결합 법칙 (Associativity) | $`(AB)C = A(BC)`$이다. |
+| 분배 법칙 (Distributivity) | $`A(B+C) = AB + AC`$이다. |
 | $`A = CR`$ 분해 | $`C`$는 $`A`$의 독립 열로 이루어지고, $`R`$은 기약행사다리꼴에서 영행을 제거한 행렬이다. |
 | 랭크 1 행렬 | 모든 열이 한 직선 위에 있으며, $`A = \mathbf{c}\mathbf{r}^T`$로 쓸 수 있다. |
 | 행 랭크 = 열 랭크 | 모든 행렬에서 항상 성립한다. |
@@ -1413,12 +1413,12 @@ $`AB`$의 각 행은 **$`B`$의 행들의 결합**이다. 결합 계수는 $`A`$
 
 ## 점검 문제
 
-1. **선형결합의 계수:** $`c\begin{pmatrix} 2 \\ 1 \end{pmatrix} + d\begin{pmatrix} 4 \\ 3 \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}`$를 만족하는 $`c`$와 $`d`$를 구하라(2.2절의 예시).
+1. **선형 결합의 계수:** $`c\begin{pmatrix} 2 \\ 1 \end{pmatrix} + d\begin{pmatrix} 4 \\ 3 \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}`$를 만족하는 $`c`$와 $`d`$를 구하라(2.2절의 예시).
 
    <details>
    <summary>정답</summary>
 
-   연립방정식은 $`2c + 4d = 2`$, $`c + 3d = -1`$이다. 첫 식을 2로 나누면 $`c + 2d = 1`$이고, 둘째 식에서 이 식을 빼면 $`d = -2`$이다. 따라서 $`c = 1 - 2d = 5`$이다. 검증하면 $`5\begin{pmatrix} 2 \\ 1 \end{pmatrix} - 2\begin{pmatrix} 4 \\ 3 \end{pmatrix} = \begin{pmatrix} 10 - 8 \\ 5 - 6 \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}`$이다. 두 벡터는 서로의 배수가 아니므로(독립이므로) 해는 유일하다.
+   연립 방정식은 $`2c + 4d = 2`$, $`c + 3d = -1`$이다. 첫 식을 2로 나누면 $`c + 2d = 1`$이고, 둘째 식에서 이 식을 빼면 $`d = -2`$이다. 따라서 $`c = 1 - 2d = 5`$이다. 검증하면 $`5\begin{pmatrix} 2 \\ 1 \end{pmatrix} - 2\begin{pmatrix} 4 \\ 3 \end{pmatrix} = \begin{pmatrix} 10 - 8 \\ 5 - 6 \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}`$이다. 두 벡터는 서로의 배수가 아니므로(독립이므로) 해는 유일하다.
 
    </details>
 

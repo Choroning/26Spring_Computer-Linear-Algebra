@@ -1,4 +1,4 @@
-# 3장 — 벡터 공간과 부분공간
+# 3장 — 벡터 공간과 부분 공간
 
 [레포지토리 안내](../../README.ko.md) | [English](Concepts_Lecture.md) | [한국어](Concepts_Lecture.ko.md)
 
@@ -7,8 +7,8 @@
 > Introduction to Linear Algebra, Strang, Ch 3
 
 > **학습 목표:**
-> 1. 벡터 공간과 부분공간을 정의하고 닫힘 성질을 검증할 수 있다
-> 2. 열공간, 영공간, 행공간, 좌영공간을 구할 수 있다
+> 1. 벡터 공간과 부분 공간을 정의하고 닫힘 성질을 검증할 수 있다
+> 2. 열공간, 영공간, 행공간, 좌영 공간을 구할 수 있다
 > 3. 기저, 차원, 행렬의 랭크를 결정할 수 있다
 > 4. 소거법으로 $`A\mathbf{x} = \mathbf{b}`$의 완전해를 특수해와 영공간 벡터의 합으로 구할 수 있다
 
@@ -18,8 +18,8 @@
 
 ## 목차
 
-- [1. 개요: 네 가지 기본 부분공간](#1-개요-네-가지-기본-부분공간)
-- [2. 벡터 공간과 부분공간 (3.1)](#2-벡터-공간과-부분공간-31)
+- [1. 개요: 네 가지 기본 부분 공간](#1-개요-네-가지-기본-부분-공간)
+- [2. 벡터 공간과 부분 공간 (3.1)](#2-벡터-공간과-부분-공간-31)
   - [2.1 벡터 공간의 요건](#21-벡터-공간의-요건)
   - [2.2 공간 R^n](#22-공간-rn)
   - [2.3 벡터 공간의 정의](#23-벡터-공간의-정의)
@@ -28,9 +28,9 @@
   - [2.6 예제: 벡터 공간 판별](#26-예제-벡터-공간-판별)
   - [2.7 벡터 공간의 예시](#27-벡터-공간의-예시)
   - [2.8 일반화된 벡터 공간](#28-일반화된-벡터-공간)
-  - [2.9 벡터 공간의 부분공간](#29-벡터-공간의-부분공간)
-  - [2.10 부분공간의 정의](#210-부분공간의-정의)
-  - [2.11 부분공간과 비부분공간의 예시](#211-부분공간과-비부분공간의-예시)
+  - [2.9 벡터 공간의 부분 공간](#29-벡터-공간의-부분-공간)
+  - [2.10 부분 공간의 정의](#210-부분-공간의-정의)
+  - [2.11 부분 공간과 비부분 공간의 예시](#211-부분-공간과-비부분-공간의-예시)
   - [2.12 열공간과 행공간](#212-열공간과-행공간)
   - [2.13 생성 (Spanning)](#213-생성-spanning)
 - [3. 소거법을 이용한 영공간 계산 (3.2)](#3-소거법을-이용한-영공간-계산-32)
@@ -51,14 +51,14 @@
 - [5. 독립, 기저, 차원 (3.4)](#5-독립-기저-차원-34)
   - [5.1 독립 벡터](#51-독립-벡터)
   - [5.2 영공간을 통한 선형독립](#52-영공간을-통한-선형독립)
-  - [5.3 부분공간을 생성하는 벡터](#53-부분공간을-생성하는-벡터)
+  - [5.3 부분 공간을 생성하는 벡터](#53-부분-공간을-생성하는-벡터)
   - [5.4 벡터 공간의 기저](#54-벡터-공간의-기저)
   - [5.5 벡터 공간의 차원](#55-벡터-공간의-차원)
   - [5.6 행렬 공간과 함수 공간의 기저](#56-행렬-공간과-함수-공간의-기저)
-- [6. 네 부분공간의 차원 (3.5)](#6-네-부분공간의-차원-35)
+- [6. 네 부분 공간의 차원 (3.5)](#6-네-부분-공간의-차원-35)
   - [6.1 차원 요약](#61-차원-요약)
-  - [6.2 부분공간의 직교성](#62-부분공간의-직교성)
-  - [6.3 R_0의 네 부분공간](#63-r_0의-네-부분공간)
+  - [6.2 부분 공간의 직교성](#62-부분-공간의-직교성)
+  - [6.3 R_0의 네 부분 공간](#63-r_0의-네-부분-공간)
   - [6.4 A와 R_0의 관계](#64-a와-r_0의-관계)
   - [6.5 선형대수학의 기본 정리](#65-선형대수학의-기본-정리)
 - [요약](#요약)
@@ -68,36 +68,36 @@
 
 <br>
 
-## 1. 개요: 네 가지 기본 부분공간
+## 1. 개요: 네 가지 기본 부분 공간
 
 3장은 다음 다섯 가지 주요 주제를 다룬다.
 
-- **3.1** 벡터 공간과 부분공간 (Vector Spaces and Subspaces): 벡터 공간을 어떻게 정의하는지 다룬다. 핵심 연산은 $`\mathbf{u} + \mathbf{v}`$와 $`c\mathbf{u}`$이며, 벡터 $`\mathbf{u}`$와 스칼라 $`c`$가 만족해야 하는 8가지 규칙이 있다.
+- **3.1** 벡터 공간과 부분 공간 (Vector Spaces and Subspaces): 벡터 공간을 어떻게 정의하는지 다룬다. 핵심 연산은 $`\mathbf{u} + \mathbf{v}`$와 $`c\mathbf{u}`$이며, 벡터 $`\mathbf{u}`$와 스칼라 $`c`$가 만족해야 하는 8가지 규칙이 있다.
 - **3.2** $`A`$의 영공간 (Nullspace): $`A\mathbf{x} = \mathbf{0}`$ 풀기
 - **3.3** $`A\mathbf{x} = \mathbf{b}`$의 완전해 (Complete Solution)
 - **3.4** 독립(independence), **기저(basis)**, **차원(dimension)**: 공간을 설명하는 벡터 집합을 다룬다. $`A \in \mathbb{R}^{m \times n}`$이라 하자. $`A`$가 $`r`$개의 독립 열을 가지면 $`C(A)`$의 차원은 $`r`$이다. $`A\mathbf{x} = \mathbf{0}`$의 $`(n - r)`$개 특별해는 $`A`$의 영공간 $`N(A)`$의 기저가 된다.
-- **3.5** 네 부분공간의 차원 (Dimensions of the Four Subspaces):
+- **3.5** 네 부분 공간의 차원 (Dimensions of the Four Subspaces):
 
-| 부분공간 | 차원 |
+| 부분 공간 | 차원 |
 |:---------|:----------|
 | $`A`$의 열공간 (Column Space) | $`r`$ |
 | $`A`$의 행공간 (Row Space) | $`r`$ |
 | $`A`$의 영공간 (Nullspace) | $`n - r`$ |
-| $`A^T`$의 영공간 (좌영공간, Left Nullspace) | $`m - r`$ |
+| $`A^T`$의 영공간 (좌영 공간, Left Nullspace) | $`m - r`$ |
 
-*표 1. 네 기본 부분공간의 차원*
+*표 1. 네 기본 부분 공간의 차원*
 
-> **참고:** **다른 교재의 표기.** 일부 교재는 $`C(A)`$, $`C(A^T)`$, $`N(A)`$를 각각 $`\mathrm{Col}\,A`$, $`\mathrm{Row}\,A`$, $`\mathrm{Nul}\,A`$로 쓴다. 나타내는 부분공간은 같다.
+> **참고:** **다른 교재의 표기.** 일부 교재는 $`C(A)`$, $`C(A^T)`$, $`N(A)`$를 각각 $`\mathrm{Col}\,A`$, $`\mathrm{Row}\,A`$, $`\mathrm{Nul}\,A`$로 쓴다. 나타내는 부분 공간은 같다.
 
 ---
 
 <br>
 
-## 2. 벡터 공간과 부분공간 (3.1)
+## 2. 벡터 공간과 부분 공간 (3.1)
 
 ### 2.1 벡터 공간의 요건
 
-1. **요건:** 모든 선형결합 $`c\mathbf{u} + d\mathbf{w}`$가 벡터 공간 안에 머물러야 한다.
+1. **요건:** 모든 선형 결합 $`c\mathbf{u} + d\mathbf{w}`$가 벡터 공간 안에 머물러야 한다.
 2. $`A`$의 **행공간(row space)** 은 $`A`$의 행들이 생성한다. $`A`$의 열들은 열공간 $`C(A)`$를 생성한다.
 3. **행렬(matrix)** $`M_1`$부터 $`M_n`$까지와 **함수(function)** $`f_1`$부터 $`f_n`$까지가 **행렬 공간(matrix space)** 과 **함수 공간(function space)** 을 생성한다.
 
@@ -116,7 +116,7 @@
 
 > **참고:** $`x_1, x_2, \ldots, x_n \in \mathbb{C}`$ (복소수)이면, 공간은 $`\mathbb{C}^n`$이 된다.
 
-> **참고:** $`c, d \in \mathbb{R}`$이고 $`\mathbf{u}, \mathbf{w} \in \mathbb{R}^n`$이면, $`c\mathbf{u} + d\mathbf{w} \in \mathbb{R}^n`$이다. 선형결합은 벡터 공간 $`\mathbb{R}^n`$ 안에 머문다.
+> **참고:** $`c, d \in \mathbb{R}`$이고 $`\mathbf{u}, \mathbf{w} \in \mathbb{R}^n`$이면, $`c\mathbf{u} + d\mathbf{w} \in \mathbb{R}^n`$이다. 선형 결합은 벡터 공간 $`\mathbb{R}^n`$ 안에 머문다.
 
 ### 2.3 벡터 공간의 정의
 
@@ -134,13 +134,13 @@ $`\mathbf{u}, \mathbf{w} \in V`$ (벡터 공간)일 때:
 
 $`\mathbf{u}, \mathbf{v}, \mathbf{w} \in V`$이고 $`c, d \in \mathbb{F}`$일 때, 벡터 공간은 다음 여덟 가지 공리를 만족해야 한다:
 
-**(1) 벡터 덧셈의 결합법칙 (Associativity):**
+**(1) 벡터 덧셈의 결합 법칙 (Associativity):**
 
 ```math
 \mathbf{u} + (\mathbf{v} + \mathbf{w}) = (\mathbf{u} + \mathbf{v}) + \mathbf{w}
 ```
 
-**(2) 벡터 덧셈의 교환법칙 (Commutativity):**
+**(2) 벡터 덧셈의 교환 법칙 (Commutativity):**
 
 ```math
 \mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}
@@ -172,13 +172,13 @@ c(d\mathbf{v}) = (cd)\mathbf{v}
 1 \cdot \mathbf{v} = \mathbf{v}
 ```
 
-**(7) 벡터 덧셈에 대한 스칼라 곱의 분배법칙 (Distributivity):**
+**(7) 벡터 덧셈에 대한 스칼라 곱의 분배 법칙 (Distributivity):**
 
 ```math
 c(\mathbf{u} + \mathbf{v}) = c\mathbf{u} + c\mathbf{v}
 ```
 
-**(8) 체 덧셈에 대한 스칼라 곱의 분배법칙 (Distributivity):**
+**(8) 체 덧셈에 대한 스칼라 곱의 분배 법칙 (Distributivity):**
 
 ```math
 (c + d)\mathbf{u} = c\mathbf{u} + d\mathbf{u}
@@ -246,7 +246,7 @@ $`\mathbf{a}, \mathbf{b} \in \mathbb{X}`$라 하자. $`\mathbf{a} + \mathbf{b}`$
 - $`\mathbf{a} + \mathbf{b} = (t_1 + t_2)\mathbf{d} \in \mathbb{X}`$이다.
 - $`c\mathbf{a} = ct_1\mathbf{d} \in \mathbb{X}`$이다.
 
-**원점을 지나는 직선은 벡터 공간이다.** $`\mathbb{R}^n`$에서 $`\mathbf{0}`$을 지나는 직선은 $`\mathbb{R}^n`$의 **부분공간(subspace)**, 즉 다른 벡터 공간 안의 벡터 공간이다.
+**원점을 지나는 직선은 벡터 공간이다.** $`\mathbb{R}^n`$에서 $`\mathbf{0}`$을 지나는 직선은 $`\mathbb{R}^n`$의 **부분 공간(subspace)**, 즉 다른 벡터 공간 안의 벡터 공간이다.
 
 > **주의:** 위 식의 조건 $`\mathbf{p} \neq \mathbf{0}`$은 직선이 원점을 지나지 않는다는 뜻으로 읽어야 한다. $`\mathbf{p}`$가 $`\mathbf{d}`$의 실수배($`\mathbf{p} = s\mathbf{d}`$)이면 $`\mathbf{p} \neq \mathbf{0}`$이어도 $`t = -s`$에서 $`\mathbf{q} = \mathbf{0}`$이 되어 직선이 원점을 지난다. 이때는 $`\mathbf{p}`$를 $`\mathbf{0}`$으로 바꾸어 같은 직선을 나타낼 수 있으므로 이 직선도 벡터 공간이다.
 
@@ -299,45 +299,45 @@ $`(cf)(x) = c(f(x)) = ce^x \in \mathcal{L}`$
 
 > **참고:** **집합(set)** 은 추가적인 구조 없이 원소들의 모임에 불과하다. **공간(space)** 은 추가적인 구조가 정의된 집합이다. 예: 벡터 공간은 벡터 덧셈과 스칼라 곱이 정의된 벡터들의 집합이다. 벡터 공간은 8가지 규칙을 만족해야 한다.
 
-### 2.9 벡터 공간의 부분공간
+### 2.9 벡터 공간의 부분 공간
 
 벡터 공간 $`\mathbb{R}^n`$을 고려한다. 여기서 $`\mathbf{v} \in \mathbb{R}^n`$은 $`n`$개의 성분을 가진 열벡터이다.
 
-$`\mathbb{R}^n`$ 안에 중요한 벡터 공간들이 있다. 이들이 $`\mathbb{R}^n`$의 **부분공간(subspace)** 이다.
+$`\mathbb{R}^n`$ 안에 중요한 벡터 공간들이 있다. 이들이 $`\mathbb{R}^n`$의 **부분 공간(subspace)** 이다.
 
 평면 $`\mathbb{R}^2`$는 벡터 공간이다. $`\mathbf{v}, \mathbf{w} \in \mathbb{R}^2`$이면, $`c\mathbf{v} + d\mathbf{w} \in \mathbb{R}^2`$이다.
 
-$`\mathbb{R}^3`$에서 원점 $`\begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}`$을 지나는 평면은 벡터 공간이다. 이 평면 위의 벡터 $`\mathbf{u}, \mathbf{v}`$는 성분이 세 개인 $`\mathbb{R}^3`$의 벡터이므로 이 평면은 $`\mathbb{R}^2`$가 아니다. 이 평면은 $`\mathbb{R}^3`$ 안의 벡터 공간이며, 전체 벡터 공간 $`\mathbb{R}^3`$의 **부분공간**이다.
+$`\mathbb{R}^3`$에서 원점 $`\begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}`$을 지나는 평면은 벡터 공간이다. 이 평면 위의 벡터 $`\mathbf{u}, \mathbf{v}`$는 성분이 세 개인 $`\mathbb{R}^3`$의 벡터이므로 이 평면은 $`\mathbb{R}^2`$가 아니다. 이 평면은 $`\mathbb{R}^3`$ 안의 벡터 공간이며, 전체 벡터 공간 $`\mathbb{R}^3`$의 **부분 공간**이다.
 
-### 2.10 부분공간의 정의
+### 2.10 부분 공간의 정의
 
-> **용어 정의:** 벡터 공간의 **부분공간(subspace)** 은 $`\mathbf{0}`$을 포함하고 다음 두 조건을 만족하는 벡터들의 집합이다.
+> **용어 정의:** 벡터 공간의 **부분 공간(subspace)** 은 $`\mathbf{0}`$을 포함하고 다음 두 조건을 만족하는 벡터들의 집합이다.
 >
-> i) $`\mathbf{u} + \mathbf{w}`$가 부분공간에 속한다.
+> i) $`\mathbf{u} + \mathbf{w}`$가 부분 공간에 속한다.
 >
-> ii) $`c\mathbf{u}`$가 부분공간에 속한다.
+> ii) $`c\mathbf{u}`$가 부분 공간에 속한다.
 >
-> 여기서 $`\mathbf{u}, \mathbf{w}`$는 부분공간의 임의의 벡터이고 $`c \in \mathbb{R}`$ (또는 $`\mathbb{F}`$)는 임의의 스칼라이다.
+> 여기서 $`\mathbf{u}, \mathbf{w}`$는 부분 공간의 임의의 벡터이고 $`c \in \mathbb{R}`$ (또는 $`\mathbb{F}`$)는 임의의 스칼라이다.
 
 즉 이 벡터 집합은 덧셈 $`\mathbf{u} + \mathbf{w}`$와 곱셈 $`c\mathbf{u}`$에 대해 **닫혀(closed)** 있다.
 
-조건 i)과 ii)는 다음을 의미한다: **모든 선형결합이 부분공간 안에 머문다.**
+조건 i)과 ii)는 다음을 의미한다: **모든 선형 결합이 부분 공간 안에 머문다.**
 
-> **참고:** 모든 부분공간은 영벡터를 포함한다. ii)에서 $`c = 0`$으로 놓으면 $`0\mathbf{u} = \mathbf{0}`$이 부분공간에 속한다.
+> **참고:** 모든 부분 공간은 영벡터를 포함한다. ii)에서 $`c = 0`$으로 놓으면 $`0\mathbf{u} = \mathbf{0}`$이 부분 공간에 속한다.
 
-### 2.11 부분공간과 비부분공간의 예시
+### 2.11 부분 공간과 비부분 공간의 예시
 
-**Q:** $`\mathbb{R}^3`$에서 평면 $`z = 5`$는 부분공간인가? **아니다.** (원점을 포함하지 않는다.)
+**Q:** $`\mathbb{R}^3`$에서 평면 $`z = 5`$는 부분 공간인가? **아니다.** (원점을 포함하지 않는다.)
 
-원점을 지나는 직선은 부분공간이다.
+원점을 지나는 직선은 부분 공간이다.
 
-$`\mathbb{R}^3`$은 자기 자신의 부분공간이다.
+$`\mathbb{R}^3`$은 자기 자신의 부분 공간이다.
 
-영벡터 하나로 이루어진 집합 $`\mathbb{Z} = \lbrace\mathbf{0}\rbrace`$은 $`\mathbb{R}^3`$의 부분공간이다.
+영벡터 하나로 이루어진 집합 $`\mathbb{Z} = \lbrace\mathbf{0}\rbrace`$은 $`\mathbb{R}^3`$의 부분 공간이다.
 
 ---
 
-**예 1.** $`\mathbb{R}^2`$는 벡터 공간이다. 제1사분면은 부분공간인가?
+**예 1.** $`\mathbb{R}^2`$는 벡터 공간이다. 제1사분면은 부분 공간인가?
 
 ```math
 \mathcal{U} = \left\lbrace\begin{pmatrix} x \\ y \end{pmatrix} \;\middle|\; x \geq 0, y \geq 0 \right\rbrace
@@ -347,19 +347,19 @@ $`\mathbf{u} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} \in \mathcal{U}`$와 $`c = -
 
 그러면 $`c\mathbf{u} = \begin{pmatrix} -2 \\ -3 \end{pmatrix} \notin \mathcal{U}`$이다.
 
-이는 규칙 ii)를 위반한다. $`\mathcal{U}`$는 $`\mathbb{R}^2`$의 부분공간이 **아니다**.
+이는 규칙 ii)를 위반한다. $`\mathcal{U}`$는 $`\mathbb{R}^2`$의 부분 공간이 **아니다**.
 
 ---
 
 **예 2.** $`\mathcal{U} = \left\lbrace\begin{pmatrix} x \\ y \end{pmatrix} \;\middle|\; x \geq 0 \text{ 이고 } y \geq 0, \text{ 또는 } x \leq 0 \text{ 이고 } y \leq 0 \right\rbrace`$
 
-$`\mathcal{U}`$는 부분공간인가?
+$`\mathcal{U}`$는 부분 공간인가?
 
 $`\mathbf{u} = \begin{pmatrix} 2 \\ 3 \end{pmatrix} \in \mathcal{U}`$와 $`\mathbf{w} = \begin{pmatrix} -3 \\ -2 \end{pmatrix} \in \mathcal{U}`$를 택한다.
 
 하지만 합은 $`\mathbf{u} + \mathbf{w} = \begin{pmatrix} -1 \\ 1 \end{pmatrix} \notin \mathcal{U}`$이다.
 
-$`\mathcal{U}`$는 부분공간이 **아니다**.
+$`\mathcal{U}`$는 부분 공간이 **아니다**.
 
 ---
 
@@ -367,9 +367,9 @@ $`\mathcal{U}`$는 부분공간이 **아니다**.
 
 $`\mathcal{U}`$는 모든 상삼각 행렬 (Upper Triangular Matrix) $`\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}`$의 집합이다.
 
-$`\mathbb{D}`$는 모든 대각행렬 (Diagonal Matrix) $`\begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix}`$의 집합이다.
+$`\mathbb{D}`$는 모든 대각 행렬 (Diagonal Matrix) $`\begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix}`$의 집합이다.
 
-**$`\mathcal{U}`$와 $`\mathbb{D}`$ 모두 $`\mathbb{M}`$의 부분공간이다:**
+**$`\mathcal{U}`$와 $`\mathbb{D}`$ 모두 $`\mathbb{M}`$의 부분 공간이다:**
 
 - $`A, B \in \mathcal{U} \implies cA + dB \in \mathcal{U}`$
 - $`A, B \in \mathbb{D} \implies cA + dB \in \mathbb{D}`$
@@ -404,9 +404,9 @@ A\mathbf{x} = \mathbf{b}
 = x_1 \mathbf{a}_1 + x_2 \mathbf{a}_2 + \cdots + x_n \mathbf{a}_n
 ```
 
-**$`A`$의 열공간**은 $`A`$의 열들의 모든 선형결합으로 이루어진 벡터 공간이다.
+**$`A`$의 열공간**은 $`A`$의 열들의 모든 선형 결합으로 이루어진 벡터 공간이다.
 
-$`A\mathbf{x} = \mathbf{b}`$를 푸는 것은 $`\mathbf{b}`$를 열들의 선형결합으로 표현하는 것이다. 우변 벡터 $`\mathbf{b}`$는 $`A`$의 열공간에 속해야 한다.
+$`A\mathbf{x} = \mathbf{b}`$를 푸는 것은 $`\mathbf{b}`$를 열들의 선형 결합으로 표현하는 것이다. 우변 벡터 $`\mathbf{b}`$는 $`A`$의 열공간에 속해야 한다.
 
 > **핵심:** 방정식 $`A\mathbf{x} = \mathbf{b}`$는 $`\mathbf{b}`$가 $`A`$의 열공간에 속할 때, 그리고 그때에만 풀린다.
 
@@ -440,7 +440,7 @@ $`C(A^T)`$는 $`A^T`$의 모든 열벡터가 놓이는 직선, 즉 $`c\mathbf{v}
 
 **$`A`$의 열들이 벡터 공간 $`C(A)`$를 생성 (Span)한다.**
 
-$`\mathbb{S}`$를 $`\mathbb{R}^m`$의 벡터 집합이라 하자. $`\mathbb{S} = \left\lbrace \begin{pmatrix} u_1 \\ u_2 \\ \vdots \\ u_m \end{pmatrix}, \begin{pmatrix} v_1 \\ v_2 \\ \vdots \\ v_m \end{pmatrix} \right\rbrace`$이고 $`\mathbf{u}, \mathbf{v} \neq \mathbf{0}`$이면, $`\mathbf{u} + \mathbf{v} \notin \mathbb{S}`$이므로 $`\mathbb{S}`$는 $`\mathbb{R}^m`$의 부분공간이 **아니다**.
+$`\mathbb{S}`$를 $`\mathbb{R}^m`$의 벡터 집합이라 하자. $`\mathbb{S} = \left\lbrace \begin{pmatrix} u_1 \\ u_2 \\ \vdots \\ u_m \end{pmatrix}, \begin{pmatrix} v_1 \\ v_2 \\ \vdots \\ v_m \end{pmatrix} \right\rbrace`$이고 $`\mathbf{u}, \mathbf{v} \neq \mathbf{0}`$이면, $`\mathbf{u} + \mathbf{v} \notin \mathbb{S}`$이므로 $`\mathbb{S}`$는 $`\mathbb{R}^m`$의 부분 공간이 **아니다**.
 
 $`\mathbb{S}`$에 속한 벡터들의 모든 결합을 포함하면, 벡터 공간 $`V`$를 얻는다.
 
@@ -515,7 +515,7 @@ R\mathbf{s}_1 = \mathbf{0}, \quad R\mathbf{s}_2 = \mathbf{0}
 \Rightarrow R(c_1 \mathbf{s}_1 + c_2 \mathbf{s}_2) = \mathbf{0}
 ```
 
-$`\mathbf{s}_1`$과 $`\mathbf{s}_2`$의 선형결합은 $`R`$의 영공간에 속한다. **특별해 $`\mathbf{s}_1`$과 $`\mathbf{s}_2`$는 영공간의 기저이다.** 자유 변수 자리의 성분이 각각 $`(1, 0)`$과 $`(0, 1)`$이므로 둘은 독립이고, 영공간의 모든 해는 자유 변수 값 $`x_3, x_4`$로 정해지므로 $`x_3\mathbf{s}_1 + x_4\mathbf{s}_2`$로 쓸 수 있다.
+$`\mathbf{s}_1`$과 $`\mathbf{s}_2`$의 선형 결합은 $`R`$의 영공간에 속한다. **특별해 $`\mathbf{s}_1`$과 $`\mathbf{s}_2`$는 영공간의 기저이다.** 자유 변수 자리의 성분이 각각 $`(1, 0)`$과 $`(0, 1)`$이므로 둘은 독립이고, 영공간의 모든 해는 자유 변수 값 $`x_3, x_4`$로 정해지므로 $`x_3\mathbf{s}_1 + x_4\mathbf{s}_2`$로 쓸 수 있다.
 
 ---
 
@@ -659,7 +659,7 @@ $`W`$는 $`3 \times 2`$ 행렬이므로 역행렬이 없지만, 독립 열과 �
 \begin{pmatrix} 7 & 35 \\ 14 & 97 \\ 14 & 70 \end{pmatrix} = \begin{pmatrix} 1 & 3 \\ 2 & 9 \\ 2 & 6 \end{pmatrix}\begin{pmatrix} 7 & 8 \\ 0 & 9 \end{pmatrix}
 ```
 
-**예 2 상기:** 항등 행렬이 $`R_0`$의 1번째와 3번째 열에 나타나므로, $`A`$의 1번째와 3번째 열이 독립이다. $`A`$의 2번째와 4번째 열은 독립 열들의 선형결합이며, 그 결합 계수가 위 식의 $`F`$이다.
+**예 2 상기:** 항등 행렬이 $`R_0`$의 1번째와 3번째 열에 나타나므로, $`A`$의 1번째와 3번째 열이 독립이다. $`A`$의 2번째와 4번째 열은 독립 열들의 선형 결합이며, 그 결합 계수가 위 식의 $`F`$이다.
 
 예 2의 두 특별해 $`\mathbf{s}_1, \mathbf{s}_2`$를 구한다.
 
@@ -931,7 +931,7 @@ $`A\mathbf{x} = \mathbf{b} \to R\mathbf{x} = \mathbf{d}`$이고, $`R = (I_{m \ti
 
 *표 2. 랭크에 따른 선형 방정식의 네 가지 경우*
 
-방정식이 미지수보다 적은 시스템($`m < n`$)을 **과소결정 시스템(underdetermined system)**, 방정식이 미지수보다 많은 시스템($`m > n`$)을 **과잉결정 시스템(overdetermined system)** 이라 한다. 과소결정 시스템은 $`r \leq m < n`$이므로 자유 변수가 반드시 있어서, 해가 있으면 무수히 많다. 과잉결정 시스템은 $`n`$개의 열이 $`\mathbb{R}^m`$을 생성할 수 없으므로 $`C(A)`$ 밖의 $`\mathbf{b}`$에 대해 해가 없으며, 이 경우는 4장 3.2절의 최소제곱으로 다룬다.
+방정식이 미지수보다 적은 시스템($`m < n`$)을 **과소 결정 시스템(underdetermined system)**, 방정식이 미지수보다 많은 시스템($`m > n`$)을 **과잉 결정 시스템(overdetermined system)** 이라 한다. 과소 결정 시스템은 $`r \leq m < n`$이므로 자유 변수가 반드시 있어서, 해가 있으면 무수히 많다. 과잉 결정 시스템은 $`n`$개의 열이 $`\mathbb{R}^m`$을 생성할 수 없으므로 $`C(A)`$ 밖의 $`\mathbf{b}`$에 대해 해가 없으며, 이 경우는 4장 3.2절의 최소제곱으로 다룬다.
 
 ---
 
@@ -955,7 +955,7 @@ c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \cdots + c_n \mathbf{v}_n = \mathbf{0}
 \mathbf{v}_1 = -\frac{c_2}{c_1}\mathbf{v}_2 - \frac{c_3}{c_1}\mathbf{v}_3 - \cdots - \frac{c_n}{c_1}\mathbf{v}_n
 ```
 
-이때 $`\mathbf{v}_1`$은 다른 벡터들의 선형결합이 되어 벡터들은 종속이다. 따라서 독립이라는 것은 어느 벡터도 나머지 벡터들의 선형결합이 아니라는 뜻이다.
+이때 $`\mathbf{v}_1`$은 다른 벡터들의 선형 결합이 되어 벡터들은 종속이다. 따라서 독립이라는 것은 어느 벡터도 나머지 벡터들의 선형 결합이 아니라는 뜻이다.
 
 **(2) 벡터 $`\mathbf{v}_1, \mathbf{v}_2, \ldots, \mathbf{v}_n`$이 공간 $`\mathbb{S}`$를 생성한다 (Span): $`\mathbb{S}`$ = $`\mathbf{v}_1, \mathbf{v}_2, \ldots, \mathbf{v}_n`$의 모든 결합일 때.**
 
@@ -1026,7 +1026,7 @@ $`A`$의 열들이 독립이면, $`\text{rank}(A) = r = n`$이고 $`A`$의 영�
 
 > **참고:** $`n \leq m`$이면 열들이 종속일 수도 독립일 수도 있다. 소거가 $`r`$개의 피벗을 드러낸다.
 
-### 5.3 부분공간을 생성하는 벡터
+### 5.3 부분 공간을 생성하는 벡터
 
 $`A`$를 행렬이라 하자. $`C(A)`$는 $`A`$의 열들의 모든 결합, 즉 모든 $`A\mathbf{x}`$로 이루어진 열공간이다.
 
@@ -1212,26 +1212,26 @@ $`\begin{pmatrix} -5 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} -2 \\ 0 \\ 1 \end{
 
 i) LI이다: $`x_1 A_1 + x_2 A_2 + x_3 A_3 + x_4 A_4 = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}`$ $`\iff`$ $`x_1 = x_2 = x_3 = x_4 = 0`$.
 
-ii) $`\mathbb{M}`$을 생성한다: $`\begin{pmatrix} a & b \\ c & d \end{pmatrix} = aA_1 + bA_2 + cA_3 + dA_4`$. $`A_1, A_2, A_3, A_4`$의 선형결합이 $`\mathbb{M}`$의 임의의 행렬을 만들 수 있다.
+ii) $`\mathbb{M}`$을 생성한다: $`\begin{pmatrix} a & b \\ c & d \end{pmatrix} = aA_1 + bA_2 + cA_3 + dA_4`$. $`A_1, A_2, A_3, A_4`$의 선형 결합이 $`\mathbb{M}`$의 임의의 행렬을 만들 수 있다.
 
-**행렬 공간의 부분공간:**
+**행렬 공간의 부분 공간:**
 
-- $`A_1, A_2, A_4 = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$는 상삼각 행렬 (Upper Triangular Matrix) 부분공간 $`\mathcal{U}`$의 기저이다: $`\mathcal{U} \ni \begin{pmatrix} a & b \\ 0 & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + b\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
+- $`A_1, A_2, A_4 = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$는 상삼각 행렬 (Upper Triangular Matrix) 부분 공간 $`\mathcal{U}`$의 기저이다: $`\mathcal{U} \ni \begin{pmatrix} a & b \\ 0 & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + b\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
 
-- $`A_1, A_4`$는 대각행렬 (Diagonal Matrix) 부분공간 $`\mathbb{D}`$의 기저이다: $`\mathbb{D} \ni \begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
+- $`A_1, A_4`$는 대각 행렬 (Diagonal Matrix) 부분 공간 $`\mathbb{D}`$의 기저이다: $`\mathbb{D} \ni \begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
 
-- $`A_1, A_4, A_2 + A_3`$는 대칭 행렬 (Symmetric Matrix) 부분공간 $`\mathbb{S}`$의 기저이다: $`\mathbb{S} \ni \begin{pmatrix} a & b \\ b & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + b\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
+- $`A_1, A_4, A_2 + A_3`$는 대칭 행렬 (Symmetric Matrix) 부분 공간 $`\mathbb{S}`$의 기저이다: $`\mathbb{S} \ni \begin{pmatrix} a & b \\ b & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + b\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}`$
 
-**행렬 부분공간의 차원 ($`n \times n`$ 행렬에 대해):**
+**행렬 부분 공간의 차원 ($`n \times n`$ 행렬에 대해):**
 
 | 공간 | 차원 |
 |:------|:----------|
 | 전체 $`n \times n`$ 행렬 공간 | $`n^2`$ |
-| 대각행렬 | $`n`$ |
+| 대각 행렬 | $`n`$ |
 | 상삼각 행렬 | $`\frac{1}{2}n^2 + \frac{1}{2}n`$ |
 | 대칭 행렬 | $`\frac{1}{2}n^2 + \frac{1}{2}n`$ |
 
-*표 3. 정사각 행렬 공간과 그 부분공간의 차원*
+*표 3. 정사각 행렬 공간과 그 부분 공간의 차원*
 
 상삼각 행렬의 경우: 0으로 고정된 원소의 총 개수 $`= \sum_{i=1}^{n}(i-1) = \sum_{i=1}^{n} i - n = \frac{n(n+1)}{2} - n`$. 0으로 고정되지 않은 원소의 총 개수 $`= n^2 - \frac{n(n+1)}{2} + n = \frac{n^2}{2} + \frac{n}{2}`$.
 
@@ -1247,15 +1247,15 @@ ii) $`\mathbb{M}`$을 생성한다: $`\begin{pmatrix} a & b \\ c & d \end{pmatri
 
 이들은 2계 도함수를 포함한다. 미적분학의 방법으로 해 $`y(x)`$를 구하면 다음과 같다.
 
-| 상미분방정식 (ODE) | 해 | 기저 | 차원 |
+| 상미분 방정식 (ODE) | 해 | 기저 | 차원 |
 |:----|:---------|:------|:----------|
 | $`y'' = 0`$ | $`y = cx + d`$ | $`\lbrace1, x\rbrace`$ | 2 |
 | $`y'' = -y`$ | $`y = c\sin x + d\cos x`$ | $`\lbrace\sin x, \cos x\rbrace`$ | 2 |
 | $`y'' = y`$ | $`y = ce^x + de^{-x}`$ | $`\lbrace e^x, e^{-x}\rbrace`$ | 2 |
 
-*표 4. 2계 상미분방정식의 해, 기저, 차원*
+*표 4. 2계 상미분 방정식의 해, 기저, 차원*
 
-> **[미적분학]** $`y''`$는 함수 $`y`$를 두 번 미분한 2계 도함수이고, 미분은 $`(cf + dg)' = cf' + dg'`$를 만족하는 선형 연산이다. 이 선형성 때문에 $`y'' = 0`$, $`y'' = -y`$, $`y'' = y`$ 각각에서 두 해의 선형결합도 다시 해가 되므로, 해 집합은 함수 공간의 부분공간을 이룬다.
+> **[미적분학]** $`y''`$는 함수 $`y`$를 두 번 미분한 2계 도함수이고, 미분은 $`(cf + dg)' = cf' + dg'`$를 만족하는 선형 연산이다. 이 선형성 때문에 $`y'' = 0`$, $`y'' = -y`$, $`y'' = y`$ 각각에서 두 해의 선형 결합도 다시 해가 되므로, 해 집합은 함수 공간의 부분 공간을 이룬다.
 
 각 기저는 해당 미분 연산자의 **영공간(nullspace)** 에 속한다. $`y'' = 0`$의 기저 $`\lbrace1, x\rbrace`$는 2계 도함수 $`d^2/dx^2`$의 영공간을 생성하고, $`y'' = -y`$와 $`y'' = y`$의 기저는 각각 $`d^2/dx^2 + 1`$과 $`d^2/dx^2 - 1`$의 영공간을 생성한다.
 
@@ -1271,27 +1271,27 @@ y(x) = y_p(x) + y_n(x) = x^2 + cx + d
 
 <br>
 
-## 6. 네 부분공간의 차원 (3.5)
+## 6. 네 부분 공간의 차원 (3.5)
 
 ### 6.1 차원 요약
 
 1. 열공간 $`C(A)`$와 행공간 $`C(A^T)`$는 모두 차원 $`r`$ (= $`A`$의 랭크)을 가진다.
 2. $`A`$의 영공간 $`N(A)`$는 차원 $`n - r`$을 가진다.
-3. $`A`$의 좌영공간 (Left Nullspace) $`N(A^T)`$는 차원 $`m - r`$을 가진다.
+3. $`A`$의 좌영 공간 (Left Nullspace) $`N(A^T)`$는 차원 $`m - r`$을 가진다.
 4. $`A`$에서 $`R_0`$로의 소거는 $`C(A)`$와 $`N(A^T)`$를 **바꾸지만**, 차원은 변하지 않는다.
 
-### 6.2 부분공간의 직교성
+### 6.2 부분 공간의 직교성
 
 **랭크(rank)** 와 **차원(dimension)** 을 다음과 같이 연결한다.
 - **랭크**는 독립 열의 수를 센다.
 - **차원**은 기저에 있는 벡터의 수이다.
 
-$`A \in \mathbb{R}^{m \times n}`$의 랭크는 네 가지 기본 부분공간 모두의 차원을 알려준다:
+$`A \in \mathbb{R}^{m \times n}`$의 랭크는 네 가지 기본 부분 공간 모두의 차원을 알려준다:
 
-1. **행공간(row space)**, $`C(A^T)`$는 $`\mathbb{R}^n`$의 부분공간, 차원 $`r`$. (각 행벡터 $`\in \mathbb{R}^n`$.)
-2. **열공간(column space)**, $`C(A)`$는 $`\mathbb{R}^m`$의 부분공간, 차원 $`r`$. (각 열벡터 $`\in \mathbb{R}^m`$.)
-3. **영공간(nullspace)**, $`N(A)`$는 $`\mathbb{R}^n`$의 부분공간, 차원 $`n - r`$. ($`A\mathbf{x} = \mathbf{0}`$, $`\mathbf{x} \in \mathbb{R}^n`$.)
-4. **좌영공간(left nullspace)**, $`N(A^T)`$는 $`\mathbb{R}^m`$의 부분공간, 차원 $`m - r`$. ($`A^T\mathbf{y} = \mathbf{0}`$, $`\mathbf{y} \in \mathbb{R}^m`$.)
+1. **행공간(row space)**, $`C(A^T)`$는 $`\mathbb{R}^n`$의 부분 공간, 차원 $`r`$. (각 행벡터 $`\in \mathbb{R}^n`$.)
+2. **열공간(column space)**, $`C(A)`$는 $`\mathbb{R}^m`$의 부분 공간, 차원 $`r`$. (각 열벡터 $`\in \mathbb{R}^m`$.)
+3. **영공간(nullspace)**, $`N(A)`$는 $`\mathbb{R}^n`$의 부분 공간, 차원 $`n - r`$. ($`A\mathbf{x} = \mathbf{0}`$, $`\mathbf{x} \in \mathbb{R}^n`$.)
+4. **좌영 공간(left nullspace)**, $`N(A^T)`$는 $`\mathbb{R}^m`$의 부분 공간, 차원 $`m - r`$. ($`A^T\mathbf{y} = \mathbf{0}`$, $`\mathbf{y} \in \mathbb{R}^m`$.)
 
 **직교 쌍 (Orthogonal Pairs):**
 
@@ -1333,7 +1333,7 @@ $`\Rightarrow C(A) \ni \mathbf{x} \perp \mathbf{y} \in N(A^T)`$
 
 > **참고:** 이 예의 $`A`$는 가역이므로 $`N(A)`$와 $`N(A^T)`$는 모두 $`\lbrace\mathbf{0}\rbrace`$이고, 위의 직교 관계는 영벡터에 대해 자명하게 성립한다. 영공간이 $`\lbrace\mathbf{0}\rbrace`$보다 큰 경우는 6.3절의 $`R_0`$ 예에서 볼 수 있다.
 
-### 6.3 R_0의 네 부분공간
+### 6.3 R_0의 네 부분 공간
 
 **$`R_0 = \text{rref}(A)`$라 하자.** 네 차원은 $`R_0`$와 $`A`$에 대해 같다.
 
@@ -1367,7 +1367,7 @@ iii) $`x_2 = 0, x_3 = 0, x_5 = 1`$로 취하면: $`x_1 + 7 = 0 \Rightarrow x_1 =
 
 $`\dim N(R_0) = 3 = 5 - 2 = n - r`$.
 
-**좌영공간:** $`R_0^T \mathbf{y} = \mathbf{0}`$:
+**좌영 공간:** $`R_0^T \mathbf{y} = \mathbf{0}`$:
 
 ```math
 \begin{pmatrix} 1 & 0 & 0 \\ 3 & 0 & 0 \\ 5 & 0 & 0 \\ 0 & 1 & 0 \\ 7 & 2 & 0 \end{pmatrix} \begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 0 \end{pmatrix} \iff \begin{pmatrix} y_1 \\ 3y_1 \\ 5y_1 \\ y_2 \\ 7y_1 + 2y_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}
@@ -1381,7 +1381,7 @@ $`\left\lbrace\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\right\rbrace`$이 $`N(R_
 
 $`\dim N(R_0^T) = 1 = m - r = 3 - 2`$.
 
-$`R_0^T \mathbf{y} = \mathbf{0} \iff \mathbf{y}^T R_0 = \mathbf{0}`$. $`\mathbf{y}^T`$는 $`R_0`$의 왼쪽에 곱해지는 행벡터이며, 좌영공간이라는 이름은 여기서 나온다.
+$`R_0^T \mathbf{y} = \mathbf{0} \iff \mathbf{y}^T R_0 = \mathbf{0}`$. $`\mathbf{y}^T`$는 $`R_0`$의 왼쪽에 곱해지는 행벡터이며, 좌영 공간이라는 이름은 여기서 나온다.
 
 **직교성 요약:**
 
@@ -1394,11 +1394,11 @@ C(A^T) \subset \mathbb{R}^n \perp N(A) \subset \mathbb{R}^n
 
 $`\mathbb{R}^n`$에서: 행공간과 영공간은 $`r`$과 $`n - r`$ 차원을 가진다.
 
-$`\mathbb{R}^m`$에서: 열공간과 좌영공간은 $`r`$과 $`m - r`$ 차원을 가진다.
+$`\mathbb{R}^m`$에서: 열공간과 좌영 공간은 $`r`$과 $`m - r`$ 차원을 가진다.
 
 ### 6.4 A와 R_0의 관계
 
-**$`A`$의 네 부분공간 차원은 $`R_0`$와 같다.**
+**$`A`$의 네 부분 공간 차원은 $`R_0`$와 같다.**
 
 ```math
 A = \begin{pmatrix} 1 & 3 & 5 & 0 & 7 \\ 0 & 0 & 0 & 1 & 2 \\ 1 & 3 & 5 & 1 & 9 \end{pmatrix} \longrightarrow R_0 = \begin{pmatrix} 1 & 3 & 5 & 0 & 7 \\ 0 & 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}
@@ -1424,7 +1424,7 @@ $`C(R_0)`$의 기저: $`\left\lbrace\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \
 \dim C(A) + \dim N(A) = r + (n - r) = n
 ```
 
-4. $`A`$의 좌영공간 $`N(A^T)`$: $`\dim C(A^T) + \dim N(A^T) = r + (m - r) = m`$.
+4. $`A`$의 좌영 공간 $`N(A^T)`$: $`\dim C(A^T) + \dim N(A^T) = r + (m - r) = m`$.
 
 ### 6.5 선형대수학의 기본 정리
 
@@ -1438,7 +1438,7 @@ $`C(R_0)`$의 기저: $`\left\lbrace\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \
 >
 > ii) $`\dim N(A) = n - r`$, $`\quad \dim N(A^T) = m - r`$
 
-**$`A`$의 네 부분공간:**
+**$`A`$의 네 부분 공간:**
 
 ```math
 C(A^T) \subset \mathbb{R}^n \quad \perp \quad N(A) \subset \mathbb{R}^n
@@ -1468,7 +1468,7 @@ flowchart LR
     NUL -->|"A"| ZERO
 ```
 
-*그림 1. 네 기본 부분공간과 직교 관계*
+*그림 1. 네 기본 부분 공간과 직교 관계*
 
 ---
 
@@ -1480,11 +1480,11 @@ flowchart LR
 |:-----|:-----|
 | 벡터 공간 (Vector Space) | 덧셈과 스칼라 곱에 닫혀 있고 8가지 공리를 만족하는 집합이다. |
 | 체 (Field) | $`+, -, \times`$와 0이 아닌 원소로 나누는 $`\div`$가 정의된 집합이며, $`\mathbb{R}`$과 $`\mathbb{C}`$가 그 예이다. |
-| 부분공간 (Subspace) | 그 자체가 벡터 공간인 벡터 공간의 부분집합이며, 반드시 $`\mathbf{0}`$을 포함한다. |
-| 열공간 $`C(A)`$ | $`A`$의 열들의 모든 선형결합이며, $`A\mathbf{x} = \mathbf{b}`$는 $`\mathbf{b} \in C(A)`$일 때에만 풀린다. |
+| 부분 공간 (Subspace) | 그 자체가 벡터 공간인 벡터 공간의 부분 집합이며, 반드시 $`\mathbf{0}`$을 포함한다. |
+| 열공간 $`C(A)`$ | $`A`$의 열들의 모든 선형 결합이며, $`A\mathbf{x} = \mathbf{b}`$는 $`\mathbf{b} \in C(A)`$일 때에만 풀린다. |
 | 행공간 $`C(A^T)`$ | $`A^T`$의 열공간이며, $`A`$의 행들이 생성한다. |
-| 영공간 $`N(A)`$ | $`A\mathbf{x} = \mathbf{0}`$의 모든 해로 이루어진 $`\mathbb{R}^n`$의 부분공간이다. |
-| 좌영공간 $`N(A^T)`$ | $`A^T\mathbf{y} = \mathbf{0}`$을 만족하는 모든 $`\mathbf{y}`$로 이루어진 $`\mathbb{R}^m`$의 부분공간이다. |
+| 영공간 $`N(A)`$ | $`A\mathbf{x} = \mathbf{0}`$의 모든 해로 이루어진 $`\mathbb{R}^n`$의 부분 공간이다. |
+| 좌영 공간 $`N(A^T)`$ | $`A^T\mathbf{y} = \mathbf{0}`$을 만족하는 모든 $`\mathbf{y}`$로 이루어진 $`\mathbb{R}^m`$의 부분 공간이다. |
 | 기약행사다리꼴 $`R_0 = \text{rref}(A)`$ | 피벗 열에 $`I`$를, 자유 열에 $`F`$를 포함한다. |
 | $`A = CR`$ | $`C`$는 $`A`$의 독립 열이고, $`R`$은 영행을 제거한 기약행사다리꼴이며 피벗 열이 앞에 오면 $`R = (I \; F)`$이다. |
 | 특별해 (Special Solutions) | $`\begin{pmatrix} -F \\ I \end{pmatrix}`$의 열들이며, $`N(A)`$의 기저를 이룬다. |
@@ -1492,18 +1492,18 @@ flowchart LR
 | 특수해 $`\mathbf{x}_p`$ (Particular Solution) | 모든 자유 변수를 0으로 놓고 $`R_0\mathbf{x} = \mathbf{d}`$를 풀어 얻는다. |
 | 열 완전 랭크 ($`r = n`$) | $`N(A) = \lbrace\mathbf{0}\rbrace`$이고, $`A\mathbf{x} = \mathbf{b}`$의 해는 최대 1개이며, $`R_0 = \begin{pmatrix} I \\ 0 \end{pmatrix}`$이다. |
 | 행 완전 랭크 ($`r = m`$) | $`A\mathbf{x} = \mathbf{b}`$가 항상 풀리고, $`C(A) = \mathbb{R}^m`$이며, $`R = (I \; F)`$이다. |
-| 과소결정과 과잉결정 | $`m < n`$이면 해가 없거나 무수히 많고, $`m > n`$이면 $`C(A)`$ 밖의 $`\mathbf{b}`$에 대해 해가 없다. |
+| 과소 결정과 과잉 결정 | $`m < n`$이면 해가 없거나 무수히 많고, $`m > n`$이면 $`C(A)`$ 밖의 $`\mathbf{b}`$에 대해 해가 없다. |
 | 선형독립 (Linear Independence) | $`c_1\mathbf{v}_1 + \cdots + c_n\mathbf{v}_n = \mathbf{0}`$이 모든 $`c_i = 0`$일 때만 성립한다. |
 | 생성 (Spanning) | 벡터들의 모든 결합이 $`\mathbb{S}`$와 같을 때 그 벡터들이 $`\mathbb{S}`$를 생성한다. |
 | 기저 (Basis) | 선형독립이면서 공간을 생성하는 벡터들이며, 공간의 각 벡터를 유일하게 표현한다. |
 | 차원 (Dimension) | 기저에 있는 벡터의 수이며, 어떤 기저를 택해도 같다. |
 | $`\dim C(A) = \dim C(A^T) = r`$ | 열공간과 행공간은 같은 차원, 즉 랭크를 가진다. |
 | $`\dim N(A) = n - r`$ | 영공간의 차원은 자유 변수의 수와 같다. |
-| $`\dim N(A^T) = m - r`$ | 좌영공간의 차원은 $`m - r`$이다. |
+| $`\dim N(A^T) = m - r`$ | 좌영 공간의 차원은 $`m - r`$이다. |
 | $`r + (n - r) = n`$ | 행공간과 영공간이 함께 $`\mathbb{R}^n`$을 채우며, 두 차원의 합은 $`n`$이다. |
-| $`r + (m - r) = m`$ | 열공간과 좌영공간이 함께 $`\mathbb{R}^m`$을 채우며, 두 차원의 합은 $`m`$이다. |
+| $`r + (m - r) = m`$ | 열공간과 좌영 공간이 함께 $`\mathbb{R}^m`$을 채우며, 두 차원의 합은 $`m`$이다. |
 | 직교성 (Orthogonality) | $`\mathbb{R}^n`$에서 $`N(A) \perp C(A^T)`$이고, $`\mathbb{R}^m`$에서 $`N(A^T) \perp C(A)`$이다. |
-| 행렬 공간 차원 | $`n \times n`$ 행렬 전체는 $`n^2`$차원, 대각행렬은 $`n`$차원, 상삼각 행렬과 대칭 행렬은 각각 $`\frac{n^2+n}{2}`$차원이다. |
+| 행렬 공간 차원 | $`n \times n`$ 행렬 전체는 $`n^2`$차원, 대각 행렬은 $`n`$차원, 상삼각 행렬과 대칭 행렬은 각각 $`\frac{n^2+n}{2}`$차원이다. |
 | 함수 공간 (Function Space) | $`y'' = 0, -y, y`$의 해는 각각 기저 $`\lbrace1,x\rbrace`$, $`\lbrace\sin x, \cos x\rbrace`$, $`\lbrace e^x, e^{-x}\rbrace`$를 가지는 2차원 공간을 이룬다. |
 | 기본 정리 (Fundamental Theorem) | $`\dim C(A) = \dim C(A^T) = r`$, $`\dim N(A) = n-r`$, $`\dim N(A^T) = m-r`$이다. |
 
@@ -1513,12 +1513,12 @@ flowchart LR
 
 ## 점검 문제
 
-1. **부분공간 판정:** $`\mathbb{R}^3`$의 다음 집합이 부분공간인지 판정하고 이유를 쓰라. (a) $`x + 2y - z = 0`$을 만족하는 모든 $`(x, y, z)`$ (b) $`x + 2y - z = 1`$을 만족하는 모든 $`(x, y, z)`$ (c) $`x \geq 0`$인 모든 $`(x, y, z)`$
+1. **부분 공간 판정:** $`\mathbb{R}^3`$의 다음 집합이 부분 공간인지 판정하고 이유를 쓰라. (a) $`x + 2y - z = 0`$을 만족하는 모든 $`(x, y, z)`$ (b) $`x + 2y - z = 1`$을 만족하는 모든 $`(x, y, z)`$ (c) $`x \geq 0`$인 모든 $`(x, y, z)`$
 
    <details>
    <summary>정답</summary>
 
-   (a)는 부분공간이다. 행렬 $`(1 \quad 2 \quad -1)`$의 영공간이므로 덧셈과 스칼라 곱에 닫혀 있으며, 원점을 지나는 평면이다. (b)는 부분공간이 아니다. $`0 + 2 \cdot 0 - 0 = 0 \neq 1`$이므로 $`\mathbf{0}`$이 집합에 속하지 않는다. (c)는 부분공간이 아니다. $`(1, 0, 0)`$은 집합에 속하지만 $`c = -1`$을 곱한 $`(-1, 0, 0)`$은 속하지 않으므로 스칼라 곱에 닫혀 있지 않다.
+   (a)는 부분 공간이다. 행렬 $`(1 \quad 2 \quad -1)`$의 영공간이므로 덧셈과 스칼라 곱에 닫혀 있으며, 원점을 지나는 평면이다. (b)는 부분 공간이 아니다. $`0 + 2 \cdot 0 - 0 = 0 \neq 1`$이므로 $`\mathbf{0}`$이 집합에 속하지 않는다. (c)는 부분 공간이 아니다. $`(1, 0, 0)`$은 집합에 속하지만 $`c = -1`$을 곱한 $`(-1, 0, 0)`$은 속하지 않으므로 스칼라 곱에 닫혀 있지 않다.
 
    </details>
 
@@ -1540,12 +1540,12 @@ flowchart LR
 
    </details>
 
-4. **네 부분공간의 차원:** 랭크가 3인 $`5 \times 8`$ 행렬 $`A`$의 네 기본 부분공간의 차원을 구하고, 각각이 어느 공간의 부분공간인지 쓰라.
+4. **네 부분 공간의 차원:** 랭크가 3인 $`5 \times 8`$ 행렬 $`A`$의 네 기본 부분 공간의 차원을 구하고, 각각이 어느 공간의 부분 공간인지 쓰라.
 
    <details>
    <summary>정답</summary>
 
-   $`m = 5, n = 8, r = 3`$이다. 열공간 $`C(A)`$는 $`\mathbb{R}^5`$의 3차원 부분공간이고, 행공간 $`C(A^T)`$는 $`\mathbb{R}^8`$의 3차원 부분공간이다. 영공간 $`N(A)`$는 $`\mathbb{R}^8`$의 $`8 - 3 = 5`$차원 부분공간이고, 좌영공간 $`N(A^T)`$는 $`\mathbb{R}^5`$의 $`5 - 3 = 2`$차원 부분공간이다. $`\mathbb{R}^8`$에서 $`3 + 5 = 8`$, $`\mathbb{R}^5`$에서 $`3 + 2 = 5`$로 차원의 합이 맞는다.
+   $`m = 5, n = 8, r = 3`$이다. 열공간 $`C(A)`$는 $`\mathbb{R}^5`$의 3차원 부분 공간이고, 행공간 $`C(A^T)`$는 $`\mathbb{R}^8`$의 3차원 부분 공간이다. 영공간 $`N(A)`$는 $`\mathbb{R}^8`$의 $`8 - 3 = 5`$차원 부분 공간이고, 좌영 공간 $`N(A^T)`$는 $`\mathbb{R}^5`$의 $`5 - 3 = 2`$차원 부분 공간이다. $`\mathbb{R}^8`$에서 $`3 + 5 = 8`$, $`\mathbb{R}^5`$에서 $`3 + 2 = 5`$로 차원의 합이 맞는다.
 
    </details>
 

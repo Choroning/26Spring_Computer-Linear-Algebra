@@ -10,7 +10,7 @@
 > 1. 고유값과 고유벡터를 정의하고 계산할 수 있다
 > 2. 고유분해를 사용하여 행렬을 대각화할 수 있다
 > 3. 대칭 행렬을 직교 대각화하고 양정치 여부를 판정할 수 있다
-> 4. 행렬 지수함수를 사용하여 선형 미분방정식을 풀 수 있다
+> 4. 행렬 지수 함수를 사용하여 선형 미분 방정식을 풀 수 있다
 > 5. 고유값을 이용하여 안정성과 동적 특성을 분석할 수 있다
 
 ---
@@ -50,12 +50,12 @@
   - [3.10 양반정치 행렬](#310-양반정치-행렬)
   - [3.11 합동 행렬](#311-합동-행렬)
   - [3.12 최적화와 기계학습](#312-최적화와-기계학습)
-- [4. 선형 미분방정식 풀기 (6.5)](#4-선형-미분방정식-풀기-65)
+- [4. 선형 미분 방정식 풀기 (6.5)](#4-선형-미분-방정식-풀기-65)
   - [4.1 핵심 사실](#41-핵심-사실)
-  - [4.2 스칼라 상미분방정식 복습](#42-스칼라-상미분방정식-복습)
+  - [4.2 스칼라 상미분 방정식 복습](#42-스칼라-상미분-방정식-복습)
   - [4.3 du/dt = Au의 풀이](#43-dudt--au의-풀이)
   - [4.4 일반적인 n x n 풀이 절차](#44-일반적인-n-x-n-풀이-절차)
-  - [4.5 행렬의 지수함수](#45-행렬의-지수함수)
+  - [4.5 행렬의 지수 함수](#45-행렬의-지수-함수)
   - [4.6 이계 방정식](#46-이계-방정식)
   - [4.7 2x2 행렬의 안정성](#47-2x2-행렬의-안정성)
   - [4.8 풀이 예제](#48-풀이-예제)
@@ -153,11 +153,11 @@ $`\det(A - \lambda I) = 0 \implies \lambda_1 = 0, \lambda_2 = 5`$이고, $`\lamb
 
 **(4)** **대칭 양정치**(SPD) 행렬은 **실수이고 양수인** 고유값을 갖는다. SPD 행렬은 이차 형식(quadratic form) $`f(\mathbf{x}) = \frac{1}{2}\mathbf{x}^T A\mathbf{x}`$가 **유일한 최솟값**을 가짐을 보장하므로, 최적화(optimization)에서 매우 중요하다. (3절 참고)
 
-**(5)** **대각행렬**(diagonal matrix)의 경우, 고유값은 **대각 원소**이다.
+**(5)** **대각 행렬**(diagonal matrix)의 경우, 고유값은 **대각 원소**이다.
 
 예: $`A = \begin{pmatrix} a & 0 \\ 0 & b \end{pmatrix}`$, $`\det(A - \lambda I) = \begin{vmatrix} a - \lambda & 0 \\ 0 & b - \lambda \end{vmatrix} = (a - \lambda)(b - \lambda) = 0`$이므로, $`\lambda_1 = a, \lambda_2 = b`$.
 
-**삼각행렬**(triangular matrix)의 경우에도 고유값은 **대각 원소**이다.
+**삼각 행렬**(triangular matrix)의 경우에도 고유값은 **대각 원소**이다.
 
 예: $`A = \begin{pmatrix} a & b \\ 0 & c \end{pmatrix}`$, $`\det(A - \lambda I) = \begin{vmatrix} a - \lambda & b \\ 0 & c - \lambda \end{vmatrix} = (a - \lambda)(c - \lambda) = 0`$이므로, $`\lambda_1 = a, \lambda_2 = c`$.
 
@@ -183,7 +183,7 @@ $`\mathbf{x}`$가 영이 아닌 벡터이면, $`A - \lambda I`$는 **특이**(si
 \boxed{\det(A - \lambda I) = 0}
 ```
 
-이 특성방정식($`\det(A - \lambda I) = 0`$)은 $`\lambda`$만을 포함하며, $`\lambda`$는 $`A - \lambda I`$의 주대각선을 따라 나타난다. 행렬식은 $`(-\lambda)^n`$을 포함한다.
+이 특성 방정식($`\det(A - \lambda I) = 0`$)은 $`\lambda`$만을 포함하며, $`\lambda`$는 $`A - \lambda I`$의 주대각선을 따라 나타난다. 행렬식은 $`(-\lambda)^n`$을 포함한다.
 
 - 이 방정식은 $`n`$개의 해 $`\lambda_1`$부터 $`\lambda_n`$을 갖는다.
 - $`A_{n \times n}`$은 $`n`$개의 고유값을 갖는다.
@@ -315,7 +315,7 @@ $`A`$의 고유벡터 $`\mathbf{x}`$는 $`A^n\mathbf{x} = \lambda^n\mathbf{x}`$�
 
 고유벡터 $`\mathbf{x}_1`$과 $`\mathbf{x}_2`$는 $`\mathbb{R}^2`$를 생성(span)한다.
 
-임의의 벡터 $`\mathbf{x}`$는 $`\mathbf{x}_1`$과 $`\mathbf{x}_2`$의 선형결합이다: $`\mathbf{x} = c\mathbf{x}_1 + d\mathbf{x}_2 = (\mathbf{x}_1 \; \mathbf{x}_2)\begin{pmatrix} c \\ d \end{pmatrix}`$.
+임의의 벡터 $`\mathbf{x}`$는 $`\mathbf{x}_1`$과 $`\mathbf{x}_2`$의 선형 결합이다: $`\mathbf{x} = c\mathbf{x}_1 + d\mathbf{x}_2 = (\mathbf{x}_1 \; \mathbf{x}_2)\begin{pmatrix} c \\ d \end{pmatrix}`$.
 
 ```math
 A\mathbf{x} = cA\mathbf{x}_1 + dA\mathbf{x}_2 = c\mathbf{x}_1 + d\tfrac{1}{2}\mathbf{x}_2
@@ -552,7 +552,7 @@ AB\mathbf{x} = A(\beta\mathbf{x}) = \beta A\mathbf{x} = \beta\lambda\mathbf{x}
 
 ### 2.1 대각화의 핵심 사실
 
-**(1)** $`AX = X\Lambda`$의 열은 $`A\mathbf{x}_k = \lambda_k\mathbf{x}_k`$이다. 고유값 행렬 $`\Lambda`$는 대각행렬이다.
+**(1)** $`AX = X\Lambda`$의 열은 $`A\mathbf{x}_k = \lambda_k\mathbf{x}_k`$이다. 고유값 행렬 $`\Lambda`$는 대각 행렬이다.
 
 **(2)** $`X`$에 있는 $`n`$개의 선형독립 고유벡터가 $`A`$를 대각화한다:
 
@@ -686,13 +686,13 @@ $`\mathbf{x}_1, \mathbf{x}_2, \ldots, \mathbf{x}_p`$가 선형독립이 되는 �
 \mathbf{x}_{p+1} = c_1\mathbf{x}_1 + c_2\mathbf{x}_2 + \cdots + c_p\mathbf{x}_p
 ```
 
-선형결합에 $`A`$를 곱하면:
+선형 결합에 $`A`$를 곱하면:
 
 ```math
 A\mathbf{x}_{p+1} = \lambda_{p+1}\mathbf{x}_{p+1} = c_1 A\mathbf{x}_1 + c_2 A\mathbf{x}_2 + \cdots + c_p A\mathbf{x}_p = c_1\lambda_1\mathbf{x}_1 + c_2\lambda_2\mathbf{x}_2 + \cdots + c_p\lambda_p\mathbf{x}_p \qquad \text{(1)}
 ```
 
-선형결합에 $`\lambda_{p+1}`$을 곱하면:
+선형 결합에 $`\lambda_{p+1}`$을 곱하면:
 
 ```math
 \lambda_{p+1}\mathbf{x}_{p+1} = c_1\lambda_{p+1}\mathbf{x}_1 + c_2\lambda_{p+1}\mathbf{x}_2 + \cdots + c_p\lambda_{p+1}\mathbf{x}_p \qquad \text{(2)}
@@ -830,7 +830,7 @@ $`A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}`$, $`\det(A - \lambda I) = \b
 \mathbf{u}_k = A^k \mathbf{u}_0 = X\Lambda^k X^{-1}\mathbf{u}_0
 ```
 
-i) $`\mathbf{u}_0`$을 선형결합 $`X\mathbf{c}`$로 쓰면:
+i) $`\mathbf{u}_0`$을 선형 결합 $`X\mathbf{c}`$로 쓰면:
 
 ```math
 \mathbf{u}_0 = c_1\mathbf{x}_1 + c_2\mathbf{x}_2 = X\mathbf{c} \implies \mathbf{c} = X^{-1}\mathbf{u}_0
@@ -865,7 +865,7 @@ $`\lambda`$가 $`A`$의 고유값이라 하자.
 
 $`\lambda`$는 단순 고유값이거나, **중복** 고유값일 수 있다 (예: $`\lambda^2 = 0 \to \lambda = 0`$).
 
-> **용어 정의:** **고유공간 (Eigenspace).** 고유값 $`\lambda`$의 고유공간은 $`A - \lambda I`$의 영공간 $`\mathcal{N}(A - \lambda I)`$이다. 이 부분공간은 $`\lambda`$에 속하는 모든 고유벡터와 영벡터로 이루어지며, 그 안의 모든 벡터 $`\mathbf{x}`$는 $`A\mathbf{x} = \lambda\mathbf{x}`$를 만족한다.
+> **용어 정의:** **고유 공간 (Eigenspace).** 고유값 $`\lambda`$의 고유 공간은 $`A - \lambda I`$의 영공간 $`\mathcal{N}(A - \lambda I)`$이다. 이 부분 공간은 $`\lambda`$에 속하는 모든 고유벡터와 영벡터로 이루어지며, 그 안의 모든 벡터 $`\mathbf{x}`$는 $`A\mathbf{x} = \lambda\mathbf{x}`$를 만족한다.
 
 **중복도(Multiplicity):**
 
@@ -888,13 +888,13 @@ $`A\mathbf{x} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} x_1 
 A\text{가 대각화 가능} \iff \text{모든 고유값에서 GM} = \text{AM}
 ```
 
-> **참고:** **GM과 AM의 관계 증명.** $`\lambda`$의 고유공간의 기저 $`\mathbf{x}_1, \ldots, \mathbf{x}_g`$($`g = \text{GM}`$)를 $`\mathbb{C}^n`$의 기저로 확장해 열로 놓은 가역 행렬을 $`B`$라 하면 다음 꼴이 된다.
+> **참고:** **GM과 AM의 관계 증명.** $`\lambda`$의 고유 공간의 기저 $`\mathbf{x}_1, \ldots, \mathbf{x}_g`$($`g = \text{GM}`$)를 $`\mathbb{C}^n`$의 기저로 확장해 열로 놓은 가역 행렬을 $`B`$라 하면 다음 꼴이 된다.
 > ```math
 > B^{-1}AB = \begin{pmatrix} \lambda I_g & C \\ 0 & D \end{pmatrix}
 > ```
 > $`\det(B^{-1}AB - tI) = \det(A - tI)`$이므로 $`\det(A - tI) = (\lambda - t)^g\det(D - tI)`$이다. 따라서 $`\lambda`$는 특성 다항식의 근으로 적어도 $`g`$번 나타나 $`g \leq \text{AM}`$이다. $`\lambda`$가 고유값이면 영이 아닌 고유벡터가 있으므로 $`g \geq 1`$이다.
 >
-> 각 고유공간의 기저를 모두 모으면 선형독립이다. 서로 다른 고유공간에서 고른 벡터들의 합이 $`\mathbf{0}`$이면 2.5절에 의해 각 벡터가 $`\mathbf{0}`$이고, 각 기저 안의 계수도 모두 0이 되기 때문이다. 따라서 독립 고유벡터의 최대 개수는 GM의 합이다. $`\text{GM} \leq \text{AM}`$이고 AM의 합이 $`n`$이므로, GM의 합이 $`n`$이 되는 것은 모든 고유값에서 GM = AM일 때뿐이다.
+> 각 고유 공간의 기저를 모두 모으면 선형독립이다. 서로 다른 고유 공간에서 고른 벡터들의 합이 $`\mathbf{0}`$이면 2.5절에 의해 각 벡터가 $`\mathbf{0}`$이고, 각 기저 안의 계수도 모두 0이 되기 때문이다. 따라서 독립 고유벡터의 최대 개수는 GM의 합이다. $`\text{GM} \leq \text{AM}`$이고 AM의 합이 $`n`$이므로, GM의 합이 $`n`$이 되는 것은 모든 고유값에서 GM = AM일 때뿐이다.
 
 ---
 
@@ -1003,7 +1003,7 @@ $`\therefore \mathbf{v} \perp \mathbf{u}`$, 즉 두 고유벡터는 **직교**(o
 
 $`\mathbf{u}, \mathbf{v}`$를 $`\|\mathbf{u}\| = \|\mathbf{v}\| = 1`$로 재조정하면, $`\mathbf{u}, \mathbf{v}`$는 **정규직교** 고유벡터이다. $`\square`$
 
-> **참고:** 이 증명은 서로 다른 고유값에 속하는 고유벡터가 직교함을 보인다. 고유값이 중복되면 그 고유공간 안에서 Gram-Schmidt 과정으로 정규직교 기저를 고를 수 있다. 다만 대칭 행렬의 각 고유공간 차원이 대수적 중복도와 같아서 고유벡터가 모두 $`n`$개 존재한다는 사실은 별도의 논증(예: Schur 분해)이 필요하다.
+> **참고:** 이 증명은 서로 다른 고유값에 속하는 고유벡터가 직교함을 보인다. 고유값이 중복되면 그 고유 공간 안에서 Gram-Schmidt 과정으로 정규직교 기저를 고를 수 있다. 다만 대칭 행렬의 각 고유 공간 차원이 대수적 중복도와 같아서 고유벡터가 모두 $`n`$개 존재한다는 사실은 별도의 논증(예: Schur 분해)이 필요하다.
 
 ### 3.4 양정치 행렬의 정의
 
@@ -1111,7 +1111,7 @@ $`\mathbf{z} = S^{-1}\mathbf{x}`$로 놓으면: $`= \mathbf{z}^T S\mathbf{z} > 0
 
 **성질 3.** $`S`$가 양정치이면, $`S = A^T A`$이고 $`A`$의 열은 독립이다.
 
-**증명:** 대칭 행렬 $`S = Q\Lambda Q^T`$. $`S`$가 양정치이므로 모든 고유값이 양수이다. 대각행렬 $`\Lambda`$는 제곱근 $`\sqrt{\Lambda}`$를 갖는다:
+**증명:** 대칭 행렬 $`S = Q\Lambda Q^T`$. $`S`$가 양정치이므로 모든 고유값이 양수이다. 대각 행렬 $`\Lambda`$는 제곱근 $`\sqrt{\Lambda}`$를 갖는다:
 
 ```math
 \Lambda = \begin{pmatrix} \lambda_1 & & \\ & \lambda_2 & \\ & & \ddots \\ & & & \lambda_n \end{pmatrix} = \begin{pmatrix} \sqrt{\lambda_1} & & \\ & \sqrt{\lambda_2} & \\ & & \ddots \\ & & & \sqrt{\lambda_n} \end{pmatrix}\begin{pmatrix} \sqrt{\lambda_1} & & \\ & \sqrt{\lambda_2} & \\ & & \ddots \\ & & & \sqrt{\lambda_n} \end{pmatrix} = \sqrt{\Lambda}\sqrt{\Lambda}
@@ -1294,7 +1294,7 @@ $`E(x,y) = 1`$은 평행한 두 직선 $`3x + y = \pm 1`$이고, 두 직선 사�
 
 $`E(x,y) = 0`$일 때 $`x = y = 0`$이다. 이는 **최솟값 문제**와 연결된다.
 
-이계도함수의 행렬은 모든 점에서 양정치이다.
+이계 도함수의 행렬은 모든 점에서 양정치이다.
 
 1차 도함수: $`\frac{\partial E}{\partial x} = 10x + 8y`$, $`\frac{\partial E}{\partial y} = 8x + 10y`$.
 
@@ -1412,9 +1412,9 @@ $`\lambda`$의 실수 부분은 **영**이다. 반대칭 행렬은 영 또는 **
 
 ### 3.12 최적화와 기계학습
 
-$`f(x)`$를 최소화하기 위한 **경사하강법**(gradient descent).
+$`f(x)`$를 최소화하기 위한 **경사 하강법**(gradient descent).
 
-> **[기계학습]** 기계학습에서는 모델의 매개변수를 손실함수(loss function)가 최소가 되도록 학습시키며, 경사하강법은 그 대표적인 방법이다. 학습률 $`\eta`$는 한 번의 갱신에서 기울기의 반대 방향으로 얼마나 이동할지를 정하는 값이고, 손실함수의 Hessian이 모든 점에서 양정치이면 함수가 순볼록이어서 국소 최솟값이 곧 유일한 전역 최솟값이 된다.
+> **[기계학습]** 기계학습에서는 모델의 매개변수를 손실 함수(loss function)가 최소가 되도록 학습시키며, 경사 하강법은 그 대표적인 방법이다. 학습률 $`\eta`$는 한 번의 갱신에서 기울기의 반대 방향으로 얼마나 이동할지를 정하는 값이고, 손실 함수의 Hessian이 모든 점에서 양정치이면 함수가 순볼록이어서 국소 최솟값이 곧 유일한 전역 최솟값이 된다.
 
 i) $`f(x) = x^2 + 4x + 4 \implies f'(x) = 2x + 4`$
 
@@ -1434,7 +1434,7 @@ $`J(\nabla f)^T = S`$가 모든 점에서 양정치이면, $`f`$는 **볼록**(c
 
 <br>
 
-## 4. 선형 미분방정식 풀기 (6.5)
+## 4. 선형 미분 방정식 풀기 (6.5)
 
 ### 4.1 핵심 사실
 
@@ -1446,15 +1446,15 @@ $`J(\nabla f)^T = S`$가 모든 점에서 양정치이면, $`f`$는 **볼록**(c
 \mathbf{u}(t) = e^{At}\mathbf{u}(0) = Xe^{\Lambda t}X^{-1}\mathbf{u}(0) = c_1 e^{\lambda_1 t}\mathbf{x}_1 + c_2 e^{\lambda_2 t}\mathbf{x}_2 + \cdots + c_n e^{\lambda_n t}\mathbf{x}_n
 ```
 
-**(3)** 행렬 지수함수: $`e^{At} = I + At + \cdots + \frac{(At)^n}{n!} + \cdots = Xe^{\Lambda t}X^{-1}`$ ($`A = X\Lambda X^{-1}`$인 경우).
+**(3)** 행렬 지수 함수: $`e^{At} = I + At + \cdots + \frac{(At)^n}{n!} + \cdots = Xe^{\Lambda t}X^{-1}`$ ($`A = X\Lambda X^{-1}`$인 경우).
 
 **(4)** $`A`$의 모든 고유값의 **실수 부분이 $`< 0`$** 이면, $`A`$는 **안정**(stable)이고 $`\mathbf{u}(t) \to \mathbf{0}`$이며 $`e^{At} \to 0`$.
 
 **(5)** $`\frac{d^2\mathbf{u}}{dt^2} + B\frac{d\mathbf{u}}{dt} + C\mathbf{u} = 0`$은 $`\frac{d}{dt}\begin{pmatrix} \mathbf{u} \\ \mathbf{v} \end{pmatrix} = \begin{pmatrix} 0 & I \\ -C & -B \end{pmatrix}\begin{pmatrix} \mathbf{u} \\ \mathbf{v} \end{pmatrix}`$를 의미한다 ($`\mathbf{v} = \frac{d\mathbf{u}}{dt}`$).
 
-### 4.2 스칼라 상미분방정식 복습
+### 4.2 스칼라 상미분 방정식 복습
 
-상미분방정식(ordinary differential equation)을 고려한다:
+상미분 방정식(ordinary differential equation)을 고려한다:
 
 ```math
 \frac{du}{dt} = u \implies u(t) = Ce^t
@@ -1490,7 +1490,7 @@ $`|e^{\lambda t}| = |e^{-t}||e^{2it}| = e^{-t} \cdot \underbrace{1}_{|e^{i\theta
 
 ### 4.3 du/dt = Au의 풀이
 
-**예제 1:** 연립 상미분방정식(coupled ODE)을 고려한다:
+**예제 1:** 연립 상미분 방정식(coupled ODE)을 고려한다:
 
 ```math
 \frac{dy}{dt} = z, \quad \frac{dz}{dt} = y
@@ -1598,15 +1598,15 @@ v) $`\therefore \mathbf{u}(t) = c_1 e^{\lambda_1 t}\mathbf{x}_1 + c_2 e^{\lambda
 = 2e^t\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + 3e^{2t}\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + 4e^{3t}\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}
 ```
 
-### 4.5 행렬의 지수함수
+### 4.5 행렬의 지수 함수
 
 상기: $`e^x = 1 + x + \frac{1}{2}x^2 + \frac{1}{6}x^3 + \cdots + \frac{x^n}{n!} + \cdots = \sum_{i=0}^{\infty}\frac{x^i}{i!}`$
 
 $`\frac{1}{1-x} = 1 + x + x^2 + x^3 + \cdots + x^n + \cdots = \sum_{i=0}^{\infty}x^i`$ (등비급수, $`|x| < 1`$)
 
-> **[미적분학]** 미적분학에서 다루는 Taylor 급수(Maclaurin 급수)는 $`e^x = \sum_{i=0}^{\infty} x^i/i!`$처럼 함수를 거듭제곱의 무한합으로 나타내며, 이 급수는 모든 실수 $`x`$에서 수렴한다. 행렬 지수함수 $`e^{At}`$는 이 급수의 $`x`$ 자리에 행렬 $`At`$를 넣어 정의하므로, 아래에서 $`\frac{d}{dt}e^{At}`$를 구할 때도 급수를 항별로 미분하는 미적분학의 방법을 그대로 쓴다.
+> **[미적분학]** 미적분학에서 다루는 Taylor 급수(Maclaurin 급수)는 $`e^x = \sum_{i=0}^{\infty} x^i/i!`$처럼 함수를 거듭제곱의 무한합으로 나타내며, 이 급수는 모든 실수 $`x`$에서 수렴한다. 행렬 지수 함수 $`e^{At}`$는 이 급수의 $`x`$ 자리에 행렬 $`At`$를 넣어 정의하므로, 아래에서 $`\frac{d}{dt}e^{At}`$를 구할 때도 급수를 항별로 미분하는 미적분학의 방법을 그대로 쓴다.
 
-**행렬 지수함수(matrix exponential):**
+**행렬 지수 함수(matrix exponential):**
 
 ```math
 e^{At} = I + At + \frac{1}{2}(At)^2 + \frac{1}{6}(At)^3 + \cdots + \frac{1}{n!}(At)^n + \cdots
@@ -1672,7 +1672,7 @@ e^{At} = I + At + \frac{1}{2}(At)^2 + \cdots
 \mathbf{u}(t) = e^{At}\mathbf{u}_0 = Xe^{\Lambda t}X^{-1}\mathbf{u}_0
 ```
 
-$`\mathbf{u}_0 = X\mathbf{c}`$ (고유벡터의 선형결합)이므로:
+$`\mathbf{u}_0 = X\mathbf{c}`$ (고유벡터의 선형 결합)이므로:
 
 ```math
 = Xe^{\Lambda t}\underbrace{X^{-1}X}_{I}\mathbf{c} = Xe^{\Lambda t}\mathbf{c} = X\begin{pmatrix} e^{\lambda_1 t} & & \\ & e^{\lambda_2 t} & \\ & & \ddots \\ & & & e^{\lambda_n t} \end{pmatrix}\begin{pmatrix} c_1 \\ c_2 \\ \vdots \\ c_n \end{pmatrix} = X\begin{pmatrix} c_1 e^{\lambda_1 t} \\ c_2 e^{\lambda_2 t} \\ \vdots \\ c_n e^{\lambda_n t} \end{pmatrix}
@@ -1856,7 +1856,7 @@ ii) $`\lambda_1 \lambda_2 = ad - bc > 0`$ (행렬식이 양수)
 
 $`y = e^{\lambda t}`$를 대입하면 $`\lambda^2 + 4\lambda + 3 = (\lambda + 1)(\lambda + 3) = 0`$이므로 $`\lambda = -1, -3`$이고, $`y(t) = c_1 e^{-t} + c_2 e^{-3t}`$이다. 두 해가 모두 감쇠하므로 **안정** 해이다.
 
-$`\mathbf{u} = \begin{pmatrix} y' \\ y \end{pmatrix}`$로 쓰면 4.6절의 행렬은 $`\tilde{b} = 4`$, $`\tilde{k} = 3`$인 $`A = \begin{pmatrix} -4 & -3 \\ 1 & 0 \end{pmatrix}`$이고, 특성방정식은 위와 같다. 4.6절의 고유벡터 $`(\lambda, 1)`$에서 $`\mathbf{x}_1 = (-1, 1)`$, $`\mathbf{x}_2 = (-3, 1)`$이므로 완전한 해는 다음과 같다.
+$`\mathbf{u} = \begin{pmatrix} y' \\ y \end{pmatrix}`$로 쓰면 4.6절의 행렬은 $`\tilde{b} = 4`$, $`\tilde{k} = 3`$인 $`A = \begin{pmatrix} -4 & -3 \\ 1 & 0 \end{pmatrix}`$이고, 특성 방정식은 위와 같다. 4.6절의 고유벡터 $`(\lambda, 1)`$에서 $`\mathbf{x}_1 = (-1, 1)`$, $`\mathbf{x}_2 = (-3, 1)`$이므로 완전한 해는 다음과 같다.
 
 ```math
 \begin{pmatrix} y' \\ y \end{pmatrix} = \mathbf{u}(t) = c_1 e^{-t}\begin{pmatrix} -1 \\ 1 \end{pmatrix} + c_2 e^{-3t}\begin{pmatrix} -3 \\ 1 \end{pmatrix}
@@ -1945,7 +1945,7 @@ e^{At} = e^t\left(I + \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}t\right) = \
 | 서로 다른 고유값 | 고유값이 모두 다르면 고유벡터가 선형독립이므로 대각화 가능하다. |
 | 닮은 행렬 | 가역 행렬 $`B`$에 대해 $`C = B^{-1}AB`$는 $`A`$와 같은 고유값을 갖는다. |
 | GM vs AM | 항상 GM $`\leq`$ AM이고, 어떤 고유값에서 GM $`<`$ AM이면 대각화할 수 없다. |
-| 고유공간 | 고유값 $`\lambda`$의 고유공간은 $`\mathcal{N}(A - \lambda I)`$이며, 그 차원이 GM이다. |
+| 고유 공간 | 고유값 $`\lambda`$의 고유 공간은 $`\mathcal{N}(A - \lambda I)`$이며, 그 차원이 GM이다. |
 | 대각화 판정 | $`X`$와 $`\Lambda`$에 복소수를 허용하면, 모든 고유값에서 GM = AM일 때 그리고 그때에만 대각화할 수 있다. |
 | 스펙트럼 정리 | 실수 대칭 행렬 $`S`$는 $`S = Q\Lambda Q^T`$로 분해된다. |
 | 직교 대각화 | 실수 정사각 행렬 $`S`$는 $`S = S^T`$일 때 그리고 그때에만 직교 대각화할 수 있다. |
@@ -1958,13 +1958,13 @@ e^{At} = e^t\left(I + \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}t\right) = \
 | 합동 행렬 | 가역 행렬 $`A`$에 대해 $`A^T SA`$는 양, 음, 영 고유값의 개수, 곧 정치성(definiteness) 유형을 보존한다. |
 | 타원 방정식 | 양정치 $`S`$에 대해 $`\mathbf{x}^T S\mathbf{x} = 1`$은 타원이며, 축은 고유벡터 방향이고 반축의 길이는 $`1/\sqrt{\lambda}`$이다. |
 | Hessian과 볼록성 | Hessian $`H`$가 모든 점에서 양정치이면 $`f`$는 순볼록이다. |
-| 경사하강법 | $`\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\nabla f(\mathbf{x}_k)`$를 반복하여 최솟값 점에 접근한다. |
+| 경사 하강법 | $`\mathbf{x}_{k+1} = \mathbf{x}_k - \eta\nabla f(\mathbf{x}_k)`$를 반복하여 최솟값 점에 접근한다. |
 | ODE 해 | $`\frac{d\mathbf{u}}{dt} = A\mathbf{u}`$의 해는 $`\mathbf{u}(t) = \sum c_i e^{\lambda_i t}\mathbf{x}_i`$이다. |
-| 행렬 지수함수 | $`e^{At} = I + At + \frac{(At)^2}{2!} + \cdots`$이며, $`A`$가 대각화 가능하면 $`e^{At} = Xe^{\Lambda t}X^{-1}`$이다. |
+| 행렬 지수 함수 | $`e^{At} = I + At + \frac{(At)^2}{2!} + \cdots`$이며, $`A`$가 대각화 가능하면 $`e^{At} = Xe^{\Lambda t}X^{-1}`$이다. |
 | 안정성 (연속) | $`\frac{d\mathbf{u}}{dt} = A\mathbf{u}`$는 모든 $`\text{Re}(\lambda_i) < 0`$일 때 그리고 그때에만 안정하다. |
 | 안정성 (이산) | $`A^k \to 0`$은 모든 $`\vert\lambda_i\vert < 1`$일 때 그리고 그때에만 성립한다. |
-| $`e^{A(s+t)} = e^{As}e^{At}`$ | 행렬 지수함수는 이 가법 성질을 만족한다. |
-| $`(e^{At})^{-1} = e^{-At}`$ | 행렬 지수함수의 역행렬은 $`e^{-At}`$이다. |
+| $`e^{A(s+t)} = e^{As}e^{At}`$ | 행렬 지수 함수는 이 가법 성질을 만족한다. |
+| $`(e^{At})^{-1} = e^{-At}`$ | 행렬 지수 함수의 역행렬은 $`e^{-At}`$이다. |
 | 이계 ODE | $`my'' + by' + ky = 0`$은 일계 시스템 $`\frac{d\mathbf{y}}{dt} = A\mathbf{y}`$와 동치이다. |
 | 중복 고유값 ODE | 중복 고유값 $`\lambda`$를 갖는 대각화 불가능한 $`2 \times 2`$ 행렬은 $`(A - \lambda I)^2 = 0`$이므로 $`e^{At} = e^{\lambda t}e^{(A - \lambda I)t} = e^{\lambda t}(I + (A - \lambda I)t)`$로 계산하며, 4.8절의 예제는 $`\lambda = 1`$인 경우이다. |
 
@@ -1988,7 +1988,7 @@ e^{At} = e^t\left(I + \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}t\right) = \
    <details>
    <summary>정답</summary>
 
-   두 행렬 모두 삼각행렬이므로 고유값은 대각 원소 2, 2이고 AM = 2이다. $`B - 2I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}`$의 영공간은 $`x_2 = 0`$인 벡터 $`(c, 0)`$뿐이므로 GM = 1이고, GM < AM이므로 $`B`$는 대각화할 수 없다. $`C - 2I`$는 영 행렬이므로 영공간이 $`\mathbb{R}^2`$ 전체이고 GM = 2이다. GM = AM이므로 $`C`$는 대각화 가능하며, 이미 대각행렬이다. 고유값이 같아도 선형독립 고유벡터의 수는 다를 수 있다.
+   두 행렬 모두 삼각 행렬이므로 고유값은 대각 원소 2, 2이고 AM = 2이다. $`B - 2I = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}`$의 영공간은 $`x_2 = 0`$인 벡터 $`(c, 0)`$뿐이므로 GM = 1이고, GM < AM이므로 $`B`$는 대각화할 수 없다. $`C - 2I`$는 영 행렬이므로 영공간이 $`\mathbb{R}^2`$ 전체이고 GM = 2이다. GM = AM이므로 $`C`$는 대각화 가능하며, 이미 대각 행렬이다. 고유값이 같아도 선형독립 고유벡터의 수는 다를 수 있다.
 
    </details>
 
@@ -2010,7 +2010,7 @@ e^{At} = e^t\left(I + \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}t\right) = \
 
    </details>
 
-5. **선형 미분방정식과 안정성:** $`\frac{d\mathbf{u}}{dt} = A\mathbf{u}`$, $`A = \begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}`$, $`\mathbf{u}(0) = (3, 1)`$을 풀고, 해가 안정한지 판단하라.
+5. **선형 미분 방정식과 안정성:** $`\frac{d\mathbf{u}}{dt} = A\mathbf{u}`$, $`A = \begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}`$, $`\mathbf{u}(0) = (3, 1)`$을 풀고, 해가 안정한지 판단하라.
 
    <details>
    <summary>정답</summary>
