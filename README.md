@@ -39,7 +39,7 @@ This repository archives lecture notes for the Computer Linear Algebra course.
 
 | Course&nbsp;Code| Course            | Type          | Instructor      | Department                              |
 |:----------:|:------------------|:-------------:|:---------------:|:----------------------------------------|
-|`DCSS321-01`|COMPUTER LINEAR ALGEBRA (English)|Major Elective|Prof. Shinhoo&nbsp;Kang|Department of Computer Science and Software Engineering|
+|`DCSS321-01`|COMPUTER LINEAR ALGEBRA (English)|Major Required|Prof. Shinhoo&nbsp;Kang|Department of Computer Science and Software Engineering|
 
 ### Course Overview
 

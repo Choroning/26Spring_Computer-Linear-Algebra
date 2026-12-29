@@ -28,7 +28,7 @@
 ## 2. Schedule and Class Format
 
 - **Course Description:** Students learn vector spaces, linear transformations, matrices, solving systems of linear equations, and eigenvalues and eigenvectors. Linear algebra is an essential tool for studying linear systems and is widely used in fields such as computer graphics, machine learning, physics, economics, computer science, and engineering.
-- **Course Type:** Major elective
+- **Course Type:** Major required
 - **Department:** Department of Computer Science and Software Engineering
 - **Intended For:** Third-year students
 - **Prerequisites:** Discrete Mathematics (recommended)
